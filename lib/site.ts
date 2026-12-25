@@ -1,0 +1,36 @@
+import type { CitySlug } from "@/data/areas"
+
+export const SITE = {
+  name: "Gas Repair Wale",
+  url: "https://gasrepairwale.com",
+  email: "info@gasrepairwale.com",
+  since: "2013",
+  gaId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-ELBP9XJCKC",
+}
+
+export interface City {
+  slug: CitySlug
+  name: string
+  state: string
+  phone: string
+  /** Digits with country code, for tel: and wa.me links. */
+  phoneRaw: string
+  street: string
+  locality: string
+  pin: string
+}
+
+export const CITIES: City[] = [
+  { slug: "pune", name: "Pune", state: "Maharashtra", phone: "+91 83027 13127", phoneRaw: "918302713127", street: "Sr No. 123, Ganesh Nagar, Phursungi, Pune-Saswad Road", locality: "Pune", pin: "412308" },
+  { slug: "mumbai", name: "Mumbai", state: "Maharashtra", phone: "+91 83027 13127", phoneRaw: "918302713127", street: "Shop No. 1, Dalvi Plazza, Om Nagar, JB Nagar, Andheri East", locality: "Mumbai", pin: "400059" },
+  { slug: "hyderabad", name: "Hyderabad", state: "Telangana", phone: "+91 63047 39440", phoneRaw: "916304739440", street: "Shop No. 4, Allwyn X Road, near Miyapur Metro Station, Miyapur", locality: "Hyderabad", pin: "500049" },
+]
+
+export const getCity = (slug?: string) => CITIES.find((c) => c.slug === slug)
+
+/** City from a /locations/<city>/... path. Other pages fall back to the main number. */
+export const cityFromPath = (path: string) => getCity(path.match(/^\/locations\/([^/]+)/)?.[1])
+
+export const telHref = (c: City) => `tel:+${c.phoneRaw}`
+
+export const waHref = (c: City, text: string) => `https://wa.me/${c.phoneRaw}?text=${encodeURIComponent(text)}`

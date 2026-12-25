@@ -3,111 +3,26 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-    --radius: 0.5rem;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-  }
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body { @apply bg-white text-ink antialiased; }
+  html:has(dialog[open]) { overflow: hidden; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-flame; }
+  summary::-webkit-details-marker { display: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-    font-family: var(--font-sans), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    letter-spacing: -0.015em;
-  }
-
-  /* Smooth scrolling for the entire document */
-  html {
-    scroll-behavior: smooth;
-    scrollbar-width: thin;
-    scrollbar-color: #2563eb #f1f5f9;
-  }
-
-  /* Custom scrollbar styling - Sleek Royal Blue Pill */
-  ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: #f1f5f9;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: #2563eb;
-    border-radius: 9999px;
-    border: 2px solid #f1f5f9;
-    background-clip: padding-box;
-    transition: background-color 0.2s ease;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: #1d4ed8;
-    border: 2px solid #f1f5f9;
-    background-clip: padding-box;
-  }
-}
-
-/* Additional smooth scroll utilities */
-.scroll-smooth {
-  scroll-behavior: smooth;
-}
-
-/* Animation for back to top button */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.fade-in-up {
-  animation: fadeInUp 0.3s ease-out;
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .section { @apply py-12 sm:py-16; }
+  .h1 { @apply text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl sm:leading-tight lg:text-[2.75rem] lg:leading-tight; }
+  .h2 { @apply text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl sm:leading-tight; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-flame { @apply btn bg-flame text-white hover:bg-flame-dark; }
+  .btn-ink { @apply btn bg-ink text-white hover:bg-ink-soft; }
+  .btn-line { @apply btn border border-line-dark bg-white text-ink hover:border-ink; }
+  .btn-wa { @apply btn bg-whatsapp text-white hover:brightness-90; }
+  .card { @apply rounded-2xl border border-line bg-white; }
+  .field { @apply min-h-11 w-full rounded-xl border border-line-dark bg-white px-3 py-2.5 text-base text-ink placeholder:text-body/70 focus:border-flame sm:text-sm; }
+  .label { @apply mb-1 block text-sm font-semibold; }
+  .link { @apply font-semibold text-flame hover:text-flame-dark hover:underline; }
 }
