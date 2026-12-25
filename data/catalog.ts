@@ -80,7 +80,7 @@ const ALL_CATEGORIES: Category[] = [
     slug: "gas-stove-repair",
     name: "Gas stove repair",
     short: "Stove repair",
-    image: "stove-repair",
+    image: "gas-stove-check-up",
     intro: "Low flame, stiff knob, gas smell or a worn burner. Pick the problem or the part and see its price before you book.",
     description: "Gas stove repair at home: ₹149 check-up, brass burners from ₹349, valves, knobs and nozzles at listed prices. Book in Pune, Mumbai or Hyderabad.",
   },
@@ -88,7 +88,7 @@ const ALL_CATEGORIES: Category[] = [
     slug: "gas-hob-repair",
     name: "Hob and cooktop repair",
     short: "Hob repair",
-    image: "hob-repair",
+    image: "hob-check-up",
     intro: "Built-in hob not sparking, clicking non-stop or burning low? We repair ignition, valves, burners and pipes at your kitchen counter.",
     description: "Built-in hob repair at home: ₹149 check-up, auto-ignition parts from ₹139, hob valves and burners at listed prices. Pune, Mumbai and Hyderabad.",
   },
@@ -96,7 +96,7 @@ const ALL_CATEGORIES: Category[] = [
     slug: "burner-descaling",
     name: "Gas stove and hob cleaning",
     short: "Stove cleaning",
-    image: "clean-flame",
+    image: "gas-stove-cleaning",
     intro: "We open the stove or hob, clean the burners, nozzles and inner parts, and check the flame before we leave.",
     description: "Gas stove cleaning for ₹599 and hob cleaning for ₹799 at home, labour included. Burners, nozzles and inner parts cleaned, then the flame is checked.",
   },
@@ -104,7 +104,7 @@ const ALL_CATEGORIES: Category[] = [
     slug: "gas-pipeline-installation",
     name: "Gas pipeline repair and installation",
     short: "Gas pipeline",
-    image: "copper-pipeline",
+    image: "copper-gas-pipeline",
     intro: "Leaking joint, bent copper pipe, stuck valve or low pressure? We find the fault, repair the line and pressure test it. New lines and LPG to PNG conversion too.",
     description: "Gas pipeline repair at home: leaking joints, damaged copper pipe and valves. ₹149 visit, adjusted in the bill. New copper lines and LPG to PNG conversion.",
   },
@@ -112,7 +112,7 @@ const ALL_CATEGORIES: Category[] = [
     slug: "emergency-gas-repair",
     name: "Gas leak check and repair",
     short: "Gas leak",
-    image: "leak-check",
+    image: "gas-leak-check",
     intro: "If you smell gas now, do not fill a form. Close the cylinder valve, open the windows and call us.",
     description: "Gas leak check at home for stoves, hobs, regulators and pipes. Close the valve, open windows and call. ₹149 visit, adjusted in the repair bill.",
   },
@@ -120,7 +120,7 @@ const ALL_CATEGORIES: Category[] = [
     slug: "commercial-bhatti",
     name: "Commercial kitchen and bhatti repair",
     short: "Commercial kitchen",
-    image: "commercial-kitchen",
+    image: "commercial-maintenance",
     intro: "Bhatti, Chinese range and multi-burner repair for restaurants, cloud kitchens, canteens and hostels.",
     description: "Commercial gas stove, bhatti and Chinese range repair for restaurants and canteens. Inspection first, written quote, work planned around your hours.",
   },
@@ -144,7 +144,7 @@ const LABOUR_EXTRA = `Labour, up to ₹${LABOUR_CAP} per appliance`
 const ALL_SERVICES: Service[] = [
   /* ---------- Gas stove repair ---------- */
   {
-    id: "gas-stove-check-up", category: "gas-stove-repair", name: "Gas stove check-up", kind: "visit", time: "45 mins", image: "stove-repair", popular: true,
+    id: "gas-stove-check-up", category: "gas-stove-repair", name: "Gas stove check-up", kind: "visit", time: "45 mins", image: "gas-stove-check-up", popular: true,
     points: ["For low flame, no flame, knob, pipe and smell problems", "Repair starts only after you approve the quote", "Visit fee adjusted in the repair bill"],
     about: "Choose this when the stove has a problem but you do not know which part has failed. The technician opens the stove, checks the burners, jets, valves and pipe, and tells you what is wrong. You then get a quote from the same price list you see on this site. If you approve it, the ₹149 visit fee is adjusted in the bill. If you decide not to repair, you pay only the visit fee.",
     included: VISIT_INCLUDED, excluded: ["Spare parts and repair labour", "Full stove servicing"],
@@ -155,7 +155,7 @@ const ALL_SERVICES: Service[] = [
     ],
   },
   {
-    id: "stove-minor-repair", category: "gas-stove-repair", name: "Gas stove minor repair", kind: "parts", time: "30 mins", image: "stove-repair", popular: true,
+    id: "stove-minor-repair", category: "gas-stove-repair", name: "Gas stove minor repair", kind: "parts", time: "30 mins", image: "stove-minor-repair", popular: true,
     points: ["Blocked burner, loose knob, pipe or ignition wire", "No new part needed for most of these jobs", "Flame checked on every burner"],
     about: "Many stove problems need adjustment and not a new part. A burner with some holes blocked gives a broken flame. A jet clogged with boiled-over milk gives a low flame. A knob that slips usually needs refitting. Pick the job here if you already know the problem. If you are unsure, book a check-up first.",
     included: ["Adjustment or unblocking of the selected part", "Flame check on every burner"], excluded: [LABOUR_EXTRA, "New spare parts"],
@@ -166,7 +166,7 @@ const ALL_SERVICES: Service[] = [
     ],
   },
   {
-    id: "stove-burner-replacement", category: "gas-stove-repair", name: "Brass burner replacement", kind: "parts", time: "20 mins", image: "brass-parts", popular: true,
+    id: "stove-burner-replacement", category: "gas-stove-repair", name: "Brass burner replacement", kind: "parts", time: "20 mins", image: "stove-burner-replacement", popular: true,
     points: ["Small, medium, large and jumbo sizes", "Brass burner heads matched to your stove", "Price shown is per burner"],
     about: "Replace a burner head when it is cracked, bent or so worn that the flame lifts or burns unevenly even after cleaning. Size is measured across the burner head, so keep a ruler handy if you want to select it yourself. If you are not sure, choose the nearest size and the technician will confirm it before fitting.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA, "Mixing tube or jet, if those are also worn"],
@@ -177,7 +177,7 @@ const ALL_SERVICES: Service[] = [
     ],
   },
   {
-    id: "stove-gas-valve-replacement", category: "gas-stove-repair", name: "Stove gas valve replacement", kind: "parts", time: "40 mins", image: "brass-parts",
+    id: "stove-gas-valve-replacement", category: "gas-stove-repair", name: "Stove gas valve replacement", kind: "parts", time: "40 mins", image: "stove-gas-valve-replacement",
     points: ["For stiff knobs and smell near the knob", "Brass, cast iron, aluminium and auto-ignition types", "Leak check after fitting"],
     about: "The valve sits behind each knob and controls the gas. When its grease dries out the knob turns hard, and when it wears out gas can escape near the knob. Greasing helps in early stages. A valve that still leaks or jams must be replaced. Turn off the cylinder until the technician has checked it.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA, "New knobs"],
@@ -188,7 +188,7 @@ const ALL_SERVICES: Service[] = [
     ],
   },
   {
-    id: "stove-mixing-tube", category: "gas-stove-repair", name: "Mixing tube replacement", kind: "parts", time: "30 mins", image: "brass-parts",
+    id: "stove-mixing-tube", category: "gas-stove-repair", name: "Mixing tube replacement", kind: "parts", time: "30 mins", image: "stove-mixing-tube",
     points: ["For yellow flame that returns after cleaning", "Small, large, jumbo and auto-ignition tubes", "Fresh nut available if the thread is worn"],
     about: "The mixing tube blends gas with air below the burner. A rusted or blocked tube lets in too little air, so the flame turns yellow and blackens your vessels. If cleaning the burner has not helped, the tube is the next part to check.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA, "Burner head"],
@@ -196,7 +196,7 @@ const ALL_SERVICES: Service[] = [
     faqs: [{ q: "Why do my vessels turn black?", a: "Black soot comes from a yellow flame, which means the gas is not getting enough air. The usual causes are a dirty burner, a blocked mixing tube or a wrong jet." }],
   },
   {
-    id: "stove-nozzle-and-jet", category: "gas-stove-repair", name: "L nozzle replacement", kind: "parts", time: "20 mins", image: "brass-parts",
+    id: "stove-nozzle-and-jet", category: "gas-stove-repair", name: "L nozzle replacement", kind: "parts", time: "20 mins", image: "stove-nozzle-and-jet",
     points: ["For a gas pipe that slips off the stove inlet", "L nozzle in brass or cast iron", "Joint leak checked after fitting"],
     about: "The L nozzle is the bent inlet where the gas pipe joins the stove. Replace it if the pipe slips off easily, the end is worn or gas leaks at that joint. The technician fits the new nozzle, puts the pipe back, tightens the clamp and checks the joint for leaks.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA, "Gas pipe"],
@@ -204,7 +204,7 @@ const ALL_SERVICES: Service[] = [
     faqs: [{ q: "Brass or cast iron, which nozzle should I take?", a: "Match the one already on your stove if you are not sure. The technician shows you the old nozzle and confirms the fit before changing it." }],
   },
   {
-    id: "stove-knob-replacement", category: "gas-stove-repair", name: "Stove and hob knob replacement", kind: "parts", time: "15 mins", image: "stove-knob", popular: true,
+    id: "stove-knob-replacement", category: "gas-stove-repair", name: "Stove and hob knob replacement", kind: "parts", time: "15 mins", image: "stove-knob-replacement", popular: true,
     points: ["Plastic and metal knobs", "For melted, cracked or slipping knobs", "Works for stoves and many hobs"],
     about: "Knobs crack or melt from heat and start slipping on the valve pin, which makes it hard to tell if the gas is fully off. A new knob is a small, quick fix. Select the number of knobs you need. If the pin itself is worn, the technician will show you before suggesting a valve.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA, "Gas valve"],
@@ -212,7 +212,7 @@ const ALL_SERVICES: Service[] = [
     faqs: [{ q: "Can I change just one knob?", a: "Yes. If you want all knobs to match, select the full set." }],
   },
   {
-    id: "stove-stand-tray-legs", category: "gas-stove-repair", name: "Pan stand, tray and leg replacement", kind: "parts", time: "15 mins", image: "stove-dirty",
+    id: "stove-stand-tray-legs", category: "gas-stove-repair", name: "Pan stand, tray and leg replacement", kind: "parts", time: "15 mins", image: "stove-stand-tray-legs",
     points: ["Pan support stands and drip trays", "Rubber or metal leg sets", "Stops the stove from shaking"],
     about: "A bent pan stand lets a heavy cooker tilt, and worn rubber legs let the stove slide on granite. Both are safety problems that are cheap to fix. Select what you need and share your stove brand in the notes so the technician can bring the right size.",
     included: ["The new part you select", "Levelling the stove on the counter"], excluded: [LABOUR_EXTRA],
@@ -222,7 +222,7 @@ const ALL_SERVICES: Service[] = [
 
   /* ---------- Hob repair ---------- */
   {
-    id: "hob-check-up", category: "gas-hob-repair", name: "Hob check-up", kind: "visit", time: "45 mins", image: "hob-repair", popular: true,
+    id: "hob-check-up", category: "gas-hob-repair", name: "Hob check-up", kind: "visit", time: "45 mins", image: "hob-check-up", popular: true,
     points: ["For no spark, low flame, knob and smell problems", "Glass top opened carefully at your counter", "Visit fee adjusted in the repair bill"],
     about: "Built-in hobs hide their parts under a glass top, so the fault is hard to spot from outside. The technician lifts the glass, checks ignition, valves, burners and pipes, and shows you the faulty part. You get a quote from our listed prices and decide whether to go ahead.",
     included: VISIT_INCLUDED, excluded: ["Spare parts and repair labour", "Replacement glass top"],
@@ -233,7 +233,7 @@ const ALL_SERVICES: Service[] = [
     ],
   },
   {
-    id: "hob-auto-ignition-repair", category: "gas-hob-repair", name: "Hob auto-ignition repair", kind: "parts", time: "40 mins", image: "hob-repair", popular: true,
+    id: "hob-auto-ignition-repair", category: "gas-hob-repair", name: "Hob auto-ignition repair", kind: "parts", time: "40 mins", image: "hob-auto-ignition-repair", popular: true,
     points: ["For no spark or non-stop clicking", "Battery, wire, microswitch and generator", "Every burner tested after the repair"],
     about: "If the hob does not spark, start with the battery. It is the cheapest fix and often the right one. Clicking that does not stop usually points to moisture or a stuck microswitch. When only one burner fails to spark, its wire is the likely fault. If no burner sparks with a new battery, the generator needs checking.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA],
@@ -244,7 +244,7 @@ const ALL_SERVICES: Service[] = [
     ],
   },
   {
-    id: "hob-jet-and-minor-repair", category: "gas-hob-repair", name: "Hob jet and minor repair", kind: "parts", time: "30 mins", image: "hob-repair",
+    id: "hob-jet-and-minor-repair", category: "gas-hob-repair", name: "Hob jet and minor repair", kind: "parts", time: "30 mins", image: "hob-jet-and-minor-repair",
     points: ["For low or uneven flame", "Blocked jet opened and cleaned", "Flame checked at low and high"],
     about: "A hob burner with a weak flame often has a blocked jet. Food and water fall through the burner opening and settle there. The technician removes the burner, clears the jet and checks the flame at low and high settings.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA],
@@ -252,7 +252,7 @@ const ALL_SERVICES: Service[] = [
     faqs: [{ q: "How can I stop the jet from blocking again?", a: "Wipe spills once the burner cools, and keep the burner cap on when you wash the glass so water does not run inside." }],
   },
   {
-    id: "hob-gas-valve-replacement", category: "gas-hob-repair", name: "Hob gas valve replacement", kind: "parts", time: "1 hr", image: "hob-repair",
+    id: "hob-gas-valve-replacement", category: "gas-hob-repair", name: "Hob gas valve replacement", kind: "parts", time: "1 hr", image: "hob-gas-valve-replacement",
     points: ["For a flame that will not go to simmer", "Common and dual-output valves", "Leak check after fitting"],
     about: "A worn hob valve can jam, leak near the knob or stop holding a low flame. Most burners use a common valve. Large burners with an inner and outer ring use a dual-output valve, which costs more. The technician confirms the type after opening the hob.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA, "Knobs"],
@@ -260,7 +260,7 @@ const ALL_SERVICES: Service[] = [
     faqs: [{ q: "The flame goes out when I release the knob. Is it the valve?", a: "On hobs with flame-failure safety, a dirty or faulty sensor is more likely. Book a hob check-up so the cause is confirmed before you buy a valve." }],
   },
   {
-    id: "hob-burner-replacement", category: "gas-hob-repair", name: "Hob burner replacement", kind: "parts", time: "30 mins", image: "clean-flame",
+    id: "hob-burner-replacement", category: "gas-hob-repair", name: "Hob burner replacement", kind: "parts", time: "30 mins", image: "hob-burner-replacement",
     points: ["Indian and Italian type burners", "Small, medium, mini triple-ring and triple-ring", "Fit confirmed before you pay"],
     about: "Hob burners come in two families, Indian and Italian, and they do not fit each other. Choose the type if you know it from your hob manual. If not, send us a photo on WhatsApp. A burner is expensive, so we suggest a check-up first when the flame problem may be only dirt.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA, "Ring caps"],
@@ -271,7 +271,7 @@ const ALL_SERVICES: Service[] = [
     faqs: [{ q: "What is a triple-ring burner?", a: "It is the large burner with inner and outer flame rings, used for a kadai or big vessel. The mini version is slightly smaller." }],
   },
   {
-    id: "hob-burner-ring-cap", category: "gas-hob-repair", name: "Hob burner ring cap", kind: "parts", time: "15 mins", image: "clean-flame",
+    id: "hob-burner-ring-cap", category: "gas-hob-repair", name: "Hob burner ring cap", kind: "parts", time: "15 mins", image: "hob-burner-ring-cap",
     points: ["Replace the cap without changing the full burner", "Indian and Italian types", "For chipped, warped or missing caps"],
     about: "The ring cap sits on top of the burner and shapes the flame. A chipped or warped cap sends the flame to one side. If the burner body is fine, changing only the cap can be enough.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA, "Burner body"],
@@ -282,7 +282,7 @@ const ALL_SERVICES: Service[] = [
     faqs: [{ q: "Should I change the cap or the full burner?", a: "Compare both prices for your size. If the burner body is also worn, the full burner is the better buy." }],
   },
   {
-    id: "hob-pipe-and-tube-replacement", category: "gas-hob-repair", name: "Hob inner pipe and mixing tube", kind: "parts", time: "1 hr", image: "hob-repair",
+    id: "hob-pipe-and-tube-replacement", category: "gas-hob-repair", name: "Hob inner pipe and mixing tube", kind: "parts", time: "1 hr", image: "hob-pipe-and-tube-replacement",
     points: ["Main pipe, bundy tube and L nozzle", "Mixing tubes for every burner size", "Joints checked for leaks"],
     about: "Under the glass, a main pipe carries gas to each valve and thin bundy tubes carry it on to the burners. Rust or a bent tube can cause a leak or a weak flame. This repair needs the hob opened fully, so allow about an hour.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA, "Gas pipe outside the hob"],
@@ -293,7 +293,7 @@ const ALL_SERVICES: Service[] = [
     faqs: [{ q: "I smell gas from under the hob. What should I do?", a: "Close the cylinder or main valve, do not switch any light on or off, open the windows and call us." }],
   },
   {
-    id: "hob-installation", category: "gas-hob-repair", name: "Hob and gas stove installation", kind: "service", time: "1 hr", image: "hob-repair",
+    id: "hob-installation", category: "gas-hob-repair", name: "Hob and gas stove installation", kind: "service", time: "1 hr", image: "hob-installation",
     points: ["Built-in hob or counter-top gas stove", "Gas connection and leak check", "Short demo of every burner"],
     about: "For a new gas stove, or a new hob that goes into a counter with the cut-out already made. The technician sets it in place, connects the gas pipe, checks each joint for leaks and shows you how the burners and ignition work. Keep the manual ready, as each brand has its own clearance rules.",
     included: ["Placing and fixing the hob or stove", "Gas connection", "Leak check and demo"], excluded: ["Cutting or resizing granite", "New gas pipe or pipeline changes"],
@@ -303,7 +303,7 @@ const ALL_SERVICES: Service[] = [
 
   /* ---------- Cleaning ---------- */
   {
-    id: "gas-stove-cleaning", category: "burner-descaling", name: "Gas stove cleaning", kind: "service", time: "1 hr", image: "clean-flame", popular: true,
+    id: "gas-stove-cleaning", category: "burner-descaling", name: "Gas stove cleaning", kind: "service", time: "1 hr", image: "gas-stove-cleaning", popular: true,
     points: ["Burners, nozzles and inner parts cleaned", "Leak and flame check included", "Kitchen counter cleaned after the work"],
     about: "Grease and food collect inside burners where a cloth cannot reach. The technician turns off the gas, takes the stove apart, cleans the burners, nozzles and trays, then puts it back and checks each flame. It suits stoves that burn unevenly or have not been serviced for six months or more. Cleaning does not fix a worn part, so you are told if something needs replacing.",
     included: ["Inspection before cleaning", "Cleaning of burners, nozzles and trays", "Flame and leak check", "Clean-up after work"], excluded: ["Spare parts", "Rust or burn marks that are permanent"],
@@ -314,7 +314,7 @@ const ALL_SERVICES: Service[] = [
     ],
   },
   {
-    id: "hob-cleaning", category: "burner-descaling", name: "Hob cleaning", kind: "service", time: "1 hr 15 mins", image: "hob-repair", popular: true,
+    id: "hob-cleaning", category: "burner-descaling", name: "Hob cleaning", kind: "service", time: "1 hr 15 mins", image: "hob-cleaning", popular: true,
     points: ["Glass, burners and inner parts cleaned", "For 2, 3, 4 and 5 burner hobs", "Ignition checked on every burner"],
     about: "Spills on a hob run under the burner caps and dry on the jets and ignition pins. The technician opens the hob, cleans the burners and inner parts, dries the ignition points and tests every burner. Wet ignition is a common cause of clicking, so parts are dried before the hob is closed.",
     included: ["Inspection before cleaning", "Cleaning of burners, nozzles and glass", "Ignition, flame and leak check", "Clean-up after work"], excluded: ["Spare parts", "Scratches on glass"],
@@ -324,7 +324,7 @@ const ALL_SERVICES: Service[] = [
 
   /* ---------- Pipe and pipeline ---------- */
   {
-    id: "gas-pipeline-repair", category: "gas-pipeline-installation", name: "Gas pipeline repair", kind: "visit", time: "1 to 2 hrs", image: "copper-pipeline", popular: true,
+    id: "gas-pipeline-repair", category: "gas-pipeline-installation", name: "Gas pipeline repair", kind: "visit", time: "1 to 2 hrs", image: "gas-pipeline-repair", popular: true,
     points: ["Leaking joints, damaged pipe and stuck valves", "Copper lines inside your home", "Pressure tested after the repair"],
     about: "A fixed gas line can leak at a joint, bend when furniture hits it, corrode near a sink or get pierced by a wall drill. The technician closes the supply, tests each joint to find the exact spot and shows it to you. You then get a price for the repair, which may be a new joint, a new valve or a short piece of pipe. The line is pressure tested before gas is turned back on. If you smell gas now, close the main valve and call us instead of booking online.",
     included: ["Leak test on every joint of the line", "Finding and showing the exact fault", "Repair quote before any work starts"], excluded: ["Repair labour, pipe, joints and valves, quoted after the check", "Tile, plaster and paint repair", "Building line or meter, which your gas company must handle"],
@@ -336,7 +336,7 @@ const ALL_SERVICES: Service[] = [
     ],
   },
   {
-    id: "gas-pipe-replacement", category: "gas-pipeline-installation", name: "Gas pipe replacement", kind: "parts", time: "20 mins", image: "brass-parts", popular: true,
+    id: "gas-pipe-replacement", category: "gas-pipeline-installation", name: "Gas pipe replacement", kind: "parts", time: "20 mins", image: "gas-pipe-replacement", popular: true,
     points: ["ISO-certified stove pipe or 1.5 m flexible pipe", "Both ends clamped and leak checked", "Change it if you see cracks or stiffness"],
     about: "The rubber pipe between the regulator and stove hardens with heat and age. Check the date printed on it and look for cracks near both ends. Replace it if it is damaged or past its date. The technician fits the new pipe, tightens both clamps and checks the joints.",
     included: ["The new pipe", "Clamps at both ends", "Leak check"], excluded: [LABOUR_EXTRA, "New regulator"],
@@ -344,7 +344,7 @@ const ALL_SERVICES: Service[] = [
     faqs: [{ q: "When should I change the gas pipe?", a: "Follow the expiry date printed on the pipe. Change it earlier if it feels hard, looks cracked or has been bitten by rodents." }],
   },
   {
-    id: "lpg-to-png-conversion", category: "gas-pipeline-installation", name: "LPG to PNG conversion", kind: "parts", time: "45 mins", image: "clean-flame", popular: true,
+    id: "lpg-to-png-conversion", category: "gas-pipeline-installation", name: "LPG to PNG conversion", kind: "parts", time: "45 mins", image: "lpg-to-png-conversion", popular: true,
     points: ["Jets changed to suit piped gas", "Priced per burner", "Flame set on every burner"],
     about: "Piped natural gas runs at a lower pressure than a cylinder, so a stove set for LPG gives a weak flame on PNG. The technician changes the jets, sets the flame and checks for leaks. Your PNG connection must already be active. Work on the meter or the supply line belongs to your gas company.",
     included: ["Jet change on the selected burners", "Flame setting and leak check"], excluded: [LABOUR_EXTRA, "PNG meter or supply line work"],
@@ -355,7 +355,7 @@ const ALL_SERVICES: Service[] = [
     ],
   },
   {
-    id: "copper-gas-pipeline", category: "gas-pipeline-installation", name: "Copper gas pipeline installation", kind: "quote", time: "Half day to 1 day", image: "copper-pipeline", popular: true,
+    id: "copper-gas-pipeline", category: "gas-pipeline-installation", name: "Copper gas pipeline installation", kind: "quote", time: "Half day to 1 day", image: "copper-gas-pipeline", popular: true,
     points: ["From balcony or utility area to the kitchen", "Shut-off valves where you can reach them", "Written quote after measuring"],
     about: "A copper line lets you keep the cylinder outside the kitchen. The cost depends on pipe length, number of bends, wall drilling and valves, so we measure first and give a written quote. The line is pressure tested before use, and you are shown where to close the gas.",
     included: ["Site measurement and route planning", "Pipe laying, clamps and valves as quoted", "Pressure test before handover"], excluded: ["Civil, tile or paint repair", "Gas company approvals"],
@@ -366,7 +366,7 @@ const ALL_SERVICES: Service[] = [
     ],
   },
   {
-    id: "gas-safety-inspection", category: "gas-pipeline-installation", name: "Gas safety inspection", kind: "visit", time: "45 mins", image: "leak-check",
+    id: "gas-safety-inspection", category: "gas-pipeline-installation", name: "Gas safety inspection", kind: "visit", time: "45 mins", image: "gas-safety-inspection",
     points: ["Stove, pipe, regulator and joints checked", "Good before moving in or after renovation", "Problems explained with a quote"],
     about: "A planned check of the full gas path in your kitchen, from the cylinder or meter outlet to each burner. It is useful when you move into a rented flat, finish a renovation or have old pipes. The technician checks joints for leaks, looks at pipe age and valve condition, and tells you what needs attention first.",
     included: ["Leak check on all joints", "Pipe, regulator and valve condition check", "Clear list of what to fix"], excluded: ["Repairs and spare parts", "Government or gas company certificates"],
@@ -376,7 +376,7 @@ const ALL_SERVICES: Service[] = [
 
   /* ---------- Gas leak ---------- */
   {
-    id: "gas-leak-check", category: "emergency-gas-repair", name: "Gas leak check", kind: "visit", time: "45 mins", image: "leak-check", popular: true,
+    id: "gas-leak-check", category: "emergency-gas-repair", name: "Gas leak check", kind: "visit", time: "45 mins", image: "gas-leak-check", popular: true,
     points: ["Stove, hob, pipe, regulator and joints", "Smell gas now? Call, do not book online", "Leak shown to you before repair"],
     about: "Use this for a faint or on-and-off smell when the gas is already closed. The technician tests every joint from the cylinder or meter to the burner, finds the source and shows it to you. Most leaks come from an old pipe, a loose clamp, a worn valve or the regulator washer. Strong smell right now needs a phone call, not a form.",
     included: ["Leak check from supply to burner", "Making the connection safe", "Repair quote before work"], excluded: ["Spare parts and repair labour", "Leaks before your gas meter, which your gas company must handle"],
@@ -387,7 +387,7 @@ const ALL_SERVICES: Service[] = [
     ],
   },
   {
-    id: "regulator-and-hose-check", category: "emergency-gas-repair", name: "Regulator and hose check", kind: "visit", time: "30 mins", image: "brass-parts",
+    id: "regulator-and-hose-check", category: "emergency-gas-repair", name: "Regulator and hose check", kind: "visit", time: "30 mins", image: "regulator-and-hose-check",
     points: ["For hissing, loose fit or a stuck regulator", "Washer, clamp and hose checked", "Visit fee adjusted in the bill"],
     about: "A hiss near the cylinder usually means the regulator is not seated well or the rubber washer inside the cylinder valve is damaged. Turn the regulator off and fit the safety cap. The technician checks the regulator, hose and clamps and tells you what to change. A faulty cylinder must go back to your LPG dealer.",
     included: ["Regulator, clamp and hose check", "Leak check at both ends"], excluded: ["New regulator or hose", "Cylinder replacement, which your LPG dealer handles"],
@@ -397,7 +397,7 @@ const ALL_SERVICES: Service[] = [
 
   /* ---------- Commercial ---------- */
   {
-    id: "commercial-stove-repair", category: "commercial-bhatti", name: "Commercial stove and bhatti repair", kind: "quote", time: "1 to 3 hrs", image: "commercial-kitchen", popular: true,
+    id: "commercial-stove-repair", category: "commercial-bhatti", name: "Commercial stove and bhatti repair", kind: "quote", time: "1 to 3 hrs", image: "commercial-stove-repair", popular: true,
     points: ["Bhatti, Chinese range and multi-burner stoves", "Visit planned outside your rush hours", "Written quote before work"],
     about: "High-pressure burners in a restaurant run for hours and wear out faster than home burners. We repair weak or lifting flames, jammed valves, failed pilots and leaking joints. Tell us the type of equipment and your quiet hours, and we plan the visit around them.",
     included: ["Inspection of the equipment", "Written quote", "Flame and leak check after repair"], excluded: ["Spare parts unless quoted", "Exhaust and hood work"],
@@ -405,7 +405,7 @@ const ALL_SERVICES: Service[] = [
     faqs: [{ q: "Can you come before we open?", a: "Yes. Share your timings while booking and we will confirm a slot that suits your kitchen." }],
   },
   {
-    id: "commercial-gas-line", category: "commercial-bhatti", name: "Commercial gas line and manifold", kind: "quote", time: "After site visit", image: "copper-pipeline",
+    id: "commercial-gas-line", category: "commercial-bhatti", name: "Commercial gas line and manifold", kind: "quote", time: "After site visit", image: "commercial-gas-line",
     points: ["Cylinder manifold repair and new lines", "Shut-off valves for each section", "Pressure tested before use"],
     about: "For restaurants that run several cylinders on one line. We repair leaking manifold joints, change pigtail hoses and valves, and lay lines for new equipment. The quote follows a site visit because pipe size depends on the number and type of burners.",
     included: ["Site visit and measurement", "Itemised quote", "Pressure test before handover"], excluded: ["Statutory licences and approvals", "Civil work"],
@@ -413,7 +413,7 @@ const ALL_SERVICES: Service[] = [
     faqs: [{ q: "Do you provide a fire or gas licence?", a: "No. Licences come from the relevant authority. We can explain what work was done for your records." }],
   },
   {
-    id: "commercial-maintenance", category: "commercial-bhatti", name: "Commercial kitchen maintenance plan", kind: "quote", time: "Monthly or quarterly", image: "commercial-kitchen",
+    id: "commercial-maintenance", category: "commercial-bhatti", name: "Commercial kitchen maintenance plan", kind: "quote", time: "Monthly or quarterly", image: "commercial-maintenance",
     points: ["Regular burner, valve and leak checks", "Monthly or quarterly visits", "Plan priced by number of burners"],
     about: "Regular service costs less than a breakdown on a busy night. A plan covers burner checks, valve greasing and leak checks at fixed intervals. We visit once, count the equipment and send you a plan with the price and what it covers.",
     included: ["Burner check and flame setting", "Leak check on each visit", "Service record for your kitchen"], excluded: ["Spare parts", "Equipment under brand warranty"],

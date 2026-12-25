@@ -47,7 +47,7 @@ export default function HomePage() {
             <p className="mb-6 mt-5 max-w-xl text-lg leading-relaxed text-body">Pick the problem, see the price, book a visit. Our technicians cover {AREAS.length} areas in Pune, Mumbai and Hyderabad.</p>
             <TrustChips />
             <div className="relative mt-6 hidden overflow-hidden rounded-3xl lg:block">
-              <Image src={imageSrc("hero")} alt="Technician repairing a gas stove burner in a home kitchen" width={1200} height={930} priority sizes="(max-width: 1024px) 1px, 620px" className="aspect-[2/1] w-full object-cover" />
+              <Image src={imageSrc("hero-technician")} alt="Technician repairing a gas stove burner in a home kitchen" width={1200} height={796} priority sizes="(max-width: 1024px) 1px, 620px" className="aspect-[2/1] w-full object-cover" />
               <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl bg-ink/90 p-3 pl-4 text-sm text-white backdrop-blur">
                 <span><strong className="block">Gas smell or a leak?</strong><span className="text-white/75">Close the valve and call now</span></span>
                 <span className="flex gap-2">{[CITIES[0], CITIES[2]].map((c) => <ContactLink key={c.slug} type="call" city={c.slug} className="btn bg-white !px-4 text-ink hover:bg-cream">{c.slug === "pune" ? "Pune, Mumbai" : c.name}</ContactLink>)}</span>
@@ -90,7 +90,7 @@ export default function HomePage() {
               <Link href="/services/gas-pipeline-installation" className="btn border border-white/30 hover:border-white">All pipeline services</Link>
             </div>
           </div>
-          <div className="relative aspect-[5/4] overflow-hidden rounded-3xl"><Image src={imageSrc("copper-pipeline")} alt="Copper gas pipe with a valve and pressure gauge on a kitchen wall" fill sizes="(max-width: 1024px) 100vw, 580px" className="object-cover" /></div>
+          <div className="relative aspect-[5/4] overflow-hidden rounded-3xl"><Image src={imageSrc("copper-gas-pipeline")} alt="Copper gas pipe with a yellow valve running along a kitchen wall to a gas stove" fill sizes="(max-width: 1024px) 100vw, 580px" className="object-cover" /></div>
         </div>
       </section>
 

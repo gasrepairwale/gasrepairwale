@@ -23,7 +23,7 @@ export default function AboutPage() {
           <p className="mt-5 text-lg leading-relaxed text-body">Gas Repair Wale has worked in home kitchens since {SITE.since}. We cover {AREAS.length} areas in Pune, Mumbai and Hyderabad, from a loose knob to a leaking gas pipeline.</p>
           <div className="mt-7 flex flex-wrap gap-3"><BookButton>Book a visit</BookButton><ContactLink type="call" city="pune" className="btn-line">Pune, Mumbai</ContactLink><ContactLink type="call" city="hyderabad" className="btn-line">Hyderabad</ContactLink></div>
         </div>
-        <div className="relative aspect-[5/4] overflow-hidden rounded-3xl shadow-lift"><Image src={imageSrc("hero")} alt="Technician repairing a gas stove burner" fill priority sizes="(max-width: 1024px) 100vw, 560px" className="object-cover" /></div>
+        <div className="relative aspect-[5/4] overflow-hidden rounded-3xl shadow-lift"><Image src={imageSrc("hero-technician")} alt="Technician repairing a gas stove burner" fill priority sizes="(max-width: 1024px) 100vw, 560px" className="object-cover" /></div>
       </div></div>
       <section className="border-b border-line"><ul className="wrap grid grid-cols-2 gap-4 py-10 lg:grid-cols-4">
         {([[CalendarDays, SITE.since, "Working since"], [MapPin, String(AREAS.length), "Areas in three cities"], [Wrench, String(SERVICES.length), "Services with details"], [ShieldCheck, `${WARRANTY_MONTHS} months`, "Repair warranty"]] as const).map(([Icon, n, t]) => (

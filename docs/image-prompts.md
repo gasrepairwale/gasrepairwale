@@ -1,5 +1,7 @@
 # Photo prompts for ChatGPT
 
+All 28 service photos and the hero are done (the hero file is `hero-technician.webp`). Use these prompts only to remake one.
+
 Make one square photo for each row. Paste the base text first, then the subject.
 Save each file with the name shown.
 

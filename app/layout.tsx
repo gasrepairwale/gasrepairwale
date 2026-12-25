@@ -40,7 +40,7 @@ const business = {
       "@id": `${SITE.url}/locations/${c.slug}#branch`,
       name: `${SITE.name}, ${c.name}`,
       url: `${SITE.url}/locations/${c.slug}`,
-      image: `${SITE.url}/images/services/hero.webp`,
+      image: `${SITE.url}/images/services/hero-technician.webp`,
       telephone: `+${c.phoneRaw}`,
       priceRange: "₹₹",
       parentOrganization: { "@id": `${SITE.url}/#org` },
