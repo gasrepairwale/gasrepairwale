@@ -27,7 +27,7 @@ export default function AboutPage() {
       </div></div>
       <section className="border-b border-line"><ul className="wrap grid grid-cols-2 gap-4 py-10 lg:grid-cols-4">
         {([[CalendarDays, SITE.since, "Working since"], [MapPin, String(AREAS.length), "Areas in three cities"], [Wrench, String(SERVICES.length), "Services with details"], [ShieldCheck, `${WARRANTY_MONTHS} months`, "Repair warranty"]] as const).map(([Icon, n, t]) => (
-          <li key={t} className="rounded-3xl bg-cream p-6"><Icon className="h-6 w-6 text-flame" aria-hidden /><p className="mt-4 font-display text-4xl font-extrabold">{n}</p><p className="mt-1 text-body">{t}</p></li>
+          <li key={t} className="rounded-3xl bg-cream p-4 sm:p-6"><Icon className="h-6 w-6 text-flame" aria-hidden /><p className="mt-4 font-display text-2xl sm:text-4xl font-extrabold">{n}</p><p className="mt-1 text-body">{t}</p></li>
         ))}
       </ul></section>
       <section className="section"><div className="wrap"><Heading icon={BadgeIndianRupee} eyebrow="How we charge" title="Check every rate" accent="before calling us" /><PriceRules /></div></section>
