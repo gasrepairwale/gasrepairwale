@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { Bricolage_Grotesque, Inter } from "next/font/google"
 import type { ReactNode } from "react"
 import { CITIES, SITE } from "@/lib/site"
+import { BackToTop } from "./_components/BackToTop"
 import { BookingProvider } from "./_components/BookingProvider"
 import { Footer } from "./_components/Footer"
 import { Header } from "./_components/Header"
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Header />
           <main id="main">{children}</main>
           <Footer />
+          <BackToTop />
           <StickyBar />
           <Tracker />
         </BookingProvider>
