@@ -47,7 +47,7 @@ export const GUIDES: Guide[] = [
       { title: "Why vessels turn black", text: "The black layer is soot from gas that has not burned fully. Scrubbing the vessel will not stop it. It ends when the flame is blue again." },
     ],
     faqs: [
-      { q: "Can I clean the jet with a pin?", a: "Avoid it. The jet hole is measured, and a pin can widen it. That makes the flame more yellow and uses more gas." },
+      { q: "Can I clean the jet with a pin?", a: "Do not try it at home. The jet hole is measured, and a pin of the wrong size widens it. That makes the flame more yellow and uses more gas." },
       { q: "Does a yellow flame use more gas?", a: "Usually yes. Part of the gas is wasted as soot, so the same cooking takes longer." },
       { q: "How much does it cost to fix?", a: "A check-up visit is ₹149 and is adjusted in the bill if you repair. Mixing tube prices are on our price list. Labour is extra, up to ₹299 per appliance." },
     ],
@@ -80,7 +80,7 @@ export const GUIDES: Guide[] = [
       ],
     },
     more: [
-      { title: "Low flame after shifting to piped gas", text: "PNG runs at a lower pressure than a cylinder. A stove with LPG jets gives a small, weak flame on PNG until the jets are changed. This is a planned job and not a fault in the stove." },
+      { title: "Low flame after shifting to piped gas", text: "PNG runs at a lower pressure than a cylinder. A stove with LPG jets gives a small, weak flame on PNG until the jets are changed. The stove itself is fine." },
       { title: "When only the big burner is low", text: "The big burner needs the most gas, so it shows a supply problem first. Test it with the other burners off. If it improves, look at the pipe and regulator before you spend on the burner." },
     ],
     faqs: [
@@ -258,7 +258,7 @@ export const GUIDES: Guide[] = [
     steps: {
       title: "How to work it out",
       items: [
-        "Note every fault, so you compare the full cost and not one part.",
+        "Note every fault, so you compare the full cost.",
         "Add up the parts on the price list and include labour.",
         "Check whether the stove is still under the maker's warranty. If it is, call the brand first.",
         "Compare the total with a new stove that has the same number of burners.",
@@ -271,7 +271,7 @@ export const GUIDES: Guide[] = [
     faqs: [
       { q: "How do I get an exact quote?", a: "Book a ₹149 check-up. The technician finds every fault and gives you the total before any work. The fee is adjusted if you go ahead." },
       { q: "What if I decide not to repair?", a: "You pay only the ₹149 visit fee." },
-      { q: "Do you sell new stoves?", a: "No. We repair stoves and hobs, and we can fit a new hob that you have bought." },
+      { q: "Do you sell new stoves?", a: "No. We repair stoves and hobs, and we can fit a new stove or hob that you have bought." },
     ],
     services: ["gas-stove-repair/gas-stove-check-up", "gas-stove-repair/stove-burner-replacement", "gas-hob-repair/hob-check-up"],
   },

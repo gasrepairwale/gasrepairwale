@@ -165,5 +165,5 @@ export function TrustChips() {
 /** schema.org offer for a service, or undefined when it has no listed price. */
 export function offerSchema(s: Service) {
   const r = priceRange(s)
-  return r ? { "@type": "AggregateOffer", priceCurrency: "INR", lowPrice: r.min, highPrice: r.max, offerCount: s.groups.flatMap((g) => g.options).length } : undefined
+  return r ? { "@type": "AggregateOffer", priceCurrency: "INR", lowPrice: r.min, highPrice: r.max, offerCount: s.groups.flatMap((g) => g.options).filter((o) => !o.addOn).length } : undefined
 }

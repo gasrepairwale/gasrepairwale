@@ -18,6 +18,8 @@ export interface Option {
   price: number | null
   unit?: string
   note?: string
+  /** Small extra such as a nut. Left out of the "Starts at" price. */
+  addOn?: boolean
 }
 
 export interface OptionGroup {
@@ -157,12 +159,12 @@ const ALL_SERVICES: Service[] = [
   {
     id: "stove-minor-repair", category: "gas-stove-repair", name: "Gas stove minor repair", kind: "parts", time: "30 mins", image: "stove-minor-repair", popular: true,
     points: ["Blocked burner, loose knob, pipe or ignition wire", "No new part needed for most of these jobs", "Flame checked on every burner"],
-    about: "Many stove problems need adjustment and not a new part. A burner with some holes blocked gives a broken flame. A jet clogged with boiled-over milk gives a low flame. A knob that slips usually needs refitting. Pick the job here if you already know the problem. If you are unsure, book a check-up first.",
+    about: "Many stove problems only need an adjustment. A burner with some holes blocked gives a broken flame. A jet clogged with boiled-over milk gives a low flame. A knob that slips usually needs refitting. Pick the job here if you already know the problem. If you are unsure, book a check-up first.",
     included: ["Adjustment or unblocking of the selected part", "Flame check on every burner"], excluded: [LABOUR_EXTRA, "New spare parts"],
     groups: [{ name: "Select repair", pick: "many", options: [o("knob-adjustment", "Knob adjustment", 309), o("pipe-adjustment", "Pipe adjustment", 309), o("wire-adjustment", "Ignition wire adjustment", 309), o("burner-block", "Blocked burner clearing", 309), o("jet-repair", "Jet unblocking and repair", 399)] }],
     faqs: [
       { q: "Why is only one burner burning low?", a: "The jet or burner holes of that burner are usually blocked. If all burners are low, the cause is more often the regulator, pipe or cylinder." },
-      { q: "Is it safe to clean the jet with a pin?", a: "Avoid it. A pin can widen the jet hole, which makes the flame yellow and uses more gas." },
+      { q: "Is it safe to clean the jet with a pin?", a: "Do not try it at home. A pin of the wrong size widens the jet hole, which makes the flame yellow and uses more gas. The technician uses one that fits the jet." },
     ],
   },
   {
@@ -192,7 +194,7 @@ const ALL_SERVICES: Service[] = [
     points: ["For yellow flame that returns after cleaning", "Small, large, jumbo and auto-ignition tubes", "Fresh nut available if the thread is worn"],
     about: "The mixing tube blends gas with air below the burner. A rusted or blocked tube lets in too little air, so the flame turns yellow and blackens your vessels. If cleaning the burner has not helped, the tube is the next part to check.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA, "Burner head"],
-    groups: [{ name: "Select tube", pick: "many", options: [o("small", "Small mixing tube", 249, { note: "Below 78 mm" }), o("large-jumbo", "Large or jumbo mixing tube", 449, { note: "Below 92 mm" }), o("auto-ignition", "Auto-ignition mixing tube", 449), o("nut", "Mixing tube nut", 189)] }],
+    groups: [{ name: "Select tube", pick: "many", options: [o("small", "Small mixing tube", 249, { note: "Below 78 mm" }), o("large-jumbo", "Large or jumbo mixing tube", 449, { note: "Below 92 mm" }), o("auto-ignition", "Auto-ignition mixing tube", 449), o("nut", "Mixing tube nut", 189, { addOn: true })] }],
     faqs: [{ q: "Why do my vessels turn black?", a: "Black soot comes from a yellow flame, which means the gas is not getting enough air. The usual causes are a dirty burner, a blocked mixing tube or a wrong jet." }],
   },
   {
@@ -208,7 +210,7 @@ const ALL_SERVICES: Service[] = [
     points: ["Plastic and metal knobs", "For melted, cracked or slipping knobs", "Works for stoves and many hobs"],
     about: "Knobs crack or melt from heat and start slipping on the valve pin, which makes it hard to tell if the gas is fully off. A new knob is a small, quick fix. Select the number of knobs you need. If the pin itself is worn, the technician will show you before suggesting a valve.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA, "Gas valve"],
-    groups: [{ name: "Select knob", pick: "many", options: [o("plastic", "Plastic knob", 39, { unit: "per knob" }), o("metal", "Metal knob", 109, { unit: "per knob" }), o("dial", "Knob dial", 25, { unit: "per dial" })] }],
+    groups: [{ name: "Select knob", pick: "many", options: [o("plastic", "Plastic knob", 39, { unit: "per knob" }), o("metal", "Metal knob", 109, { unit: "per knob" }), o("dial", "Knob dial", 25, { unit: "per dial", addOn: true })] }],
     faqs: [{ q: "Can I change just one knob?", a: "Yes. If you want all knobs to match, select the full set." }],
   },
   {
@@ -247,7 +249,7 @@ const ALL_SERVICES: Service[] = [
     id: "hob-jet-and-minor-repair", category: "gas-hob-repair", name: "Hob jet and minor repair", kind: "parts", time: "30 mins", image: "hob-jet-and-minor-repair",
     points: ["For low or uneven flame", "Blocked jet opened and cleaned", "Flame checked at low and high"],
     about: "A hob burner with a weak flame often has a blocked jet. Food and water fall through the burner opening and settle there. The technician removes the burner, clears the jet and checks the flame at low and high settings.",
-    included: PART_INCLUDED, excluded: [LABOUR_EXTRA],
+    included: ["Jet unblocking and cleaning", "Flame check at low and high"], excluded: [LABOUR_EXTRA, "New spare parts"],
     groups: [{ name: "Select repair", pick: "many", options: [o("minor-repair", "Jet unblocking and minor repair", 409)] }],
     faqs: [{ q: "How can I stop the jet from blocking again?", a: "Wipe spills once the burner cools, and keep the burner cap on when you wash the glass so water does not run inside." }],
   },
@@ -378,7 +380,7 @@ const ALL_SERVICES: Service[] = [
   {
     id: "gas-leak-check", category: "emergency-gas-repair", name: "Gas leak check", kind: "visit", time: "45 mins", image: "gas-leak-check", popular: true,
     points: ["Stove, hob, pipe, regulator and joints", "Smell gas now? Call, do not book online", "Leak shown to you before repair"],
-    about: "Use this for a faint or on-and-off smell when the gas is already closed. The technician tests every joint from the cylinder or meter to the burner, finds the source and shows it to you. Most leaks come from an old pipe, a loose clamp, a worn valve or the regulator washer. Strong smell right now needs a phone call, not a form.",
+    about: "Use this for a faint or on-and-off smell when the gas is already closed. The technician tests every joint from the cylinder or meter to the burner, finds the source and shows it to you. Most leaks come from an old pipe, a loose clamp, a worn valve or the regulator washer. If the smell is strong right now, call us instead of filling the form.",
     included: ["Leak check from supply to burner", "Making the connection safe", "Repair quote before work"], excluded: ["Spare parts and repair labour", "Leaks before your gas meter, which your gas company must handle"],
     groups: [{ name: "Where is the smell?", pick: "one", options: [o("stove", "Near the gas stove", 149), o("hob", "Near the hob", 149), o("cylinder", "Near the cylinder or regulator", 149), o("pipe", "Along the pipe or in a cabinet", 149), o("not-sure", "Not sure", 149)] }],
     faqs: [
@@ -405,7 +407,7 @@ const ALL_SERVICES: Service[] = [
     faqs: [{ q: "Can you come before we open?", a: "Yes. Share your timings while booking and we will confirm a slot that suits your kitchen." }],
   },
   {
-    id: "commercial-gas-line", category: "commercial-bhatti", name: "Commercial gas line and manifold", kind: "quote", time: "After site visit", image: "commercial-gas-line",
+    id: "commercial-gas-line", category: "commercial-bhatti", name: "Commercial gas line and manifold", kind: "quote", time: "Depends on the site", image: "commercial-gas-line",
     points: ["Cylinder manifold repair and new lines", "Shut-off valves for each section", "Pressure tested before use"],
     about: "For restaurants that run several cylinders on one line. We repair leaking manifold joints, change pigtail hoses and valves, and lay lines for new equipment. The quote follows a site visit because pipe size depends on the number and type of burners.",
     included: ["Site visit and measurement", "Itemised quote", "Pressure test before handover"], excluded: ["Statutory licences and approvals", "Civil work"],

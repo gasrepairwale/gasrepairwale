@@ -9,9 +9,9 @@ export const servicePath = (s: Pick<Service, "category" | "id">) => `/services/$
 export const imageSrc = (name: string) => `/images/services/${name}.webp`
 export const optionsOf = (s: Service) => s.groups.flatMap((g) => g.options)
 
-/** Lowest and highest listed price, or null when the service is quoted after a visit. */
+/** Lowest and highest listed price without add-ons such as a nut, or null when the service is quoted after a visit. */
 export function priceRange(s: Service): { min: number; max: number } | null {
-  const prices = optionsOf(s).flatMap((o) => (o.price === null ? [] : [o.price]))
+  const prices = optionsOf(s).flatMap((o) => (o.price === null || o.addOn ? [] : [o.price]))
   return prices.length ? { min: Math.min(...prices), max: Math.max(...prices) } : null
 }
 

@@ -18,6 +18,8 @@ type Props = { params: Promise<{ city: string; area: string }> }
 export const dynamicParams = false
 export const generateStaticParams = () => AREAS.map((a) => ({ city: a.city, area: a.slug }))
 
+const list = (names: string[]) => new Intl.ListFormat("en-GB").format(names)
+
 const find = (city: string, slug: string) => AREAS.find((a) => a.city === city && a.slug === slug)
 
 export async function generateMetadata({ params }: Props) {
@@ -39,7 +41,7 @@ export default async function AreaPage({ params }: Props) {
   return (
     <>
       <LocationHero city={c} place={a.name} title="Gas stove repair in" crumbs={<Crumbs items={[["Areas", "/locations"], [c.name, `/locations/${c.slug}`], [a.name, path]]} />}>
-        <p className="mt-3 text-lg text-body">Stove, hob and gas pipe repair at your home in {a.name} ({a.pincode}), including homes near {a.landmarks.slice(0, 3).join(", ")}.</p>
+        <p className="mt-3 text-lg text-body">Stove, hob and gas pipe repair at your home in {a.name} ({a.pincode}), including homes near {list(a.landmarks.slice(0, 3))}.</p>
         <p className="mt-4 flex items-center gap-2 font-semibold"><Clock className="h-5 w-5 text-flame" aria-hidden />Usual arrival after confirmation: {a.arrival}</p>
       </LocationHero>
 
@@ -69,9 +71,9 @@ export default async function AreaPage({ params }: Props) {
       <FaqList title={`Gas repair in ${a.name}:`} accent="questions" faqs={[
         { q: `How soon can a technician reach ${a.name}?`, a: `Usually ${a.arrival} after we confirm your booking. Traffic and the time of day can change this, and we will tell you on the call.` },
         { q: `How much is a gas stove check-up in ${a.name}?`, a: `₹${INSPECTION_FEE}, adjusted in your bill when you repair. Prices are the same in all areas of ${c.name}.` },
-        { q: `Which parts of ${a.name} do you cover?`, a: `All of PIN code ${a.pincode}, including ${a.landmarks.slice(0, -1).join(", ")} and ${a.landmarks[a.landmarks.length - 1]}.` },
+        { q: `Which parts of ${a.name} do you cover?`, a: `All of PIN code ${a.pincode}, including ${list(a.landmarks)}.` },
         { q: `I have piped gas in ${a.name}. Can you repair my stove?`, a: `Yes. We work on the stove, hob and pipe after the meter. The meter and supply line belong to ${c.png.name}, emergency number ${c.png.emergency}.` },
-        { q: `Do you also cover areas around ${a.name}?`, a: `Yes, including ${nearby.slice(0, 4).map((n) => n.name).join(", ")}.` },
+        { q: `Do you also cover areas around ${a.name}?`, a: `Yes, including ${list(nearby.slice(0, 4).map((n) => n.name))}.` },
         { q: "What should I do if I smell gas right now?", a: `Close the cylinder or main valve, open the windows, do not touch switches, step outside and call ${c.phone}. You can also call the LPG helpline 1906.` },
       ]} />
       <CtaBand afterFaq city={c.slug} title={`Need a technician in ${a.name}?`} />

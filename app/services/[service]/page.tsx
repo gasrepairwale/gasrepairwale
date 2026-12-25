@@ -69,7 +69,7 @@ export default async function CategoryPage({ params }: Props) {
       <Problems category={c.slug} />
 
       <section id="prices" className="section"><div className="wrap">
-        <Heading icon={BadgeIndianRupee} eyebrow="Price list" title={c.short} accent="prices">₹{INSPECTION_FEE} visit fee is adjusted in the bill. Labour for parts and minor repairs is extra, up to ₹{LABOUR_CAP} per appliance.</Heading>
+        <Heading icon={BadgeIndianRupee} eyebrow="Price list" title={c.short} accent="prices">₹{INSPECTION_FEE} visit fee is adjusted in the bill. {servicesIn(c.slug).every((s) => s.kind === "quote") ? "The rest is in your written quote." : `Labour for parts and minor repairs is extra, up to ₹${LABOUR_CAP} per appliance.`}</Heading>
         <RateTable services={services} caption={`${c.name} price list`} />
       </div></section>
 
