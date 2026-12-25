@@ -1,12 +1,13 @@
 import {
   BadgeCheck, Cable, CalendarCheck, ChefHat, CircleDot, ClipboardCheck, Cog, CookingPot, Cylinder, Disc3, Factory, Flame, Grid2x2,
-  Hammer, Heater, Layers, Pipette, RefreshCw, Route, ScanSearch, Settings2, Siren, Spline, Wrench, Zap, type LucideIcon,
+  Hammer, Heater, Layers, Pipette, RefreshCw, Route, ScanSearch, Settings2, Siren, Sparkles, Spline, Wrench, Zap, type LucideIcon,
 } from "lucide-react"
 
 /** Icon for each category slug and service id. */
 const ICONS: Record<string, LucideIcon> = {
   "gas-stove-repair": Flame,
   "gas-hob-repair": Heater,
+  "burner-descaling": Sparkles,
   "gas-pipeline-installation": Spline,
   "emergency-gas-repair": Siren,
   "commercial-bhatti": ChefHat,
@@ -28,6 +29,9 @@ const ICONS: Record<string, LucideIcon> = {
   "hob-burner-ring-cap": Layers,
   "hob-pipe-and-tube-replacement": Pipette,
   "hob-installation": Hammer,
+
+  "gas-stove-cleaning": Flame,
+  "hob-cleaning": Heater,
 
   "gas-pipeline-repair": Spline,
   "gas-pipe-replacement": Cable,

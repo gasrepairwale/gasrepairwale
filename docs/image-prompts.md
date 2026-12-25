@@ -12,7 +12,7 @@ Save each file with the name shown.
 | stove-burner-replacement | Four new brass burner heads in a row, small to jumbo |
 | stove-gas-valve-replacement | New brass gas stove valve held above an opened stove |
 | stove-mixing-tube | Aluminium gas stove mixing tubes of three sizes on a cloth |
-| stove-nozzle-and-jet | Close-up of small brass jets and an L-shaped nozzle |
+| stove-nozzle-and-jet | Close-up of an L-shaped brass nozzle and a cast iron one |
 | stove-knob-replacement | Hand fitting a new black knob on a steel gas stove |
 | stove-stand-tray-legs | Pan support, steel drip tray and rubber feet laid out on a counter |
 | hob-check-up | Technician's hands checking a built-in black glass hob with blue flames |
@@ -23,6 +23,8 @@ Save each file with the name shown.
 | hob-burner-ring-cap | Brass and black hob ring caps in different sizes |
 | hob-pipe-and-tube-replacement | Metal gas distribution pipes under an opened hob |
 | hob-installation | Hands lowering a new glass hob into a granite cut-out |
+| gas-stove-cleaning | Opened gas stove with clean burners and trays laid on a cloth |
+| hob-cleaning | Gloved hands wiping a built-in hob, burner caps removed |
 | gas-pipeline-repair | Hands tightening a brass joint on a wall-mounted copper gas pipe with two spanners |
 | gas-pipe-replacement | New orange gas hose being clamped to a stove inlet |
 | lpg-to-png-conversion | Small brass jet being changed on a stove, piped gas valve on the wall |

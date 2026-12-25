@@ -8,11 +8,11 @@ export const ANSWERS: Record<string, Faq> = {
   },
   "gas-stove-repair": {
     q: "How much does gas stove repair cost at home?",
-    a: "A gas stove check-up costs ₹149, and that amount is adjusted in your bill if you go ahead. Minor repairs start at ₹309 and a small brass burner is ₹349. Labour is extra, up to ₹379 per appliance. You see the full price and agree to it before the technician starts.",
+    a: "A gas stove check-up costs ₹149, and that amount is adjusted in your bill if you go ahead. Minor repairs start at ₹309 and a small brass burner is ₹349. Labour is extra, up to ₹299 per appliance. You see the full price and agree to it before the technician starts.",
   },
   "gas-hob-repair": {
     q: "How much does hob repair cost at home?",
-    a: "A hob check-up costs ₹149, adjusted in your bill if you repair. Ignition parts start at ₹139 for a wire. Valves and burners cost more and are priced by type on this page. Labour is extra, up to ₹379 per appliance. Most hobs are repaired at your counter without removing them from the house.",
+    a: "A hob check-up costs ₹149, adjusted in your bill if you repair. Ignition parts start at ₹139 for a wire. Valves and burners cost more and are priced by type on this page. Labour is extra, up to ₹299 per appliance. Most hobs are repaired at your counter without removing them from the house.",
   },
   "gas-pipeline-installation": {
     q: "How does gas pipeline repair work?",
@@ -21,6 +21,10 @@ export const ANSWERS: Record<string, Faq> = {
   "emergency-gas-repair": {
     q: "Who should I call for a gas leak?",
     a: "Get outside first. For a leaking cylinder, call 1906, the national LPG emergency helpline. For a leak at the meter or in the building line, call your piped gas company. For the pipe, regulator, stove or hob inside your kitchen, call us. The leak check visit is ₹149, adjusted in the repair bill.",
+  },
+  "burner-descaling": {
+    q: "How much does gas stove cleaning cost at home?",
+    a: "Gas stove cleaning costs ₹599 and hob cleaning costs ₹799, with labour included. The technician opens the stove or hob, cleans the burners, nozzles and inner parts, puts it back and checks every flame. If a part is worn, you see its price first and decide.",
   },
   "commercial-bhatti": {
     q: "How is commercial kitchen repair priced?",
@@ -48,6 +52,10 @@ export const CATEGORY_FAQS: Record<string, Faq[]> = {
     { q: "What does LPG smell like?", a: "Like rotten eggs or cabbage. Cooking gas has no smell of its own, so the smell is added to warn you about a leak." },
     { q: "Can a gas leak happen when the stove is off?", a: "Yes. If the cylinder or main valve is open, gas can leak from the regulator, the pipe or a joint even when no burner is on. Close the valve at night." },
     { q: "Is it safe to use soapy water to find a leak?", a: "Yes, for a faint smell with no flame nearby. Bubbles show the leak. Never use a match." },
+  ],
+  "burner-descaling": [
+    { q: "Is the visit fee extra when I book cleaning?", a: "No. You pay the listed cleaning price. Spare parts are extra, and only if you agree to them." },
+    { q: "What should I do before the technician comes?", a: "Turn the stove off an hour earlier so it is cool, and clear the counter around it." },
   ],
   "commercial-bhatti": [
     { q: "Which commercial equipment do you repair?", a: "Bhattis, Chinese ranges, multi-burner stoves and the gas lines and manifolds that feed them." },

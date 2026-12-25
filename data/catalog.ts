@@ -58,7 +58,7 @@ export interface Category {
 }
 
 export const INSPECTION_FEE = 149
-export const LABOUR_CAP = 379
+export const LABOUR_CAP = 299
 /** Applies to every service, new pipelines included. */
 export const WARRANTY_MONTHS = 2
 
@@ -70,10 +70,10 @@ export const PRICE_NOTES: Record<PriceKind, string> = {
 }
 
 /**
- * Categories switched off for now. They vanish from every page, menu, price list and the sitemap.
- * To bring steam cleaning back: empty this list and remove the "burner-descaling" redirects in next.config.mjs.
+ * Category slugs to switch off. They vanish from every page, menu, price list and the sitemap.
+ * Add a temporary redirect for the slug in next.config.mjs so old links keep working.
  */
-const HIDDEN_CATEGORIES = ["burner-descaling"]
+const HIDDEN_CATEGORIES: string[] = []
 
 const ALL_CATEGORIES: Category[] = [
   {
@@ -94,11 +94,11 @@ const ALL_CATEGORIES: Category[] = [
   },
   {
     slug: "burner-descaling",
-    name: "Stove and hob steam cleaning",
-    short: "Steam cleaning",
+    name: "Gas stove and hob cleaning",
+    short: "Stove cleaning",
     image: "clean-flame",
-    intro: "Deep steam cleaning of burners, nozzles and inner parts to clear grease and bring back an even blue flame.",
-    description: "Gas stove steam cleaning from ₹359 and hob steam cleaning from ₹499, labour included. Burners, nozzles and inner parts cleaned at your home.",
+    intro: "We open the stove or hob, clean the burners, nozzles and inner parts, and check the flame before we leave.",
+    description: "Gas stove cleaning for ₹599 and hob cleaning for ₹799 at home, labour included. Burners, nozzles and inner parts cleaned, then the flame is checked.",
   },
   {
     slug: "gas-pipeline-installation",
@@ -196,12 +196,12 @@ const ALL_SERVICES: Service[] = [
     faqs: [{ q: "Why do my vessels turn black?", a: "Black soot comes from a yellow flame, which means the gas is not getting enough air. The usual causes are a dirty burner, a blocked mixing tube or a wrong jet." }],
   },
   {
-    id: "stove-nozzle-and-jet", category: "gas-stove-repair", name: "Nozzle and jet replacement", kind: "parts", time: "20 mins", image: "brass-parts",
-    points: ["Fixes low or weak flame from a damaged jet", "Jet matched to LPG or PNG", "L nozzle in brass or cast iron"],
-    about: "The jet is a tiny brass piece with a measured hole that decides how much gas reaches the burner. LPG and PNG need different hole sizes. The L nozzle is the bent inlet where the gas pipe joins the stove. Replace it if the pipe slips off easily or the end is worn.",
+    id: "stove-nozzle-and-jet", category: "gas-stove-repair", name: "L nozzle replacement", kind: "parts", time: "20 mins", image: "brass-parts",
+    points: ["For a gas pipe that slips off the stove inlet", "L nozzle in brass or cast iron", "Joint leak checked after fitting"],
+    about: "The L nozzle is the bent inlet where the gas pipe joins the stove. Replace it if the pipe slips off easily, the end is worn or gas leaks at that joint. The technician fits the new nozzle, puts the pipe back, tightens the clamp and checks the joint for leaks.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA, "Gas pipe"],
-    groups: [{ name: "Select part", pick: "many", options: [o("jet", "Jet", 25, { unit: "per jet" }), o("cast-iron-l-nozzle", "Cast iron L nozzle", 349), o("brass-l-nozzle", "Brass L nozzle", 549)] }],
-    faqs: [{ q: "Do I need new jets when I shift from LPG to PNG?", a: "Yes. PNG has lower pressure and needs a different jet size. See our LPG to PNG conversion service." }],
+    groups: [{ name: "Select part", pick: "many", options: [o("cast-iron-l-nozzle", "Cast iron L nozzle", 349), o("brass-l-nozzle", "Brass L nozzle", 549)] }],
+    faqs: [{ q: "Brass or cast iron, which nozzle should I take?", a: "Match the one already on your stove if you are not sure. The technician shows you the old nozzle and confirms the fit before changing it." }],
   },
   {
     id: "stove-knob-replacement", category: "gas-stove-repair", name: "Stove and hob knob replacement", kind: "parts", time: "15 mins", image: "stove-knob", popular: true,
@@ -245,10 +245,10 @@ const ALL_SERVICES: Service[] = [
   },
   {
     id: "hob-jet-and-minor-repair", category: "gas-hob-repair", name: "Hob jet and minor repair", kind: "parts", time: "30 mins", image: "hob-repair",
-    points: ["For low or uneven flame", "Jet unblocking, regular jets and large jets", "Matched to LPG or PNG"],
-    about: "A hob burner with a weak flame often has a blocked jet. Food and water fall through the burner opening and settle there. The technician removes the burner, clears or changes the jet and checks the flame at low and high settings.",
+    points: ["For low or uneven flame", "Blocked jet opened and cleaned", "Flame checked at low and high"],
+    about: "A hob burner with a weak flame often has a blocked jet. Food and water fall through the burner opening and settle there. The technician removes the burner, clears the jet and checks the flame at low and high settings.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA],
-    groups: [{ name: "Select repair", pick: "many", options: [o("minor-repair", "Jet unblocking and minor repair", 409), o("jet", "Regular jet", 29, { unit: "per jet" }), o("large-jet", "Large jet", 45, { unit: "per jet" })] }],
+    groups: [{ name: "Select repair", pick: "many", options: [o("minor-repair", "Jet unblocking and minor repair", 409)] }],
     faqs: [{ q: "How can I stop the jet from blocking again?", a: "Wipe spills once the burner cools, and keep the burner cap on when you wash the glass so water does not run inside." }],
   },
   {
@@ -293,33 +293,33 @@ const ALL_SERVICES: Service[] = [
     faqs: [{ q: "I smell gas from under the hob. What should I do?", a: "Close the cylinder or main valve, do not switch any light on or off, open the windows and call us." }],
   },
   {
-    id: "hob-installation", category: "gas-hob-repair", name: "Hob installation", kind: "service", time: "1 hr", image: "hob-repair",
-    points: ["Fitting into an existing counter cut-out", "Gas connection and leak check", "Short demo of every burner"],
-    about: "For a new hob that needs to go into a counter with the cut-out already made. The technician sets the hob, connects the gas pipe, checks each joint for leaks and shows you how the burners and ignition work. Keep the hob manual ready, as each brand has its own clearance rules.",
-    included: ["Placing and fixing the hob", "Gas connection", "Leak check and demo"], excluded: ["Cutting or resizing granite", "New gas pipe or pipeline changes"],
-    groups: [{ name: "Select", pick: "one", options: [o("installation-demo", "Hob installation and demo", 479)] }],
+    id: "hob-installation", category: "gas-hob-repair", name: "Hob and gas stove installation", kind: "service", time: "1 hr", image: "hob-repair",
+    points: ["Built-in hob or counter-top gas stove", "Gas connection and leak check", "Short demo of every burner"],
+    about: "For a new gas stove, or a new hob that goes into a counter with the cut-out already made. The technician sets it in place, connects the gas pipe, checks each joint for leaks and shows you how the burners and ignition work. Keep the manual ready, as each brand has its own clearance rules.",
+    included: ["Placing and fixing the hob or stove", "Gas connection", "Leak check and demo"], excluded: ["Cutting or resizing granite", "New gas pipe or pipeline changes"],
+    groups: [{ name: "Select", pick: "one", options: [o("installation-demo", "Hob installation and demo", 479), o("stove-installation", "Gas stove installation", 529)] }],
     faqs: [{ q: "Do you cut the granite?", a: "No. Please get the cut-out made by a granite worker using the size in your hob manual." }],
   },
 
-  /* ---------- Steam cleaning ---------- */
+  /* ---------- Cleaning ---------- */
   {
-    id: "gas-stove-steam-cleaning", category: "burner-descaling", name: "Gas stove steam cleaning", kind: "service", time: "1 hr", image: "clean-flame", popular: true,
-    points: ["Burners, nozzles and inner parts steam cleaned", "Leak and flame check included", "Kitchen counter cleaned after the work"],
-    about: "Grease and food collect inside burners where a cloth cannot reach. The technician turns off the gas, takes the stove apart, steam cleans the burners, nozzles and trays, then puts it back and checks each flame. It suits stoves that burn unevenly or have not been serviced for six months or more. Cleaning does not fix a worn part, so you are told if something needs replacing.",
-    included: ["Inspection before cleaning", "Steam cleaning of burners, nozzles and trays", "Flame and leak check", "Clean-up after work"], excluded: ["Spare parts", "Rust or burn marks that are permanent"],
-    groups: [{ name: "Number of burners", pick: "one", options: [o("2-burner", "2 burners", 359), o("3-burner", "3 burners", 359), o("4-burner", "4 or more burners", 409)] }],
+    id: "gas-stove-cleaning", category: "burner-descaling", name: "Gas stove cleaning", kind: "service", time: "1 hr", image: "clean-flame", popular: true,
+    points: ["Burners, nozzles and inner parts cleaned", "Leak and flame check included", "Kitchen counter cleaned after the work"],
+    about: "Grease and food collect inside burners where a cloth cannot reach. The technician turns off the gas, takes the stove apart, cleans the burners, nozzles and trays, then puts it back and checks each flame. It suits stoves that burn unevenly or have not been serviced for six months or more. Cleaning does not fix a worn part, so you are told if something needs replacing.",
+    included: ["Inspection before cleaning", "Cleaning of burners, nozzles and trays", "Flame and leak check", "Clean-up after work"], excluded: ["Spare parts", "Rust or burn marks that are permanent"],
+    groups: [{ name: "Select", pick: "one", options: [o("stove-cleaning", "Gas stove cleaning", 599)] }],
     faqs: [
       { q: "How often should a stove be serviced?", a: "Once or twice a year is enough for most homes. Do it sooner if the flame turns yellow or uneven." },
       { q: "Will cleaning fix a low flame?", a: "It does when the cause is dirt. If a jet or valve is damaged, the technician shows you and quotes the part." },
     ],
   },
   {
-    id: "hob-steam-cleaning", category: "burner-descaling", name: "Hob steam cleaning", kind: "service", time: "1 hr 15 mins", image: "hob-repair", popular: true,
+    id: "hob-cleaning", category: "burner-descaling", name: "Hob cleaning", kind: "service", time: "1 hr 15 mins", image: "hob-repair", popular: true,
     points: ["Glass, burners and inner parts cleaned", "For 2, 3, 4 and 5 burner hobs", "Ignition checked on every burner"],
-    about: "Spills on a hob run under the burner caps and dry on the jets and ignition pins. The technician opens the hob, steam cleans the burners and inner parts, dries the ignition points and tests every burner. Wet ignition is a common cause of clicking, so parts are dried before the hob is closed.",
-    included: ["Inspection before cleaning", "Steam cleaning of burners, nozzles and glass", "Ignition, flame and leak check", "Clean-up after work"], excluded: ["Spare parts", "Scratches on glass"],
-    groups: [{ name: "Number of burners", pick: "one", options: [o("2-burner", "2 burners", 499), o("3-burner", "3 burners", 549), o("4-burner", "4 burners", 589), o("5-burner", "5 burners", 639)] }],
-    faqs: [{ q: "Can steam damage the glass?", a: "The hob is cleaned only when cool, and steam is used on the metal parts. Existing cracks are pointed out before work starts." }],
+    about: "Spills on a hob run under the burner caps and dry on the jets and ignition pins. The technician opens the hob, cleans the burners and inner parts, dries the ignition points and tests every burner. Wet ignition is a common cause of clicking, so parts are dried before the hob is closed.",
+    included: ["Inspection before cleaning", "Cleaning of burners, nozzles and glass", "Ignition, flame and leak check", "Clean-up after work"], excluded: ["Spare parts", "Scratches on glass"],
+    groups: [{ name: "Select", pick: "one", options: [o("hob-cleaning", "Hob cleaning", 799)] }],
+    faqs: [{ q: "What if the hob glass already has a crack?", a: "The technician shows you any crack before work starts. The hob is cleaned only when it is cool." }],
   },
 
   /* ---------- Pipe and pipeline ---------- */
@@ -340,7 +340,7 @@ const ALL_SERVICES: Service[] = [
     points: ["ISO-certified stove pipe or 1.5 m flexible pipe", "Both ends clamped and leak checked", "Change it if you see cracks or stiffness"],
     about: "The rubber pipe between the regulator and stove hardens with heat and age. Check the date printed on it and look for cracks near both ends. Replace it if it is damaged or past its date. The technician fits the new pipe, tightens both clamps and checks the joints.",
     included: ["The new pipe", "Clamps at both ends", "Leak check"], excluded: [LABOUR_EXTRA, "New regulator"],
-    groups: [{ name: "Select pipe", pick: "many", options: [o("iso-pipe", "ISO-certified gas stove pipe", 209), o("flexible-pipe", "Flexible gas pipe, 1.5 m", 399)] }],
+    groups: [{ name: "Select pipe", pick: "many", options: [o("iso-pipe", "ISO-certified gas stove pipe", 449), o("flexible-pipe", "Flexible gas pipe, 1.5 m", 399)] }],
     faqs: [{ q: "When should I change the gas pipe?", a: "Follow the expiry date printed on the pipe. Change it earlier if it feels hard, looks cracked or has been bitten by rodents." }],
   },
   {
@@ -348,7 +348,7 @@ const ALL_SERVICES: Service[] = [
     points: ["Jets changed to suit piped gas", "Priced per burner", "Flame set on every burner"],
     about: "Piped natural gas runs at a lower pressure than a cylinder, so a stove set for LPG gives a weak flame on PNG. The technician changes the jets, sets the flame and checks for leaks. Your PNG connection must already be active. Work on the meter or the supply line belongs to your gas company.",
     included: ["Jet change on the selected burners", "Flame setting and leak check"], excluded: [LABOUR_EXTRA, "PNG meter or supply line work"],
-    groups: [{ name: "How many burners?", pick: "many", options: [o("per-burner", "LPG to PNG conversion", 279, { unit: "per burner" })] }],
+    groups: [{ name: "How many burners?", pick: "many", options: [o("per-burner", "LPG to PNG conversion with jet change", 449, { unit: "per burner" })] }],
     faqs: [
       { q: "Can I use my old stove with PNG?", a: "Usually yes, after the jets are changed. A few older models are not suitable, and the technician will tell you." },
       { q: "Can you change it back to LPG?", a: "Yes. The same job is done with LPG jets." },

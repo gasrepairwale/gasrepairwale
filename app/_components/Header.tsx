@@ -119,7 +119,7 @@ export function Header() {
                           )
                         })}
                         <div className="flex flex-col gap-3 p-4">
-                          {["emergency-gas-repair", "commercial-bhatti"].map((slug) => {
+                          {["burner-descaling", "emergency-gas-repair", "commercial-bhatti"].map((slug) => {
                             const cat = getCategory(slug)
                             return cat && (
                               <Link key={slug} href={`/services/${slug}`} className="group flex items-start gap-3 rounded-2xl border border-line p-3.5 transition-colors hover:border-flame">

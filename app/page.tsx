@@ -61,9 +61,9 @@ export default function HomePage() {
       <QuickAnswer id="home" />
 
       <section className="border-b border-line bg-white" data-section="Category strip">
-        <ul className="wrap grid grid-cols-2 gap-3 py-8 md:grid-cols-3 lg:grid-cols-5">
+        <ul className="wrap grid grid-cols-2 gap-3 py-8 md:grid-cols-3 xl:grid-cols-6">
           {CATEGORIES.map((c) => (
-            <li key={c.slug} className="last:max-md:col-span-2"><Link href={`/services/${c.slug}`} className="group flex h-full items-center gap-3 rounded-2xl border border-transparent p-2.5 transition-colors hover:border-line hover:bg-cream"><span className="tile !h-12 !w-12"><ServiceIcon id={c.slug} className="h-6 w-6" /></span><span><span className="block font-bold leading-tight">{c.short}</span><span className="text-sm text-body">{categoryFrom(c.slug)}</span></span></Link></li>
+            <li key={c.slug}><Link href={`/services/${c.slug}`} className="group flex h-full items-center gap-3 rounded-2xl border border-transparent p-2.5 max-[380px]:flex-col max-[380px]:items-start transition-colors hover:border-line hover:bg-cream"><span className="tile !h-12 !w-12"><ServiceIcon id={c.slug} className="h-6 w-6" /></span><span><span className="block font-bold leading-tight">{c.short}</span><span className="text-sm text-body">{categoryFrom(c.slug)}</span></span></Link></li>
           ))}
         </ul>
       </section>
@@ -99,10 +99,10 @@ export default function HomePage() {
       <section className="section bg-cream" data-section="Browse by type">
         <div className="wrap">
           <Heading icon={LayoutGrid} eyebrow="Browse by type" title="What needs" accent="fixing?" />
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
-            {CATEGORIES.map((c, i) => (
-              <Link key={c.slug} href={`/services/${c.slug}`} className={`rise group overflow-hidden rounded-3xl border border-line bg-white transition-shadow hover:shadow-lift ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"} ${i === CATEGORIES.length - 1 ? "sm:max-lg:col-span-2" : ""}`}>
-                <span className={`relative block overflow-hidden ${i < 2 ? "aspect-[2/1]" : "aspect-[16/10]"}`}><Image src={imageSrc(c.image)} alt="" fill sizes="(max-width: 640px) 100vw, 600px" className="object-cover transition-transform duration-500 group-hover:scale-105" /><span className="absolute left-4 top-4 grid h-12 w-12 place-items-center rounded-2xl bg-white text-flame shadow-card"><ServiceIcon id={c.slug} className="h-6 w-6" /></span></span>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {CATEGORIES.map((c) => (
+              <Link key={c.slug} href={`/services/${c.slug}`} className="rise group overflow-hidden rounded-3xl border border-line bg-white transition-shadow hover:shadow-lift">
+                <span className="relative block aspect-[16/10] overflow-hidden"><Image src={imageSrc(c.image)} alt="" fill sizes="(max-width: 640px) 100vw, 600px" className="object-cover transition-transform duration-500 group-hover:scale-105" /><span className="absolute left-4 top-4 grid h-12 w-12 place-items-center rounded-2xl bg-white text-flame shadow-card"><ServiceIcon id={c.slug} className="h-6 w-6" /></span></span>
                 <span className="flex items-center justify-between gap-4 p-5 sm:p-6">
                   <span><span className="block font-display text-xl font-bold leading-snug group-hover:text-flame">{c.name}</span><span className="mt-1 block text-body">{servicesIn(c.slug).length} services. {categoryFrom(c.slug)}</span></span>
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line transition-colors group-hover:border-flame group-hover:bg-flame group-hover:text-white"><ArrowUpRight className="h-5 w-5" aria-hidden /></span>

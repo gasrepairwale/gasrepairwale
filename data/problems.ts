@@ -20,6 +20,11 @@ export const PROBLEMS: Record<string, Problem[]> = {
     { sign: "Low or uneven flame", cause: "Jet is blocked or the wrong size for your gas", service: "hob-jet-and-minor-repair" },
     { sign: "Ring cap is warped or chipped", cause: "Heat damage, so gas escapes unevenly", service: "hob-burner-ring-cap" },
   ],
+  "burner-descaling": [
+    { sign: "Flame is uneven on a gas stove", cause: "Spilled food has dried inside the burner holes", service: "gas-stove-cleaning" },
+    { sign: "Grease under the stove or on the trays", cause: "Oil has collected where a cloth cannot reach", service: "gas-stove-cleaning" },
+    { sign: "Hob burners are sticky or slow to light", cause: "Spills have dried on the jets and ignition pins", service: "hob-cleaning" },
+  ],
   "gas-pipeline-installation": [
     { sign: "Gas smell along the wall or cabinet", cause: "A joint in the line is leaking. Close the valve and call us", service: "gas-pipeline-repair" },
     { sign: "All burners are low together", cause: "Pipe is bent or blocked, or the valve is half shut", service: "gas-pipeline-repair" },

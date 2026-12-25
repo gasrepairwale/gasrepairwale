@@ -49,9 +49,9 @@ export const GUIDES: Guide[] = [
     faqs: [
       { q: "Can I clean the jet with a pin?", a: "Avoid it. The jet hole is measured, and a pin can widen it. That makes the flame more yellow and uses more gas." },
       { q: "Does a yellow flame use more gas?", a: "Usually yes. Part of the gas is wasted as soot, so the same cooking takes longer." },
-      { q: "How much does it cost to fix?", a: "A check-up visit is ₹149 and is adjusted in the bill if you repair. Mixing tube and jet prices are on our price list. Labour is extra, up to ₹379 per appliance." },
+      { q: "How much does it cost to fix?", a: "A check-up visit is ₹149 and is adjusted in the bill if you repair. Mixing tube prices are on our price list. Labour is extra, up to ₹299 per appliance." },
     ],
-    services: ["gas-stove-repair/stove-mixing-tube", "gas-stove-repair/stove-minor-repair", "gas-stove-repair/stove-nozzle-and-jet"],
+    services: ["gas-stove-repair/stove-mixing-tube", "gas-stove-repair/stove-minor-repair", "burner-descaling/gas-stove-cleaning"],
   },
   {
     slug: "low-gas-flame",
@@ -195,7 +195,7 @@ export const GUIDES: Guide[] = [
     faqs: [
       { q: "Can I change the gas pipe myself?", a: "People do, but a loose clamp is a common cause of leaks. If you are not sure, have it fitted and tested." },
       { q: "Can I use a plain green or orange plastic tube?", a: "No. Use a pipe made for LPG with an ISI mark. Ordinary tubes harden quickly and are not made for gas." },
-      { q: "What does a new pipe cost?", a: "Gas pipes start at ₹209 on our price list. Labour is extra, up to ₹379 per appliance, and the leak check is part of the job." },
+      { q: "What does a new pipe cost?", a: "Gas pipes start at ₹399 on our price list. Labour is extra, up to ₹299 per appliance, and the leak check is part of the job." },
     ],
     services: ["gas-pipeline-installation/gas-pipe-replacement", "emergency-gas-repair/regulator-and-hose-check"],
   },
@@ -232,10 +232,10 @@ export const GUIDES: Guide[] = [
     ],
     faqs: [
       { q: "Do I have to buy a new stove for PNG?", a: "Usually not. Most stoves and hobs work after the jets are changed. A few older models do not, and the technician will tell you." },
-      { q: "How much does LPG to PNG conversion cost?", a: "The jet change is ₹279 per burner on our price list, and labour is extra, up to ₹379 per appliance." },
+      { q: "How much does LPG to PNG conversion cost?", a: "Conversion with the jet change is ₹449 per burner on our price list, and labour is extra, up to ₹299 per appliance." },
       { q: "Can I keep a cylinder as backup?", a: "Ask your gas company and LPG dealer, because the rules on holding both can differ. The stove would also need its jets changed each time." },
     ],
-    services: ["gas-pipeline-installation/lpg-to-png-conversion", "gas-stove-repair/stove-nozzle-and-jet", "gas-pipeline-installation/copper-gas-pipeline"],
+    services: ["gas-pipeline-installation/lpg-to-png-conversion", "gas-pipeline-installation/gas-safety-inspection", "gas-pipeline-installation/copper-gas-pipeline"],
   },
   {
     slug: "repair-or-replace-gas-stove",
