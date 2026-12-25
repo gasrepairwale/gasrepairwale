@@ -1,14 +1,19 @@
 import Image from "next/image"
+import Link from "next/link"
 import { notFound } from "next/navigation"
+import { BadgeIndianRupee, MapPin, Tags } from "lucide-react"
+import { AREAS } from "@/data/areas"
 import { CATEGORIES, INSPECTION_FEE, LABOUR_CAP, WARRANTY_DAYS } from "@/data/catalog"
 import { categoryFrom, getCategory, imageSrc, servicePath, servicesIn } from "@/lib/catalog"
 import { pageMeta } from "@/lib/seo"
 import { CITIES, SITE } from "@/lib/site"
 import { BookButton } from "../../_components/BookButton"
 import { ContactLink } from "../../_components/ContactLink"
-import { HowItWorks, offerSchema, RateTable } from "../../_components/Sections"
+import { Estimator } from "../../_components/Estimator"
+import { CtaBand, HowItWorks, offerSchema, Problems, RateTable, TrustChips } from "../../_components/Sections"
 import { ServiceCard } from "../../_components/ServiceCard"
-import { Crumbs, FaqList, Heading, JsonLd } from "../../_components/ui"
+import { Crumbs, Eyebrow, FaqList, Heading, JsonLd } from "../../_components/ui"
+import { ServiceIcon } from "../../_components/icons"
 
 type Props = { params: Promise<{ service: string }> }
 
@@ -29,34 +34,57 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <>
-      <div className="bg-cream"><div className="wrap grid items-center gap-8 py-8 sm:py-12 lg:grid-cols-[1.3fr_1fr]">
-        <div>
+      <div className="border-b border-line bg-cream"><div className="wrap grid items-center gap-10 py-8 sm:py-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+        <div data-section="Hero">
           <Crumbs items={[["Services", "/services"], [c.name, `/services/${c.slug}`]]} />
+          <Eyebrow icon={BadgeIndianRupee}>{services.length} services. {categoryFrom(c.slug)}</Eyebrow>
           <h1 className="h1">{c.name}</h1>
-          <p className="mt-3 text-lg text-body">{c.intro}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <p className="mt-4 text-lg leading-relaxed text-body">{c.intro}</p>
+          <div className="mb-7 mt-6 flex flex-wrap gap-3">
             {leak ? (
-              CITIES.filter((x) => x.slug !== "mumbai").map((x) => <ContactLink key={x.slug} type="call" city={x.slug} className="btn-flame">{x.slug === "pune" ? "Call Pune or Mumbai" : "Call Hyderabad"}</ContactLink>)
+              CITIES.filter((x) => x.slug !== "mumbai").map((x) => <ContactLink key={x.slug} type="call" city={x.slug} service={c.name} className="btn-flame">{x.slug === "pune" ? "Call Pune or Mumbai" : "Call Hyderabad"}</ContactLink>)
             ) : (
-              <><BookButton>Book a visit</BookButton><a href="#prices" className="btn-line">{categoryFrom(c.slug)}, see prices</a></>
+              <><BookButton>Book a visit</BookButton><a href="#prices" className="btn-line">See all prices</a></>
             )}
           </div>
+          <TrustChips />
         </div>
-        <div className="relative hidden aspect-[4/3] overflow-hidden rounded-2xl lg:block"><Image src={imageSrc(c.image)} alt={c.name} fill priority sizes="420px" className="object-cover" /></div>
+        <div className="relative aspect-[16/10] overflow-hidden rounded-3xl shadow-lift lg:aspect-[5/4.4]">
+          <Image src={imageSrc(c.image)} alt={c.name} fill priority sizes="(max-width: 1024px) 100vw, 560px" className="object-cover" />
+          <p className="absolute bottom-4 left-4 flex items-center gap-3 rounded-2xl bg-white p-3 pr-5 shadow-card"><span className="tile"><ServiceIcon id={c.slug} /></span><span><span className="block text-sm text-body">{WARRANTY_DAYS}-day warranty</span><strong className="font-display text-lg leading-none">{categoryFrom(c.slug)}</strong></span></p>
+        </div>
       </div></div>
 
       <section className="section"><div className="wrap">
-        <Heading title={`${services.length} services you can book`} />
-        <div className="grid gap-4 lg:grid-cols-2">{services.map((s) => <ServiceCard key={s.id} service={s} />)}</div>
+        <Heading icon={Tags} eyebrow="Services and prices" title="Pick what you" accent="need fixed" />
+        <div className="grid gap-5 lg:grid-cols-2">{services.map((s) => <ServiceCard key={s.id} service={s} />)}</div>
       </div></section>
 
-      <section id="prices" className="section border-t border-line"><div className="wrap">
-        <Heading title={`${c.name} prices`}>₹{INSPECTION_FEE} visit fee is adjusted in the bill. Labour for parts and minor repairs is extra, up to ₹{LABOUR_CAP} per appliance. Repairs carry a {WARRANTY_DAYS}-day warranty.</Heading>
+      <Problems category={c.slug} />
+
+      <section id="prices" className="section"><div className="wrap">
+        <Heading icon={BadgeIndianRupee} eyebrow="Price list" title={c.short} accent="prices">₹{INSPECTION_FEE} visit fee is adjusted in the bill. Labour for parts and minor repairs is extra, up to ₹{LABOUR_CAP} per appliance.</Heading>
         <RateTable services={services} caption={`${c.name} price list`} />
       </div></section>
 
-      <HowItWorks />
-      <FaqList faqs={faqs} />
+      <Estimator category={c.slug} />
+      <div className="border-t border-line"><HowItWorks /></div>
+
+      <section className="section border-t border-line" data-section="Cities"><div className="wrap">
+        <Heading icon={MapPin} eyebrow="Where we work" title={`${c.short} in`} accent="your city" />
+        <ul className="grid gap-4 md:grid-cols-3">
+          {CITIES.map((x) => (
+            <li key={x.slug} className="card p-6 shadow-card">
+              <Link href={`/locations/${x.slug}`} className="font-display text-xl font-bold hover:text-flame">{x.name}</Link>
+              <p className="mt-1 text-body">{AREAS.filter((a) => a.city === x.slug).length} areas covered</p>
+              <ContactLink type="call" city={x.slug} service={c.name} className="btn-line mt-4 w-full">{x.phone}</ContactLink>
+            </li>
+          ))}
+        </ul>
+      </div></section>
+
+      <FaqList faqs={faqs} title={`${c.short}:`} />
+      <CtaBand afterFaq />
       <JsonLd data={{ "@type": "Service", name: c.name, description: c.description, url: `${SITE.url}/services/${c.slug}`, provider: { "@id": `${SITE.url}/#org` }, areaServed: CITIES.map((x) => x.name), hasOfferCatalog: { "@type": "OfferCatalog", name: c.name, itemListElement: services.map((s) => ({ "@type": "Service", name: s.name, url: SITE.url + servicePath(s), offers: offerSchema(s) })) } }} />
     </>
   )

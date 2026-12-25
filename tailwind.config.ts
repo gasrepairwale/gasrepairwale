@@ -6,16 +6,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: { DEFAULT: "#13233A", soft: "#1D3350" },
+        ink: { DEFAULT: "#13233A", soft: "#1D3350", line: "#2B4263" },
         flame: { DEFAULT: "#C8440C", dark: "#A63707", tint: "#FCEBE2", soft: "#FFB28F" },
-        cream: "#F8F5F0",
+        cream: { DEFAULT: "#F8F5F0", dark: "#EFE9DF" },
         line: { DEFAULT: "#DCD5C9", dark: "#B9AF9F" },
         body: "#4A5566",
         leaf: "#0B7A4B",
         whatsapp: "#0E7F48",
       },
-      fontFamily: { sans: ["var(--font-inter)", "system-ui", "sans-serif"] },
-      boxShadow: { card: "0 6px 20px -8px rgba(19,35,58,0.18)" },
+      fontFamily: { display: ["var(--font-display)", "var(--font-inter)", "sans-serif"], sans: ["var(--font-inter)", "system-ui", "sans-serif"] },
+      boxShadow: { card: "0 6px 20px -8px rgba(19,35,58,0.18)", lift: "0 24px 48px -20px rgba(19,35,58,0.28)", menu: "0 32px 64px -16px rgba(19,35,58,0.32)" },
+      keyframes: { drop: { from: { opacity: "0", transform: "translateY(-8px)" } }, sheet: { from: { transform: "translateY(24px)", opacity: "0" } } },
+      animation: { drop: "drop .18s ease-out", sheet: "sheet .24s ease-out" },
     },
   },
   plugins: [],

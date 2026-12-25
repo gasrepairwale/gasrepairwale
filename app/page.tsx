@@ -1,110 +1,126 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Check } from "lucide-react"
+import { ArrowRight, ArrowUpRight, CheckCircle2, Flame, LayoutGrid, MapPin, Spline, Tags } from "lucide-react"
 import { AREAS } from "@/data/areas"
 import { CATEGORIES, INSPECTION_FEE, LABOUR_CAP, WARRANTY_DAYS, type Faq } from "@/data/catalog"
 import { categoryFrom, imageSrc, servicesIn } from "@/lib/catalog"
 import { pageMeta } from "@/lib/seo"
-import { CITIES } from "@/lib/site"
-import { BookingForm } from "./_components/BookingForm"
+import { CITIES, SITE } from "@/lib/site"
+import { BookButton } from "./_components/BookButton"
+import { BookingCard } from "./_components/BookingCard"
 import { Catalogue } from "./_components/Catalogue"
-import { HowItWorks } from "./_components/Sections"
-import { FaqList, Heading } from "./_components/ui"
+import { ContactLink } from "./_components/ContactLink"
+import { Estimator } from "./_components/Estimator"
+import { CtaBand, HowItWorks, Promise as OurPromise, TrustChips } from "./_components/Sections"
+import { Eyebrow, FaqList, Heading } from "./_components/ui"
+import { ServiceIcon } from "./_components/icons"
 
 export const metadata = pageMeta(
   "Gas Stove Repair in Pune, Mumbai & Hyderabad | Gas Repair Wale",
-  "Gas stove and hob repair at home in Pune, Mumbai and Hyderabad. See the price of every repair and part before you book. ₹149 visit fee adjusted in the bill.",
+  "Gas stove, hob and gas pipeline repair at home in Pune, Mumbai and Hyderabad. See the price before you book. ₹149 visit fee adjusted in the bill.",
   "/",
 )
 
 const FAQS: Faq[] = [
   { q: "How much does gas stove repair cost?", a: `The visit is ₹${INSPECTION_FEE} and is adjusted in your bill if you repair. Minor repairs start at ₹309 and a small brass burner is ₹209. Labour for part changes and minor repairs is extra, up to ₹${LABOUR_CAP} per appliance.` },
+  { q: "Do you repair gas pipelines too?", a: `Yes. We repair leaking joints, bent or drilled copper pipe and stuck valves, and we install new lines. The visit is ₹${INSPECTION_FEE}. You get the repair price after the leak test.` },
   { q: "Do I have to pay in advance?", a: "No. You pay after the work is done, by cash or UPI." },
   { q: "What should I do if I smell gas?", a: "Close the cylinder or main valve, put out flames, open doors and windows and do not touch electrical switches. Go outside and call us. For an LPG emergency you can also call 1906." },
   { q: "Do repairs come with a warranty?", a: `Yes. Repairs carry a ${WARRANTY_DAYS}-day warranty. If the same problem returns, we visit again. New pipeline installations carry a 1-year warranty.` },
-  { q: "I do not know what is wrong. What should I book?", a: "Book a gas stove check-up or a hob check-up. The technician finds the fault and quotes from the price list before starting." },
+  { q: "What happens to my phone number?", a: "It goes to our booking team so they can confirm your visit. We do not sell it, and you can ask us to delete it." },
 ]
 
 export default function HomePage() {
   return (
     <>
-      <section className="bg-cream">
-        <div className="wrap grid gap-8 py-8 sm:py-12 lg:grid-cols-[1.1fr_1fr] lg:items-start lg:gap-12">
-          <div>
-            <h1 className="h1">Gas stove and hob repair <span className="text-flame">at your home</span></h1>
-            <p className="mt-4 max-w-xl text-lg text-body">Pick the problem, see the price, book a visit. We serve {AREAS.length} areas in Pune, Mumbai and Hyderabad.</p>
-            <ul className="mt-5 grid gap-2 font-semibold sm:grid-cols-2">
-              {["Price list you can check first", `₹${INSPECTION_FEE} visit, adjusted in the bill`, `${WARRANTY_DAYS}-day repair warranty`, "Pay after the work is done"].map((t) => (
-                <li key={t} className="flex items-center gap-2"><Check className="h-5 w-5 shrink-0 text-leaf" aria-hidden />{t}</li>
-              ))}
-            </ul>
-            <div className="relative mt-7 hidden aspect-[16/9] overflow-hidden rounded-2xl lg:block">
-              <Image src={imageSrc("hero")} alt="Technician repairing a gas stove burner in a home kitchen" fill priority sizes="(max-width: 1024px) 1px, 560px" className="object-cover" />
+      <section className="border-b border-line bg-cream">
+        <div className="wrap grid gap-10 py-9 sm:py-14 lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-14">
+          <div data-section="Hero">
+            <p className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-line bg-white py-1.5 pl-1.5 pr-4 text-sm font-semibold"><span className="grid h-7 w-7 place-items-center rounded-full bg-flame text-white"><Flame className="h-4 w-4" aria-hidden /></span>Repairing gas stoves since {SITE.since}</p>
+            <h1 className="h1">Gas stove, hob and pipeline repair <span className="text-flame">at your home</span></h1>
+            <p className="mb-6 mt-5 max-w-xl text-lg leading-relaxed text-body">Pick the problem, see the price, book a visit. Our technicians cover {AREAS.length} areas in Pune, Mumbai and Hyderabad.</p>
+            <TrustChips />
+            <div className="relative mt-6 hidden overflow-hidden rounded-3xl lg:block">
+              <Image src={imageSrc("hero")} alt="Technician repairing a gas stove burner in a home kitchen" width={1200} height={930} priority sizes="(max-width: 1024px) 1px, 620px" className="aspect-[2/1] w-full object-cover" />
+              <div className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl bg-ink/90 p-3 pl-4 text-sm text-white backdrop-blur">
+                <span><strong className="block">Gas smell or a leak?</strong><span className="text-white/75">Close the valve and call now</span></span>
+                <span className="flex gap-2">{[CITIES[0], CITIES[2]].map((c) => <ContactLink key={c.slug} type="call" city={c.slug} className="btn bg-white !px-4 text-ink hover:bg-cream">{c.slug === "pune" ? "Pune, Mumbai" : c.name}</ContactLink>)}</span>
+              </div>
             </div>
           </div>
-          <div className="card relative p-5 shadow-card sm:p-7">
-            <h2 className="mb-4 text-xl font-extrabold">Book a visit</h2>
-            <BookingForm />
-          </div>
+          <BookingCard />
         </div>
+      </section>
+
+      <section className="border-b border-line bg-white" data-section="Category strip">
+        <ul className="wrap grid grid-cols-2 gap-3 py-8 md:grid-cols-3 lg:grid-cols-5">
+          {CATEGORIES.map((c) => (
+            <li key={c.slug} className="last:max-md:col-span-2"><Link href={`/services/${c.slug}`} className="group flex h-full items-center gap-3 rounded-2xl border border-transparent p-2.5 transition-colors hover:border-line hover:bg-cream"><span className="tile !h-12 !w-12"><ServiceIcon id={c.slug} className="h-6 w-6" /></span><span><span className="block font-bold leading-tight">{c.short}</span><span className="text-sm text-body">{categoryFrom(c.slug)}</span></span></Link></li>
+          ))}
+        </ul>
       </section>
 
       <section className="section" id="services">
         <div className="wrap">
-          <Heading title="Services and prices">Open &ldquo;View details&rdquo; to see every option with its price.</Heading>
+          <Heading icon={Tags} eyebrow="Services and prices" title="Every repair," accent="with its price">Open &ldquo;View details&rdquo; to pick options and see your total.</Heading>
           <Catalogue />
-          <Link href="/pricing" className="btn-line mt-8">See the full price list</Link>
+          <Link href="/pricing" className="btn-line mt-9">See the full price list<ArrowRight className="h-4 w-4" aria-hidden /></Link>
         </div>
       </section>
 
-      <section className="section bg-cream">
+      <section className="section bg-ink text-white" data-section="Pipeline section">
+        <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <Eyebrow icon={Spline} light>Gas pipeline repair</Eyebrow>
+            <h2 className="h2">Leaking joint or damaged gas pipe? <span className="text-flame-soft">We repair the line</span></h2>
+            <p className="mt-4 text-lg text-white/75">The technician tests every joint, shows you the exact spot and quotes before starting. The line is pressure tested before gas is turned back on.</p>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {["Leak at a joint or bend", "Bent, cut or drilled copper pipe", "Valve leaking or stuck", "Low pressure on all burners", "Old rubber hose replacement", "New copper line and shifting"].map((t) => <li key={t} className="flex gap-2.5"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-flame-soft" aria-hidden />{t}</li>)}
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <BookButton service="gas-pipeline-installation/gas-pipeline-repair">Book pipeline repair, ₹{INSPECTION_FEE} visit</BookButton>
+              <Link href="/services/gas-pipeline-installation" className="btn border border-white/30 hover:border-white">All pipeline services</Link>
+            </div>
+          </div>
+          <div className="relative aspect-[5/4] overflow-hidden rounded-3xl"><Image src={imageSrc("copper-pipeline")} alt="Copper gas pipe with a valve and pressure gauge on a kitchen wall" fill sizes="(max-width: 1024px) 100vw, 580px" className="object-cover" /></div>
+        </div>
+      </section>
+
+      <HowItWorks />
+
+      <section className="section bg-cream" data-section="Browse by type">
         <div className="wrap">
-          <Heading title="Browse by type" />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {CATEGORIES.map((c) => (
-              <Link key={c.slug} href={`/services/${c.slug}`} className="card group flex items-center gap-4 p-3 hover:shadow-card">
-                <span className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl"><Image src={imageSrc(c.image)} alt="" fill sizes="80px" className="object-cover" /></span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-bold leading-snug group-hover:text-flame">{c.name}</span>
-                  <span className="mt-0.5 block text-sm text-body">{servicesIn(c.slug).length} services. {categoryFrom(c.slug)}</span>
+          <Heading icon={LayoutGrid} eyebrow="Browse by type" title="What needs" accent="fixing?" />
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+            {CATEGORIES.map((c, i) => (
+              <Link key={c.slug} href={`/services/${c.slug}`} className={`rise group overflow-hidden rounded-3xl border border-line bg-white transition-shadow hover:shadow-lift ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"} ${i === CATEGORIES.length - 1 ? "sm:max-lg:col-span-2" : ""}`}>
+                <span className={`relative block overflow-hidden ${i < 2 ? "aspect-[2/1]" : "aspect-[16/10]"}`}><Image src={imageSrc(c.image)} alt="" fill sizes="(max-width: 640px) 100vw, 600px" className="object-cover transition-transform duration-500 group-hover:scale-105" /><span className="absolute left-4 top-4 grid h-12 w-12 place-items-center rounded-2xl bg-white text-flame shadow-card"><ServiceIcon id={c.slug} className="h-6 w-6" /></span></span>
+                <span className="flex items-center justify-between gap-4 p-5 sm:p-6">
+                  <span><span className="block font-display text-xl font-bold leading-snug group-hover:text-flame">{c.name}</span><span className="mt-1 block text-body">{servicesIn(c.slug).length} services. {categoryFrom(c.slug)}</span></span>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line transition-colors group-hover:border-flame group-hover:bg-flame group-hover:text-white"><ArrowUpRight className="h-5 w-5" aria-hidden /></span>
                 </span>
-                <ArrowRight className="mr-1 h-5 w-5 shrink-0 text-flame" aria-hidden />
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <HowItWorks />
+      <Estimator />
+      <OurPromise />
 
-      <section className="section bg-ink text-white">
-        <div className="wrap grid items-center gap-8 lg:grid-cols-2">
-          <div>
-            <h2 className="h2">A yellow flame wastes gas</h2>
-            <p className="mt-3 text-lg text-white/80">Yellow or orange flame and black vessels mean the burner is not getting enough air. Cleaning often fixes it. If a part is worn, you see its price before we change it.</p>
-            <Link href="/services/burner-descaling/gas-stove-steam-cleaning" className="btn mt-5 bg-white text-ink hover:bg-cream">See steam cleaning prices</Link>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            {[["stove-dirty", "Needs cleaning", "Gas burner with yellow flame and grease"], ["clean-flame", "Healthy flame", "Clean brass burner with blue flame"]].map(([img, label, alt]) => (
-              <figure key={img}><div className="relative aspect-square overflow-hidden rounded-2xl"><Image src={imageSrc(img)} alt={alt} fill sizes="(max-width: 1024px) 50vw, 270px" className="object-cover" /></div><figcaption className="mt-2 text-center font-semibold">{label}</figcaption></figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
+      <section className="section border-t border-line" data-section="Areas">
         <div className="wrap">
-          <Heading title="Areas we serve" />
-          <div className="grid gap-4 md:grid-cols-3">
+          <Heading icon={MapPin} eyebrow={`${AREAS.length} areas in 3 cities`} title="Find us" accent="near you" />
+          <div className="grid gap-5 lg:grid-cols-3">
             {CITIES.map((c) => {
               const areas = AREAS.filter((a) => a.city === c.slug)
               return (
-                <div key={c.slug} className="card p-5">
-                  <h3 className="text-xl font-extrabold">{c.name}</h3>
-                  <ul className="mt-3 flex flex-wrap gap-2 text-sm">
-                    {areas.slice(0, 8).map((a) => <li key={a.slug}><Link href={`/locations/${c.slug}/${a.slug}`} className="inline-flex min-h-9 items-center rounded-full border border-line px-3 hover:border-ink">{a.name}</Link></li>)}
+                <div key={c.slug} className="flex flex-col rounded-3xl border border-line bg-white p-6 shadow-card">
+                  <div className="flex items-center justify-between"><h3 className="font-display text-2xl font-bold">{c.name}</h3><span className="rounded-full bg-flame-tint px-3 py-1 text-sm font-semibold text-flame-dark">{areas.length} areas</span></div>
+                  <ul className="mb-5 mt-4 flex flex-1 flex-wrap content-start gap-2">
+                    {[...areas].sort((a, b) => a.name.length - b.name.length).slice(0, 9).map((a) => <li key={a.slug}><Link href={`/locations/${c.slug}/${a.slug}`} className="chip !px-3.5">{a.name}</Link></li>)}
                   </ul>
-                  <Link href={`/locations/${c.slug}`} className="link mt-4 inline-block">All {areas.length} areas in {c.name}</Link>
+                  <div className="flex items-center justify-between border-t border-line pt-4"><Link href={`/locations/${c.slug}`} className="link">All areas</Link><ContactLink type="call" city={c.slug} className="flex min-h-10 items-center gap-2 font-bold hover:text-flame">{c.phone}</ContactLink></div>
                 </div>
               )
             })}
@@ -113,6 +129,7 @@ export default function HomePage() {
       </section>
 
       <FaqList faqs={FAQS} />
+      <CtaBand afterFaq />
     </>
   )
 }

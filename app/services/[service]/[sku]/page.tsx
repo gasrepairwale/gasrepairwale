@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { Check, Clock, ShieldCheck, Tag, X } from "lucide-react"
+import { ArrowRight, CheckCircle2, Clock, Lock, MapPin, ShieldCheck, Tags, Wallet, X } from "lucide-react"
 import { AREAS } from "@/data/areas"
 import { PRICE_NOTES, SERVICES, WARRANTY_DAYS } from "@/data/catalog"
 import { getCategory, getService, imageSrc, inr, priceLabel, priceRange, rangeLabel, servicePath, servicesIn } from "@/lib/catalog"
@@ -9,8 +9,9 @@ import { pageMeta } from "@/lib/seo"
 import { CITIES, SITE } from "@/lib/site"
 import { BookButton } from "../../../_components/BookButton"
 import { ContactLink } from "../../../_components/ContactLink"
-import { HowItWorks, offerSchema } from "../../../_components/Sections"
+import { CtaBand, HowItWorks, offerSchema } from "../../../_components/Sections"
 import { Crumbs, FaqList, Heading, JsonLd } from "../../../_components/ui"
+import { ServiceIcon } from "../../../_components/icons"
 
 type Props = { params: Promise<{ service: string; sku: string }> }
 
@@ -35,75 +36,93 @@ export default async function ServicePage({ params }: Props) {
   const start = siblings.findIndex((x) => x.id === s.id)
   const related = [...siblings.slice(start + 1), ...siblings.slice(0, start)].slice(0, 3)
 
+  const leak = c.slug === "emergency-gas-repair" || s.id === "gas-pipeline-repair"
+
   return (
     <>
-      <div className="bg-cream"><div className="wrap grid items-center gap-8 py-8 sm:py-12 lg:grid-cols-[1.3fr_1fr]">
-        <div>
+      <div className="border-b border-line bg-cream"><div className="wrap grid items-center gap-10 py-8 sm:py-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+        <div data-section="Hero">
           <Crumbs items={[["Services", "/services"], [c.short, `/services/${c.slug}`], [s.name, servicePath(s)]]} />
+          <p className="eyebrow"><ServiceIcon id={s.id} className="h-4 w-4" />{c.short}</p>
           <h1 className="h1">{s.name}</h1>
-          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-semibold">
-            <li className="flex items-center gap-2"><Tag className="h-5 w-5 text-flame" aria-hidden />{priceLabel(s)}</li>
-            <li className="flex items-center gap-2"><Clock className="h-5 w-5 text-flame" aria-hidden />{s.time}</li>
-            {s.kind !== "quote" && <li className="flex items-center gap-2"><ShieldCheck className="h-5 w-5 text-flame" aria-hidden />{WARRANTY_DAYS}-day repair warranty</li>}
-          </ul>
-          <ul className="mt-4 space-y-1.5 text-body">{s.points.map((t) => <li key={t} className="flex gap-2"><Check className="mt-0.5 h-5 w-5 shrink-0 text-leaf" aria-hidden />{t}</li>)}</ul>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <BookButton service={key}>Choose and book</BookButton>
-            {c.slug === "emergency-gas-repair" && CITIES.filter((x) => x.slug !== "mumbai").map((x) => <ContactLink key={x.slug} type="call" city={x.slug} className="btn-ink">{x.slug === "pune" ? "Call Pune or Mumbai" : "Call Hyderabad"}</ContactLink>)}
+          <p className="mt-4 flex flex-wrap items-baseline gap-x-3"><span className="font-display text-3xl font-extrabold text-flame">{priceLabel(s)}</span></p>
+          <ul className="mt-4 space-y-2 text-lg text-body">{s.points.map((t) => <li key={t} className="flex gap-2.5"><CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-leaf" aria-hidden />{t}</li>)}</ul>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <BookButton service={key}>Choose and book<ArrowRight className="h-4 w-4" aria-hidden /></BookButton>
+            {leak && CITIES.filter((x) => x.slug !== "mumbai").map((x) => <ContactLink key={x.slug} type="call" city={x.slug} service={s.name} className="btn-ink">{x.slug === "pune" ? "Call Pune or Mumbai" : "Call Hyderabad"}</ContactLink>)}
           </div>
         </div>
-        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl lg:aspect-[4/3]"><Image src={imageSrc(s.image)} alt={s.name} fill priority sizes="(max-width: 1024px) 100vw, 420px" className="object-cover" /></div>
+        <div className="relative aspect-[16/10] overflow-hidden rounded-3xl shadow-lift lg:aspect-[5/4]"><Image src={imageSrc(s.image)} alt={s.name} fill priority sizes="(max-width: 1024px) 100vw, 560px" className="object-cover" /></div>
       </div></div>
 
-      <section className="section"><div className="wrap max-w-4xl">
-        <Heading title="Options and prices">{PRICE_NOTES[s.kind]}</Heading>
-        <div className="space-y-6">
-          {s.groups.map((g) => (
-            <div key={g.name}>
-              <h3 className="mb-2 font-bold">{g.name}</h3>
-              <ul className="card divide-y divide-line">
-                {g.options.map((o) => (
-                  <li key={o.id} className="flex min-h-16 items-center gap-3 px-4 py-3 sm:gap-5 sm:px-5">
-                    <span className="min-w-0 flex-1"><span className="block font-semibold">{o.name}</span>{(o.unit || o.note) && <span className="block text-sm text-body">{[o.note, o.unit].filter(Boolean).join(", ")}</span>}</span>
-                    <span className="shrink-0 font-bold">{o.price === null ? "On quote" : inr(o.price)}</span>
-                    <BookButton service={key} option={o.id} label={`Book ${o.name}`} className="h-10 shrink-0 rounded-full border border-flame px-4 text-sm font-bold text-flame hover:bg-flame-tint">Book</BookButton>
-                  </li>
-                ))}
-              </ul>
+      <section className="section"><div className="wrap grid gap-12 lg:grid-cols-[1fr_22rem] lg:gap-14">
+        <div className="min-w-0 space-y-14">
+          <div data-section="Options and prices">
+            <Heading icon={Tags} eyebrow="Options and prices" title="Choose what" accent="you need">{PRICE_NOTES[s.kind]}</Heading>
+            <div className="space-y-6">
+              {s.groups.map((g) => (
+                <div key={g.name}>
+                  <h3 className="mb-3 font-bold">{g.name}</h3>
+                  <ul className="card divide-y divide-line overflow-hidden shadow-card">
+                    {g.options.map((o) => (
+                      <li key={o.id} className="flex min-h-[4.5rem] items-center gap-3 px-4 py-3 transition-colors hover:bg-cream sm:gap-6 sm:px-6">
+                        <span className="min-w-0 flex-1"><span className="block font-semibold">{o.name}</span>{(o.unit || o.note) && <span className="block text-sm text-body">{[o.note, o.unit].filter(Boolean).join(", ")}</span>}</span>
+                        <span className="shrink-0 text-lg font-bold tabular-nums">{o.price === null ? <span className="text-base">On quote</span> : inr(o.price)}</span>
+                        <BookButton service={key} option={o.id} label={`Book ${o.name}`} className="btn-out shrink-0">Book</BookButton>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
-          ))}
+          </div>
+          <div>
+            <h2 className="h2">About <span className="text-flame">this service</span></h2>
+            <p className="mt-4 text-lg leading-relaxed text-body">{s.about}</p>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+              <div className="card p-6"><h3 className="h3">Included</h3><ul className="mt-4 space-y-3">{s.included.map((t) => <li key={t} className="flex gap-2.5"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-leaf" aria-hidden />{t}</li>)}</ul></div>
+              <div className="card p-6"><h3 className="h3">Not included</h3><ul className="mt-4 space-y-3">{s.excluded.map((t) => <li key={t} className="flex gap-2.5"><X className="mt-0.5 h-5 w-5 shrink-0 text-flame" aria-hidden />{t}</li>)}</ul></div>
+            </div>
+          </div>
         </div>
+        <aside className="lg:sticky lg:top-28 lg:self-start" data-section="Side booking card">
+          <div className="overflow-hidden rounded-3xl border border-line bg-white shadow-lift">
+            <div className="bg-ink p-6 text-white"><p className="text-white/70">{s.name}</p><p className="mt-1 font-display text-2xl font-extrabold">{priceLabel(s)}</p></div>
+            <ul className="space-y-3.5 p-6">
+              <li className="flex gap-3"><Clock className="h-5 w-5 shrink-0 text-flame" aria-hidden />Takes about {s.time}</li>
+              {s.kind !== "quote" && <li className="flex gap-3"><ShieldCheck className="h-5 w-5 shrink-0 text-flame" aria-hidden />{WARRANTY_DAYS}-day repair warranty</li>}
+              <li className="flex gap-3"><Wallet className="h-5 w-5 shrink-0 text-flame" aria-hidden />Pay after the work is done</li>
+              <li className="flex gap-3"><Lock className="h-5 w-5 shrink-0 text-flame" aria-hidden />Your number is never sold</li>
+            </ul>
+            <div className="space-y-2.5 border-t border-line p-6">
+              <BookButton service={key} className="btn-flame w-full">Book now</BookButton>
+              {[CITIES[0], CITIES[2]].map((x) => <ContactLink key={x.slug} type="whatsapp" city={x.slug} service={s.name} className="btn-line w-full" message={`Hi, I need ${s.name}. Please share the available time.`}>Ask {x.slug === "pune" ? "Pune, Mumbai" : x.name} team</ContactLink>)}
+            </div>
+          </div>
+        </aside>
       </div></section>
 
-      <section className="section border-t border-line"><div className="wrap max-w-4xl">
-        <h2 className="h2">About this service</h2>
-        <p className="mt-3 text-lg leading-relaxed text-body">{s.about}</p>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          <div className="card p-5"><h3 className="font-bold">Included</h3><ul className="mt-3 space-y-2">{s.included.map((t) => <li key={t} className="flex gap-2"><Check className="mt-0.5 h-5 w-5 shrink-0 text-leaf" aria-hidden />{t}</li>)}</ul></div>
-          <div className="card p-5"><h3 className="font-bold">Not included</h3><ul className="mt-3 space-y-2">{s.excluded.map((t) => <li key={t} className="flex gap-2"><X className="mt-0.5 h-5 w-5 shrink-0 text-flame" aria-hidden />{t}</li>)}</ul></div>
-        </div>
-      </div></section>
+      <div className="border-t border-line"><HowItWorks /></div>
+      <FaqList faqs={s.faqs} title={`${s.name}:`} />
 
-      <HowItWorks />
-      <FaqList faqs={s.faqs} title={`${s.name}: questions`} />
-
-      <section className="section"><div className="wrap">
+      <section className="section" data-section="Related services"><div className="wrap">
         {related.length > 0 && (
           <>
-            <Heading title="Related services" />
+            <Heading icon={Tags} eyebrow="Often booked together" title="Related" accent="services" />
             <ul className="grid gap-4 md:grid-cols-3">
               {related.map((r) => (
-                <li key={r.id}><Link href={servicePath(r)} className="card flex items-center gap-4 p-3 hover:shadow-card">
-                  <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl"><Image src={imageSrc(r.image)} alt="" fill sizes="64px" className="object-cover" /></span>
-                  <span><span className="block font-bold leading-snug">{r.name}</span><span className="text-sm text-body">{priceLabel(r)}</span></span>
+                <li key={r.id}><Link href={servicePath(r)} className="card group flex h-full items-center gap-4 p-5 transition-all hover:-translate-y-0.5 hover:border-flame hover:shadow-lift">
+                  <span className="tile !h-12 !w-12"><ServiceIcon id={r.id} className="h-6 w-6" /></span>
+                  <span><span className="block font-bold leading-snug group-hover:text-flame">{r.name}</span><span className="text-sm text-body">{priceLabel(r)}</span></span>
                 </Link></li>
               ))}
             </ul>
           </>
         )}
-        <h2 className="mb-3 mt-10 text-lg font-bold">Available in</h2>
-        <ul className="flex flex-wrap gap-2 text-sm">{CITIES.map((x) => <li key={x.slug}><Link href={`/locations/${x.slug}`} className="inline-flex min-h-10 items-center rounded-full border border-line-dark px-4 hover:border-ink">{x.name}, {AREAS.filter((a) => a.city === x.slug).length} areas</Link></li>)}</ul>
+        <h2 className="mb-3 mt-10 font-display text-lg font-bold">Available in</h2>
+        <ul className="flex flex-wrap gap-2">{CITIES.map((x) => <li key={x.slug}><Link href={`/locations/${x.slug}`} className="chip"><MapPin className="h-4 w-4 text-flame" aria-hidden />{x.name}, {AREAS.filter((a) => a.city === x.slug).length} areas</Link></li>)}</ul>
       </div></section>
+      <CtaBand />
       <JsonLd data={{ "@type": "Service", name: s.name, description: s.about, url: SITE.url + servicePath(s), image: SITE.url + imageSrc(s.image), provider: { "@id": `${SITE.url}/#org` }, areaServed: CITIES.map((x) => x.name), offers: offerSchema(s) }} />
     </>
   )

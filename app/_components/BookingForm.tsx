@@ -1,26 +1,29 @@
 "use client"
 
-import { useId, useRef, useState, type FormEvent } from "react"
+import Link from "next/link"
+import { useEffect, useId, useRef, useState, type FormEvent } from "react"
 import { usePathname } from "next/navigation"
-import { AlertTriangle, CheckCircle2 } from "lucide-react"
+import { AlertTriangle, ArrowRight, CheckCircle2, Lock } from "lucide-react"
 import { AREAS } from "@/data/areas"
 import { CATEGORIES, INSPECTION_FEE, LABOUR_CAP, SERVICES } from "@/data/catalog"
 import { bookingRows, DAYS, parseBooking, SLOTS, type Booking, type FieldErrors, type Pick } from "@/lib/booking"
 import { inr, optionsOf, servicesIn } from "@/lib/catalog"
 import { CITIES, cityFromPath } from "@/lib/site"
-import { trackEvent } from "@/lib/track"
+import { track, visitInfo } from "@/lib/track"
 import { ContactLink } from "./ContactLink"
 
 interface Props {
   /** "category/service", when the customer has already chosen one */
   service?: string
   picks?: Pick[]
+  /** Where the form is, for tracking: "Hero form", "Booking popup" */
+  source: string
 }
 
 const areaFromPath = (path: string) => path.match(/^\/locations\/[^/]+\/([^/]+)/)?.[1] ?? ""
 
 /** The one booking form: used in the page hero and in the booking popup. */
-export function BookingForm({ service: initialService = "", picks = [] }: Props) {
+export function BookingForm({ service: initialService = "", picks = [], source }: Props) {
   const id = useId()
   const path = usePathname()
   const [city, setCity] = useState<string>(cityFromPath(path)?.slug ?? "")
@@ -32,6 +35,37 @@ export function BookingForm({ service: initialService = "", picks = [] }: Props)
   const [done, setDone] = useState<Booking | null>(null)
   const busy = useRef(false)
 
+  // Which fields were filled (names only, never what was typed), so the team can see where people stop.
+  const progress = useRef({ filled: [] as string[], open: false, info: {} })
+  progress.current.info = { section: source, service: SERVICES.find((s) => `${s.category}/${s.id}` === service)?.name, city }
+  useEffect(() => {
+    const p = progress.current
+    const left = () => {
+      if (!p.open) return
+      p.open = false
+      track("form_left", { ...p.info, label: source, detail: p.filled.length ? `Filled: ${p.filled.join(", ")}` : "Nothing filled" })
+    }
+    window.addEventListener("pagehide", left)
+    return () => {
+      window.removeEventListener("pagehide", left)
+      left()
+    }
+  }, [source])
+
+  function onProgress(field: string, value: string) {
+    const p = progress.current
+    if (!field || field === "company") return
+    if (!p.open) {
+      p.open = true
+      p.filled = []
+      track("form_start", { ...p.info, label: source, detail: `First field: ${field}` })
+    }
+    if (value && !p.filled.includes(field)) {
+      p.filled.push(field)
+      track("form_field", { ...p.info, label: field })
+    }
+  }
+
   const chosen = SERVICES.find((s) => `${s.category}/${s.id}` === service)
   const items = service === initialService && chosen ? picks.flatMap((p) => ({ ...optionsOf(chosen).find((o) => o.id === p.id)!, qty: p.qty })) : []
   const total = items.reduce((sum, i) => sum + (i.price ?? 0) * i.qty, 0)
@@ -41,11 +75,12 @@ export function BookingForm({ service: initialService = "", picks = [] }: Props)
     if (busy.current) return
     const form = e.currentTarget
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>
-    const payload = { ...data, city, area, category: chosen?.category ?? "", service: chosen?.id ?? "", picks: items.map((i) => ({ id: i.id, qty: i.qty })), page: path }
+    const payload = { ...data, city, area, category: chosen?.category ?? "", service: chosen?.id ?? "", picks: items.map((i) => ({ id: i.id, qty: i.qty })), page: path, visit: visitInfo() }
     const parsed = parseBooking(payload)
     setFailed("")
     setErrors(parsed.ok ? {} : parsed.errors)
     if (!parsed.ok) {
+      track("form_error", { ...progress.current.info, label: source, detail: Object.values(parsed.errors).join(" ") })
       const first = (["name", "phone", "city"] as const).find((k) => parsed.errors[k])
       if (first) (form.elements.namedItem(first) as HTMLElement | null)?.focus()
       return
@@ -56,9 +91,13 @@ export function BookingForm({ service: initialService = "", picks = [] }: Props)
       const res = await fetch("/api/booking", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
       const out = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(out.error)
-      trackEvent("service_booking", { service_type: parsed.booking.service, city, area })
+      progress.current.open = false
+      // generate_lead is Google's standard event. service_booking keeps older reports working.
+      track("generate_lead", { ...progress.current.info, label: source, service: parsed.booking.service })
+      track("service_booking", { ...progress.current.info, label: source, service: parsed.booking.service })
       setDone(parsed.booking)
     } catch (err) {
+      track("form_failed", { ...progress.current.info, label: source })
       setFailed((err instanceof Error && !(err instanceof TypeError) && err.message) || "We could not send your booking. Please call or WhatsApp us.")
     } finally {
       busy.current = false
@@ -93,11 +132,15 @@ export function BookingForm({ service: initialService = "", picks = [] }: Props)
   const invalid = (key: keyof FieldErrors) => ({ "aria-invalid": !!errors[key], "aria-describedby": errors[key] ? `${id}-${key}-error` : undefined })
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-3.5">
-      <div className="absolute -left-[9999px]" aria-hidden>
-        <label>Company<input name="company" tabIndex={-1} autoComplete="off" /></label>
-      </div>
-
+    <form
+      onSubmit={submit}
+      onChange={(e) => {
+        const el = e.target as unknown as HTMLInputElement
+        onProgress(el.dataset.field ?? el.name, el.value)
+      }}
+      noValidate
+      className="space-y-4"
+    >
       {chosen?.category === "emergency-gas-repair" && (
         <div className="flex gap-3 rounded-xl bg-flame-tint p-3 text-sm">
           <AlertTriangle className="h-5 w-5 shrink-0 text-flame" aria-hidden />
@@ -127,15 +170,18 @@ export function BookingForm({ service: initialService = "", picks = [] }: Props)
         </div>
       )}
 
-      <div className="grid gap-3.5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="label" htmlFor={`${id}-name`}>Name</label>
-          <input id={`${id}-name`} name="name" className="field" autoComplete="name" maxLength={60} {...invalid("name")} />
+          <input id={`${id}-name`} name="name" className="field" autoComplete="name" placeholder="Your name" maxLength={60} {...invalid("name")} />
           {error("name")}
         </div>
         <div>
           <label className="label" htmlFor={`${id}-phone`}>Mobile number</label>
-          <input id={`${id}-phone`} name="phone" type="tel" inputMode="tel" className="field" autoComplete="tel" maxLength={16} {...invalid("phone")} />
+          <div className="relative">
+            <span className="pointer-events-none absolute inset-y-0 left-0 grid w-14 place-items-center border-r border-line text-sm font-semibold text-body" aria-hidden>+91</span>
+            <input id={`${id}-phone`} name="phone" type="tel" inputMode="tel" className="field !pl-[4.25rem]" autoComplete="tel" placeholder="10-digit number" maxLength={16} {...invalid("phone")} />
+          </div>
           {error("phone")}
         </div>
         <div>
@@ -148,7 +194,7 @@ export function BookingForm({ service: initialService = "", picks = [] }: Props)
         </div>
         <div>
           <label className="label" htmlFor={`${id}-area`}>Area <span className="font-normal text-body">(optional)</span></label>
-          <select id={`${id}-area`} className="field" value={area} onChange={(e) => setArea(e.target.value)} disabled={!city}>
+          <select id={`${id}-area`} data-field="area" className="field" value={area} onChange={(e) => setArea(e.target.value)} disabled={!city}>
             <option value="">{city ? "Select area" : "Select city first"}</option>
             {AREAS.filter((a) => a.city === city).sort((a, b) => a.name.localeCompare(b.name)).map((a) => <option key={a.slug} value={a.slug}>{a.name}</option>)}
           </select>
@@ -158,7 +204,7 @@ export function BookingForm({ service: initialService = "", picks = [] }: Props)
       {!initialService && (
         <div>
           <label className="label" htmlFor={`${id}-service`}>Service</label>
-          <select id={`${id}-service`} className="field" value={service} onChange={(e) => setService(e.target.value)}>
+          <select id={`${id}-service`} data-field="service" className="field" value={service} onChange={(e) => setService(e.target.value)}>
             <option value="">Not sure, please advise</option>
             {CATEGORIES.map((c) => (
               <optgroup key={c.slug} label={c.name}>
@@ -169,7 +215,7 @@ export function BookingForm({ service: initialService = "", picks = [] }: Props)
         </div>
       )}
 
-      <div className="grid gap-3.5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="label" htmlFor={`${id}-day`}>Day</label>
           <select id={`${id}-day`} name="day" className="field">{DAYS.map((d) => <option key={d}>{d}</option>)}</select>
@@ -194,8 +240,14 @@ export function BookingForm({ service: initialService = "", picks = [] }: Props)
         </div>
       )}
 
-      <button type="submit" className="btn-flame w-full" disabled={sending}>{sending ? "Sending…" : "Book a visit"}</button>
-      <p className="text-center text-xs text-body">No advance payment. ₹{INSPECTION_FEE} visit fee is adjusted in the repair bill.</p>
+      <button type="submit" className="btn-flame w-full" data-ev="form_submit" data-service={chosen?.name} disabled={sending}>{sending ? "Sending…" : <>Confirm booking<ArrowRight className="h-4 w-4" aria-hidden /></>}</button>
+      <div className="flex gap-2.5 rounded-xl bg-cream p-3 text-xs leading-relaxed text-body">
+        <Lock className="mt-0.5 h-4 w-4 shrink-0 text-leaf" aria-hidden />
+        <p>No advance payment. ₹{INSPECTION_FEE} visit fee is adjusted in the repair bill. Your details go to our team over a secure connection and are never sold. <Link href="/privacy-policy" className="font-semibold text-ink underline">Privacy policy</Link></p>
+      </div>
+      <div className="absolute -left-[9999px] !mt-0" aria-hidden>
+        <label>Company<input name="company" tabIndex={-1} autoComplete="off" /></label>
+      </div>
     </form>
   )
 }

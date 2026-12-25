@@ -1,13 +1,13 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { Clock, MapPin } from "lucide-react"
+import { Clock, MapPin, Tags } from "lucide-react"
 import { AREAS } from "@/data/areas"
 import { INSPECTION_FEE, SERVICES } from "@/data/catalog"
 import { pageMeta } from "@/lib/seo"
 import { getCity, SITE } from "@/lib/site"
 import { AreaLinks } from "../../../_components/AreaLinks"
 import { LocationHero } from "../../../_components/LocationHero"
-import { HowItWorks, RateTable } from "../../../_components/Sections"
+import { CtaBand, HowItWorks, Promise as OurPromise, RateTable } from "../../../_components/Sections"
 import { ServiceCard } from "../../../_components/ServiceCard"
 import { Crumbs, FaqList, Heading, JsonLd } from "../../../_components/ui"
 
@@ -36,37 +36,39 @@ export default async function AreaPage({ params }: Props) {
 
   return (
     <>
-      <LocationHero city={c} place={a.name} title={`Gas stove repair in ${a.name}, ${c.name}`} crumbs={<Crumbs items={[["Areas", "/locations"], [c.name, `/locations/${c.slug}`], [a.name, path]]} />}>
+      <LocationHero city={c} place={a.name} title="Gas stove repair in" crumbs={<Crumbs items={[["Areas", "/locations"], [c.name, `/locations/${c.slug}`], [a.name, path]]} />}>
         <p className="mt-3 text-lg text-body">Stove, hob and gas pipe repair at your home in {a.name} ({a.pincode}), including homes near {a.landmarks.slice(0, 3).join(", ")}.</p>
         <p className="mt-4 flex items-center gap-2 font-semibold"><Clock className="h-5 w-5 text-flame" aria-hidden />Usual arrival after confirmation: {a.arrival}</p>
       </LocationHero>
 
       <section className="section"><div className="wrap">
-        <Heading title={`Popular services in ${a.name}`} />
-        <div className="grid gap-4 lg:grid-cols-2">{popular.slice(0, 6).map((s) => <ServiceCard key={s.id} service={s} />)}</div>
-        <h3 className="mb-3 mt-8 text-lg font-bold">More services</h3>
+        <Heading icon={Tags} eyebrow="Services and prices" title="Popular repairs in" accent={a.name} />
+        <div className="grid gap-5 lg:grid-cols-2">{popular.slice(0, 6).map((s) => <ServiceCard key={s.id} service={s} />)}</div>
+        <h3 className="mb-4 mt-10 font-display text-xl font-bold">More services</h3>
         <RateTable services={popular.slice(6)} caption={`More gas repair prices in ${a.name}`} />
         <Link href="/services" className="btn-line mt-6">See all {SERVICES.length} services</Link>
       </div></section>
 
-      <section className="section border-t border-line"><div className="wrap grid gap-10 lg:grid-cols-2">
+      <section className="section bg-cream" data-section="Nearby areas"><div className="wrap grid gap-10 lg:grid-cols-2">
         <div>
           <h2 className="h2">Places we cover in {a.name}</h2>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2">{a.landmarks.map((l) => <li key={l} className="flex items-center gap-2"><MapPin className="h-4 w-4 shrink-0 text-flame" aria-hidden />{l}</li>)}</ul>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2">{a.landmarks.map((l) => <li key={l} className="card flex items-center gap-2.5 px-4 py-3 font-medium"><MapPin className="h-4 w-4 shrink-0 text-flame" aria-hidden />{l}</li>)}</ul>
         </div>
         <div>
           <h2 className="h2 mb-4">Nearby areas</h2>
-          <AreaLinks areas={nearby} />
+          <AreaLinks areas={nearby} narrow />
         </div>
       </div></section>
 
       <HowItWorks />
-      <FaqList title={`Gas repair in ${a.name}: questions`} faqs={[
+      <OurPromise />
+      <FaqList title={`Gas repair in ${a.name}:`} accent="questions" faqs={[
         { q: `How soon can a technician reach ${a.name}?`, a: `Usually ${a.arrival} after we confirm your booking. Traffic and the time of day can change this, and we will tell you on the call.` },
         { q: `How much is a gas stove check-up in ${a.name}?`, a: `₹${INSPECTION_FEE}, adjusted in your bill when you repair. Prices are the same in all areas of ${c.name}.` },
         { q: `Do you also cover areas around ${a.name}?`, a: `Yes, including ${nearby.slice(0, 4).map((n) => n.name).join(", ")}.` },
         { q: "What should I do if I smell gas right now?", a: `Close the cylinder or main valve, open the windows, do not touch switches, step outside and call ${c.phone}. You can also call the LPG helpline 1906.` },
       ]} />
+      <CtaBand afterFaq city={c.slug} title={`Need a technician in ${a.name}?`} />
       <JsonLd data={{ "@type": "Service", name: `Gas stove repair in ${a.name}`, serviceType: "Gas appliance repair", url: SITE.url + path, provider: { "@id": `${SITE.url}/locations/${c.slug}#branch` }, areaServed: { "@type": "Place", name: `${a.name}, ${c.name}`, address: { "@type": "PostalAddress", addressLocality: a.name, addressRegion: c.state, postalCode: a.pincode, addressCountry: "IN" } } }} />
     </>
   )

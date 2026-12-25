@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { parseBooking } from "@/lib/booking"
 import { clientIp, createLimiter, isSameSite } from "@/lib/guard"
 import { notifyBooking } from "@/lib/notify"
+import { visitRows } from "@/lib/visit"
 
 const allow = createLimiter(5, 10 * 60_000)
 const FAILED = "We could not send your booking. Please call or WhatsApp us."
@@ -23,6 +24,6 @@ export async function POST(req: Request) {
 
   const parsed = parseBooking(raw)
   if (!parsed.ok) return NextResponse.json({ error: "Please check the form.", errors: parsed.errors }, { status: 400 })
-  if (!(await notifyBooking(parsed.booking))) return NextResponse.json({ error: FAILED }, { status: 502 })
+  if (!(await notifyBooking(parsed.booking, visitRows(raw.visit)))) return NextResponse.json({ error: FAILED }, { status: 502 })
   return NextResponse.json({ ok: true })
 }

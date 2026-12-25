@@ -4,6 +4,10 @@ const nextConfig = {
   // There is no ESLint config in this project. Type errors do stop the build.
   eslint: { ignoreDuringBuilds: true },
   images: { deviceSizes: [640, 828, 1200], imageSizes: [64, 128, 256], minimumCacheTTL: 2678400 },
+  async redirects() {
+    // Steam cleaning is switched off for now (see HIDDEN_CATEGORIES in data/catalog.ts). Temporary, so Google keeps the old URL.
+    return ["/services/burner-descaling", "/services/burner-descaling/:id"].map((source) => ({ source, destination: "/services/gas-stove-repair", permanent: false }))
+  },
   async headers() {
     return [{ source: "/:path*", headers: [
       { key: "X-Content-Type-Options", value: "nosniff" },

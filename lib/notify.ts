@@ -1,6 +1,8 @@
 import nodemailer from "nodemailer"
 import { bookingRows, type Booking } from "@/lib/booking"
 
+type Row = [string, string]
+
 export const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 
 /** Sends one Telegram message. HTML mode with escaping, so names like "a_b" cannot break it. */
@@ -39,14 +41,16 @@ async function sendMail(subject: string, html: string): Promise<boolean> {
   }
 }
 
+export const htmlRows = (rows: Row[]) => rows.map(([k, v]) => `<b>${k}:</b> ${escapeHtml(v)}`).join("\n")
+
 /** True when at least one channel accepted the booking. The customer sees success only then. */
-export async function notifyBooking(b: Booking): Promise<boolean> {
-  const rows = [...bookingRows(b), ["Page", b.page || "/"] as [string, string]]
+export async function notifyBooking(b: Booking, visit: Row[] = []): Promise<boolean> {
+  const rows: Row[] = [...bookingRows(b), ["Page", b.page || "/"], ...visit]
   if (process.env.BOOKING_DRY_RUN === "1") {
     console.log("[booking dry run]", JSON.stringify(rows))
     return true
   }
-  const telegram = `<b>New booking</b>\n\n${rows.map(([k, v]) => `<b>${k}:</b> ${escapeHtml(v)}`).join("\n")}`
+  const telegram = `🔔 <b>New booking</b>\n\n${htmlRows(rows)}\n\n<a href="https://wa.me/91${b.phone}">WhatsApp customer</a>`
   const mail = `<h2>New booking</h2><table cellpadding="6">${rows.map(([k, v]) => `<tr><td><b>${k}</b></td><td>${escapeHtml(v)}</td></tr>`).join("")}</table><p><a href="tel:+91${b.phone}">Call customer</a> | <a href="https://wa.me/91${b.phone}">WhatsApp</a></p>`
   const sent = await Promise.all([sendTelegram(telegram), sendMail(`New booking: ${b.service}, ${b.area || b.city.name}`, mail)])
   return sent.some(Boolean)

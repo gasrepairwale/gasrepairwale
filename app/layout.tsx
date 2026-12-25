@@ -1,16 +1,17 @@
 import type { Metadata, Viewport } from "next"
-import { Inter } from "next/font/google"
-import Script from "next/script"
+import { Bricolage_Grotesque, Inter } from "next/font/google"
 import type { ReactNode } from "react"
 import { CITIES, SITE } from "@/lib/site"
 import { BookingProvider } from "./_components/BookingProvider"
 import { Footer } from "./_components/Footer"
 import { Header } from "./_components/Header"
 import { StickyBar } from "./_components/StickyBar"
+import { Tracker } from "./_components/Tracker"
 import { JsonLd } from "./_components/ui"
 import "./globals.css"
 
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" })
+const display = Bricolage_Grotesque({ subsets: ["latin"], display: "swap", variable: "--font-display" })
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -19,6 +20,12 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = { themeColor: "#13233A" }
+
+/**
+ * Google Analytics. gtag() exists before anything is clicked, so early clicks are queued and not lost.
+ * The Google script itself loads after the page, and never on localhost, so testing does not pollute reports.
+ */
+const analytics = `window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","${SITE.gaId}");if(!/^(localhost|127\\.)/.test(location.hostname))addEventListener("load",function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}";document.head.appendChild(s)})`
 
 /** One business with three branches. Ratings are left out until there is a public source to link to. */
 const business = {
@@ -42,8 +49,9 @@ const business = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-IN" className={inter.variable}>
+    <html lang="en-IN" className={`${inter.variable} ${display.variable}`}>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: analytics }} />
         <JsonLd data={business} />
         <a href="#main" className="sr-only z-50 bg-white p-3 font-bold focus:not-sr-only focus:absolute">Skip to content</a>
         <BookingProvider>
@@ -51,13 +59,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <main id="main">{children}</main>
           <Footer />
           <StickyBar />
+          <Tracker />
         </BookingProvider>
-        {process.env.NODE_ENV === "production" && (
-          <>
-            <Script src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`} strategy="afterInteractive" />
-            <Script id="ga" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${SITE.gaId}');`}</Script>
-          </>
-        )}
       </body>
     </html>
   )

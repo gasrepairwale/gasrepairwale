@@ -2,102 +2,210 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useEffect, useRef } from "react"
-import { AlertTriangle, ChevronDown, Menu, X } from "lucide-react"
-import { CATEGORIES } from "@/data/catalog"
+import { useEffect, useRef, useState } from "react"
+import { AlertTriangle, ArrowRight, ArrowUpRight, ChevronDown, CheckCircle2, LayoutGrid, MapPin, Menu, ShieldCheck, X } from "lucide-react"
 import { AREAS } from "@/data/areas"
-import { categoryFrom } from "@/lib/catalog"
+import { CATEGORIES, INSPECTION_FEE, SERVICES, WARRANTY_DAYS } from "@/data/catalog"
+import { categoryFrom, getCategory, priceLabel, servicePath, servicesIn } from "@/lib/catalog"
 import { CITIES, cityFromPath } from "@/lib/site"
 import { BookButton } from "./BookButton"
 import { ContactLink } from "./ContactLink"
 import { Logo } from "./Logo"
+import { ServiceIcon } from "./icons"
 
-const LINKS = [["/pricing", "Price list"], ["/about", "About"], ["/contact", "Contact"]] as const
+/** Mega menu columns: category, then the services shown under it. */
+const COLUMNS: [string, string[]][] = [
+  ["gas-stove-repair", ["gas-stove-check-up", "stove-minor-repair", "stove-burner-replacement", "stove-gas-valve-replacement"]],
+  ["gas-hob-repair", ["hob-check-up", "hob-auto-ignition-repair", "hob-burner-replacement", "hob-installation"]],
+  ["gas-pipeline-installation", ["gas-pipeline-repair", "gas-pipe-replacement", "copper-gas-pipeline", "lpg-to-png-conversion"]],
+]
+const LINKS = [["/pricing", "Price list"], ["/about", "About us"], ["/contact", "Contact"]] as const
+
+type Open = "services" | "areas" | "mobile" | null
 
 export function Header() {
   const path = usePathname()
   const city = cityFromPath(path)
+  const [open, setOpen] = useState<Open>(null)
   const nav = useRef<HTMLElement>(null)
 
-  // Close open menus after navigation, on Escape and on outside click.
+  useEffect(() => setOpen(null), [path])
   useEffect(() => {
-    const closeAll = () => nav.current?.querySelectorAll("details[open]").forEach((d) => d.removeAttribute("open"))
-    closeAll()
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeAll()
-    const onClick = (e: MouseEvent) => !nav.current?.contains(e.target as Node) && closeAll()
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null)
+    const onDown = (e: PointerEvent) => !nav.current?.contains(e.target as Node) && setOpen(null)
     document.addEventListener("keydown", onKey)
-    document.addEventListener("click", onClick)
+    document.addEventListener("pointerdown", onDown)
     return () => {
       document.removeEventListener("keydown", onKey)
-      document.removeEventListener("click", onClick)
+      document.removeEventListener("pointerdown", onDown)
     }
-  }, [path])
+  }, [])
 
-  const active = (href: string) => (path === href || path.startsWith(`${href}/`) ? "text-flame" : "hover:text-flame")
-  const services = CATEGORIES.map((c) => (
-    <Link key={c.slug} href={`/services/${c.slug}`} className="flex min-h-11 items-center justify-between gap-4 rounded-lg px-3 py-2 hover:bg-cream">
-      <span className="font-semibold">{c.name}</span>
-      <span className="shrink-0 text-sm text-body">{categoryFrom(c.slug)}</span>
-    </Link>
-  ))
-  const cities = CITIES.map((c) => (
-    <Link key={c.slug} href={`/locations/${c.slug}`} className="flex min-h-11 items-center justify-between gap-6 rounded-lg px-3 py-2 hover:bg-cream">
-      <span className="font-semibold">{c.name}</span>
-      <span className="text-sm text-body">{AREAS.filter((a) => a.city === c.slug).length} areas</span>
-    </Link>
-  ))
+  const on = (href: string) => path === href || path.startsWith(`${href}/`)
+  const navLink = (href: string) => `relative py-2 transition-colors hover:text-flame ${on(href) ? "text-flame after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-flame" : ""}`
+  const hover = (menu: Open) => ({
+    onPointerEnter: (e: React.PointerEvent) => e.pointerType === "mouse" && setOpen(menu),
+    onPointerLeave: (e: React.PointerEvent) => e.pointerType === "mouse" && setOpen(null),
+  })
+  const trigger = (menu: "services" | "areas", href: string, label: string) => (
+    <span className="flex items-center gap-1">
+      <Link href={href} className={navLink(href)}>{label}</Link>
+      <button type="button" aria-label={`Show ${label.toLowerCase()} menu`} aria-expanded={open === menu} onClick={() => setOpen(open === menu ? null : menu)} className="grid h-10 w-7 place-items-center hover:text-flame">
+        <ChevronDown className={`h-4 w-4 transition-transform ${open === menu ? "rotate-180 text-flame" : ""}`} aria-hidden />
+      </button>
+    </span>
+  )
 
   return (
-    <header className="sticky top-0 z-40 bg-white">
-      <div className="bg-ink text-sm text-white">
-        <div className="wrap flex flex-wrap items-center justify-center gap-x-4 py-1 sm:justify-between">
-          <p className="flex items-center gap-2"><AlertTriangle className="h-4 w-4 shrink-0 text-flame-soft" aria-hidden /><span>Smell gas? Close the valve and call</span></p>
-          <p className="flex gap-4">
+    <>
+      <div className="bg-ink text-sm text-white" data-section="Top bar">
+        <div className="wrap flex flex-wrap items-center justify-center gap-x-6 py-1.5 sm:justify-between">
+          <p className="flex items-center gap-2"><AlertTriangle className="h-4 w-4 shrink-0 text-flame-soft" aria-hidden />Smell gas? Close the valve, then call</p>
+          <p className="flex gap-5">
             {(city ? [city] : [CITIES[0], CITIES[2]]).map((c) => (
-              <ContactLink key={c.slug} type="call" city={c.slug} icon={false} className="inline-flex min-h-8 items-center gap-1.5 font-bold hover:underline">
-                <span className="font-normal text-white/80">{city ? c.name : c.slug === "pune" ? "Pune, Mumbai" : c.name}</span>
+              <ContactLink key={c.slug} type="call" city={c.slug} className="inline-flex min-h-8 items-center gap-1.5 font-bold hover:text-flame-soft" label={`Call ${city ? c.name : c.slug === "pune" ? "Pune and Mumbai" : c.name}`}>
+                <span className="font-normal text-white/75">{city ? c.name : c.slug === "pune" ? "Pune, Mumbai" : c.name}</span>
                 <span className={city ? "" : "hidden md:inline"}>{c.phone}</span>
-                {!city && <span className="underline md:hidden">Call</span>}
               </ContactLink>
             ))}
           </p>
         </div>
       </div>
-      <nav ref={nav} aria-label="Main" className="border-b border-line">
-        <div className="wrap flex h-16 items-center justify-between gap-4">
-          <Logo />
-          <div className="hidden items-center gap-7 text-[0.95rem] font-semibold lg:flex">
-            {([["/services", "Services", services, "w-96"], ["/locations", "Areas", cities, "w-64"]] as const).map(([href, label, items, width]) => (
-              <details key={href} name="menu" className="relative">
-                <summary className={`flex h-11 cursor-pointer list-none items-center gap-1 ${active(href)}`}>{label}<ChevronDown className="h-4 w-4" aria-hidden /></summary>
-                <div className={`card absolute left-0 top-12 p-2 shadow-card ${width}`}>
-                  {items}
-                  <Link href={href} className="link block border-t border-line px-3 pb-1.5 pt-3 text-sm">See all {label.toLowerCase()}</Link>
-                </div>
-              </details>
-            ))}
-            {LINKS.map(([href, label]) => <Link key={href} href={href} className={active(href)}>{label}</Link>)}
-          </div>
-          <div className="flex items-center gap-2">
-            <BookButton className="btn-flame max-sm:hidden">Book a visit</BookButton>
-            <details className="lg:hidden">
-              <summary aria-label="Menu" className="group grid h-11 w-11 cursor-pointer list-none place-items-center rounded-full border border-line-dark">
-                <Menu className="h-5 w-5 [details[open]_&]:hidden" aria-hidden />
-                <X className="hidden h-5 w-5 [details[open]_&]:block" aria-hidden />
-              </summary>
-              <div className="absolute inset-x-0 top-full max-h-[75dvh] overflow-y-auto border-b border-line bg-white p-4 shadow-card">
-                <p className="px-3 text-sm text-body">Services</p>
-                {services}
-                <p className="mt-3 px-3 text-sm text-body">Cities</p>
-                {cities}
-                <div className="mt-3 border-t border-line pt-2">
-                  {LINKS.map(([href, label]) => <Link key={href} href={href} className="flex min-h-11 items-center px-3 font-semibold">{label}</Link>)}
-                </div>
+
+      <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur-md" data-section="Header">
+        <nav ref={nav} aria-label="Main" className="wrap relative">
+          <div className="flex h-[4.5rem] items-center justify-between gap-4">
+            <Logo />
+            <div className="hidden items-center gap-7 text-[0.95rem] font-semibold lg:flex">
+              <Link href="/" className={`relative py-2 hover:text-flame ${path === "/" ? "text-flame after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-flame" : ""}`}>Home</Link>
+
+              <div {...hover("services")} className="flex h-[4.5rem] items-center">
+                {trigger("services", "/services", "Services")}
+                {open === "services" && (
+                  <div className="absolute inset-x-4 top-full -mt-1.5 pt-1.5 sm:inset-x-6 lg:inset-x-8" data-section="Services menu">
+                    <div className="animate-drop overflow-hidden rounded-3xl border border-line bg-white text-sm shadow-menu">
+                      <div className="flex items-center justify-between gap-4 border-b border-line bg-cream px-6 py-3.5">
+                        <p className="flex items-center gap-2.5 text-base font-bold"><LayoutGrid className="h-5 w-5 text-flame" aria-hidden />All repair services<span className="rounded-full border border-line bg-white px-2.5 py-0.5 text-xs font-semibold text-body">{SERVICES.length} services</span></p>
+                        <p className="flex gap-5 font-medium text-body">
+                          <span className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-leaf" aria-hidden />₹{INSPECTION_FEE} visit, adjusted in the bill</span>
+                          <span className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-leaf" aria-hidden />{WARRANTY_DAYS}-day repair warranty</span>
+                        </p>
+                      </div>
+                      <div className="grid grid-cols-[1fr_1fr_1fr_0.95fr]">
+                        {COLUMNS.map(([slug, ids]) => {
+                          const cat = getCategory(slug)
+                          const list = servicesIn(slug)
+                          if (!cat) return null
+                          return (
+                            <div key={slug} className="border-r border-line p-4">
+                              <Link href={`/services/${slug}`} className="group mb-1.5 flex items-center justify-between rounded-xl px-2.5 py-2 text-base font-bold hover:text-flame">
+                                <span className="flex items-center gap-2"><ServiceIcon id={slug} className="h-5 w-5 text-flame" />{cat.short}</span>
+                                <ArrowUpRight className="h-4 w-4 text-body group-hover:text-flame" aria-hidden />
+                              </Link>
+                              {ids.map((id) => {
+                                const s = list.find((x) => x.id === id)
+                                return s && (
+                                  <Link key={id} href={servicePath(s)} className={`group flex items-center gap-3 rounded-2xl p-2.5 transition-colors hover:bg-cream ${on(servicePath(s)) ? "bg-cream" : ""}`}>
+                                    <span className="tile"><ServiceIcon id={id} /></span>
+                                    <span className="min-w-0">
+                                      <span className="block font-semibold leading-snug">{s.name}</span>
+                                      <span className="block text-[0.8rem] font-normal text-body">{priceLabel(s)}</span>
+                                    </span>
+                                  </Link>
+                                )
+                              })}
+                              <Link href={`/services/${slug}`} className="link mt-1.5 inline-flex min-h-9 items-center px-2.5">All {list.length} services</Link>
+                            </div>
+                          )
+                        })}
+                        <div className="flex flex-col gap-3 p-4">
+                          {["emergency-gas-repair", "commercial-bhatti"].map((slug) => {
+                            const cat = getCategory(slug)
+                            return cat && (
+                              <Link key={slug} href={`/services/${slug}`} className="group flex items-start gap-3 rounded-2xl border border-line p-3.5 transition-colors hover:border-flame">
+                                <span className="tile"><ServiceIcon id={slug} /></span>
+                                <span><span className="block font-semibold leading-snug">{cat.name}</span><span className="mt-0.5 block text-[0.8rem] font-normal text-body">{categoryFrom(slug)}</span></span>
+                              </Link>
+                            )
+                          })}
+                          <div className="mt-auto rounded-2xl bg-ink p-4 font-normal text-white">
+                            <p className="font-display text-base font-bold">Not sure what is wrong?</p>
+                            <p className="mt-1 text-white/75">Book a visit. The technician finds the fault and quotes first.</p>
+                            <BookButton className="btn mt-3 w-full bg-white text-ink hover:bg-cream">Book a visit</BookButton>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex justify-end gap-6 border-t border-line bg-cream px-6 py-3">
+                        <Link href="/services" className="link flex items-center gap-1">See all services<ArrowRight className="h-4 w-4" aria-hidden /></Link>
+                        <Link href="/pricing" className="link flex items-center gap-1">Full price list<ArrowRight className="h-4 w-4" aria-hidden /></Link>
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
-            </details>
+
+              <div {...hover("areas")} className="flex h-[4.5rem] items-center">
+                {trigger("areas", "/locations", "Areas")}
+                {open === "areas" && (
+                  <div className="absolute inset-x-4 top-full -mt-1.5 pt-1.5 sm:inset-x-6 lg:inset-x-8" data-section="Areas menu">
+                    <div className="grid animate-drop grid-cols-3 overflow-hidden rounded-3xl border border-line bg-white text-sm shadow-menu">
+                      {CITIES.map((c) => {
+                        const areas = AREAS.filter((a) => a.city === c.slug)
+                        return (
+                          <div key={c.slug} className="border-r border-line p-5 last:border-0">
+                            <Link href={`/locations/${c.slug}`} className="group flex items-center gap-3">
+                              <span className="tile"><MapPin className="h-5 w-5" aria-hidden /></span>
+                              <span><span className="block font-display text-lg font-bold leading-tight group-hover:text-flame">{c.name}</span><span className="block font-normal text-body">{areas.length} areas</span></span>
+                            </Link>
+                            <ul className="mt-3 grid grid-cols-2">
+                              {areas.slice(0, 10).map((a) => <li key={a.slug}><Link href={`/locations/${c.slug}/${a.slug}`} className="block truncate rounded-lg px-2 py-1.5 font-medium text-body hover:bg-cream hover:text-ink">{a.name}</Link></li>)}
+                            </ul>
+                            <div className="mt-2 flex items-center justify-between border-t border-line pt-3">
+                              <Link href={`/locations/${c.slug}`} className="link">All areas</Link>
+                              <ContactLink type="call" city={c.slug} className="flex items-center gap-1.5 font-bold hover:text-flame">{c.phone}</ContactLink>
+                            </div>
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+              {LINKS.map(([href, label]) => <Link key={href} href={href} className={navLink(href)}>{label}</Link>)}
+            </div>
+
+            <div className="flex items-center gap-2">
+              {city && <ContactLink type="call" city={city.slug} label={`Call ${city.name}`} className="grid h-11 w-11 place-items-center rounded-full border border-line-dark hover:border-ink lg:hidden">{null}</ContactLink>}
+              <BookButton className="btn-flame !pr-2 max-sm:hidden">Book a visit<span className="grid h-8 w-8 place-items-center rounded-full bg-white/20"><ArrowUpRight className="h-4 w-4" aria-hidden /></span></BookButton>
+              <button type="button" aria-label={open === "mobile" ? "Close menu" : "Open menu"} aria-expanded={open === "mobile"} onClick={() => setOpen(open === "mobile" ? null : "mobile")} className="grid h-11 w-11 place-items-center rounded-full border border-line-dark lg:hidden">
+                {open === "mobile" ? <X className="h-5 w-5" aria-hidden /> : <Menu className="h-5 w-5" aria-hidden />}
+              </button>
+            </div>
           </div>
-        </div>
-      </nav>
-    </header>
+
+          {open === "mobile" && (
+            <div className="absolute inset-x-0 top-full max-h-[calc(100dvh-13.5rem)] animate-drop overflow-y-auto border-b border-line bg-white p-4 shadow-menu lg:hidden" data-section="Mobile menu">
+              <p className="mb-2 flex justify-between text-sm font-semibold text-body"><span>Services</span><Link href="/services" className="link">See all {SERVICES.length}</Link></p>
+              <div className="space-y-2">
+                {CATEGORIES.map((c) => (
+                  <Link key={c.slug} href={`/services/${c.slug}`} className={`group flex items-center gap-3 rounded-2xl border p-3 ${on(`/services/${c.slug}`) ? "border-flame bg-flame-tint" : "border-line"}`}>
+                    <span className="tile"><ServiceIcon id={c.slug} /></span>
+                    <span className="min-w-0 flex-1"><span className="block font-bold leading-snug">{c.name}</span><span className="text-sm text-body">{servicesIn(c.slug).length} services. {categoryFrom(c.slug)}</span></span>
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-body" aria-hidden />
+                  </Link>
+                ))}
+              </div>
+              <p className="mb-2 mt-5 text-sm font-semibold text-body">Cities</p>
+              <div className="grid grid-cols-3 gap-2">
+                {CITIES.map((c) => <Link key={c.slug} href={`/locations/${c.slug}`} className="rounded-2xl border border-line p-3 text-center"><MapPin className="mx-auto h-5 w-5 text-flame" aria-hidden /><span className="mt-1 block text-sm font-bold">{c.name}</span></Link>)}
+              </div>
+              <div className="mt-4 divide-y divide-line border-t border-line">
+                {LINKS.map(([href, label]) => <Link key={href} href={href} className="flex min-h-12 items-center justify-between px-1 font-semibold">{label}<ArrowUpRight className="h-4 w-4 text-body" aria-hidden /></Link>)}
+              </div>
+            </div>
+          )}
+        </nav>
+      </header>
+    </>
   )
 }

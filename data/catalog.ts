@@ -68,7 +68,13 @@ export const PRICE_NOTES: Record<PriceKind, string> = {
   quote: `Price depends on the site. You get a written quote after a ₹${INSPECTION_FEE} visit, adjusted in the bill.`,
 }
 
-export const CATEGORIES: Category[] = [
+/**
+ * Categories switched off for now. They vanish from every page, menu, price list and the sitemap.
+ * To bring steam cleaning back: empty this list and remove the "burner-descaling" redirects in next.config.mjs.
+ */
+const HIDDEN_CATEGORIES = ["burner-descaling"]
+
+const ALL_CATEGORIES: Category[] = [
   {
     slug: "gas-stove-repair",
     name: "Gas stove repair",
@@ -95,11 +101,11 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: "gas-pipeline-installation",
-    name: "Gas pipe and pipeline work",
+    name: "Gas pipeline repair and installation",
     short: "Gas pipeline",
     image: "copper-pipeline",
-    intro: "From a new rubber hose to a full copper line. Includes LPG to PNG conversion and kitchen renovation changes.",
-    description: "Gas pipe replacement from ₹209, LPG to PNG conversion at ₹279 per burner and copper gas pipeline work on quote. Pune, Mumbai and Hyderabad.",
+    intro: "Leaking joint, bent copper pipe, stuck valve or low pressure? We find the fault, repair the line and pressure test it. New lines and LPG to PNG conversion too.",
+    description: "Gas pipeline repair at home: leaking joints, damaged copper pipe and valves. ₹149 visit, adjusted in the bill. New copper lines and LPG to PNG conversion.",
   },
   {
     slug: "emergency-gas-repair",
@@ -134,13 +140,13 @@ const VISIT_INCLUDED = ["Full check of burners, valves, knobs and pipe", "Soap-s
 const PART_INCLUDED = ["The new part you select", "Flame and leak check after fitting"]
 const LABOUR_EXTRA = `Labour, up to ₹${LABOUR_CAP} per appliance`
 
-export const SERVICES: Service[] = [
+const ALL_SERVICES: Service[] = [
   /* ---------- Gas stove repair ---------- */
   {
     id: "gas-stove-check-up", category: "gas-stove-repair", name: "Gas stove check-up", kind: "visit", time: "45 mins", image: "stove-repair", popular: true,
     points: ["For low flame, no flame, knob, pipe and smell problems", "Repair starts only after you approve the quote", "Visit fee adjusted in the repair bill"],
     about: "Choose this when the stove has a problem but you do not know which part has failed. The technician opens the stove, checks the burners, jets, valves and pipe, and tells you what is wrong. You then get a quote from the same price list you see on this site. If you approve it, the ₹149 visit fee is adjusted in the bill. If you decide not to repair, you pay only the visit fee.",
-    included: VISIT_INCLUDED, excluded: ["Spare parts and repair labour", "Deep steam cleaning"],
+    included: VISIT_INCLUDED, excluded: ["Spare parts and repair labour", "Full stove servicing"],
     groups: [{ name: "What is the problem?", pick: "one", options: PROBLEMS }],
     faqs: [
       { q: "Do I pay ₹149 on top of the repair?", a: "No. The ₹149 visit fee is adjusted in your final bill when you go ahead with the repair." },
@@ -150,9 +156,9 @@ export const SERVICES: Service[] = [
   {
     id: "stove-minor-repair", category: "gas-stove-repair", name: "Gas stove minor repair", kind: "parts", time: "30 mins", image: "stove-repair", popular: true,
     points: ["Blocked burner, loose knob, pipe or ignition wire", "No new part needed for most of these jobs", "Flame checked on every burner"],
-    about: "Many stove problems need adjustment or cleaning and not a new part. A burner with some holes blocked gives a broken flame. A jet clogged with boiled-over milk gives a low flame. A knob that slips usually needs refitting. Pick the job here if you already know the problem. If you are unsure, book a check-up first.",
-    included: ["Adjustment or cleaning of the selected part", "Flame check on every burner"], excluded: [LABOUR_EXTRA, "New spare parts"],
-    groups: [{ name: "Select repair", pick: "many", options: [o("knob-adjustment", "Knob adjustment", 309), o("pipe-adjustment", "Pipe adjustment", 309), o("wire-adjustment", "Ignition wire adjustment", 309), o("burner-block", "Blocked burner clearing", 309), o("jet-repair", "Jet cleaning and repair", 399)] }],
+    about: "Many stove problems need adjustment and not a new part. A burner with some holes blocked gives a broken flame. A jet clogged with boiled-over milk gives a low flame. A knob that slips usually needs refitting. Pick the job here if you already know the problem. If you are unsure, book a check-up first.",
+    included: ["Adjustment or unblocking of the selected part", "Flame check on every burner"], excluded: [LABOUR_EXTRA, "New spare parts"],
+    groups: [{ name: "Select repair", pick: "many", options: [o("knob-adjustment", "Knob adjustment", 309), o("pipe-adjustment", "Pipe adjustment", 309), o("wire-adjustment", "Ignition wire adjustment", 309), o("burner-block", "Blocked burner clearing", 309), o("jet-repair", "Jet unblocking and repair", 399)] }],
     faqs: [
       { q: "Why is only one burner burning low?", a: "The jet or burner holes of that burner are usually blocked. If all burners are low, the cause is more often the regulator, pipe or cylinder." },
       { q: "Is it safe to clean the jet with a pin?", a: "Avoid it. A pin can widen the jet hole, which makes the flame yellow and uses more gas." },
@@ -238,10 +244,10 @@ export const SERVICES: Service[] = [
   },
   {
     id: "hob-jet-and-minor-repair", category: "gas-hob-repair", name: "Hob jet and minor repair", kind: "parts", time: "30 mins", image: "hob-repair",
-    points: ["For low or uneven flame", "Jet cleaning, regular jets and large jets", "Matched to LPG or PNG"],
+    points: ["For low or uneven flame", "Jet unblocking, regular jets and large jets", "Matched to LPG or PNG"],
     about: "A hob burner with a weak flame often has a blocked jet. Food and water fall through the burner opening and settle there. The technician removes the burner, clears or changes the jet and checks the flame at low and high settings.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA],
-    groups: [{ name: "Select repair", pick: "many", options: [o("minor-repair", "Jet cleaning and minor repair", 409), o("jet", "Regular jet", 29, { unit: "per jet" }), o("large-jet", "Large jet", 45, { unit: "per jet" })] }],
+    groups: [{ name: "Select repair", pick: "many", options: [o("minor-repair", "Jet unblocking and minor repair", 409), o("jet", "Regular jet", 29, { unit: "per jet" }), o("large-jet", "Large jet", 45, { unit: "per jet" })] }],
     faqs: [{ q: "How can I stop the jet from blocking again?", a: "Wipe spills once the burner cools, and keep the burner cap on when you wash the glass so water does not run inside." }],
   },
   {
@@ -317,6 +323,18 @@ export const SERVICES: Service[] = [
 
   /* ---------- Pipe and pipeline ---------- */
   {
+    id: "gas-pipeline-repair", category: "gas-pipeline-installation", name: "Gas pipeline repair", kind: "visit", time: "1 to 2 hrs", image: "copper-pipeline", popular: true,
+    points: ["Leaking joints, damaged pipe and stuck valves", "Copper lines inside your home", "Pressure tested after the repair"],
+    about: "A fixed gas line can leak at a joint, bend when furniture hits it, corrode near a sink or get pierced by a wall drill. The technician closes the supply, tests each joint to find the exact spot and shows it to you. You then get a price for the repair, which may be a new joint, a new valve or a short piece of pipe. The line is pressure tested before gas is turned back on. If you smell gas now, close the main valve and call us instead of booking online.",
+    included: ["Leak test on every joint of the line", "Finding and showing the exact fault", "Repair quote before any work starts"], excluded: ["Repair labour, pipe, joints and valves, quoted after the check", "Tile, plaster and paint repair", "Building line or meter, which your gas company must handle"],
+    groups: [{ name: "What is wrong with the line?", pick: "one", options: [o("joint-leak", "Leak at a joint or bend", 149), o("damaged-pipe", "Bent, cut or drilled pipe", 149), o("valve", "Valve leaking or stuck", 149), o("low-pressure", "Low gas pressure on all burners", 149), o("corrosion", "Rust or green marks on the pipe", 149), o("not-sure", "Not sure", 149)] }],
+    faqs: [
+      { q: "How much does gas pipeline repair cost?", a: "The visit is ₹149 and is adjusted in your bill. The repair price depends on the joint, valve or pipe length needed. You see it before work starts." },
+      { q: "Can a leaking copper pipe be repaired, or must it be replaced?", a: "A leak at one joint is usually repaired there. If the pipe is corroded or damaged in several places, replacing that section is safer." },
+      { q: "Do you break the wall to find a leak?", a: "Not to find it. Joints are tested first and the line is pressure tested to narrow down the section. If a hidden part must be opened, you decide after seeing the quote." },
+    ],
+  },
+  {
     id: "gas-pipe-replacement", category: "gas-pipeline-installation", name: "Gas pipe replacement", kind: "parts", time: "20 mins", image: "brass-parts", popular: true,
     points: ["ISO-certified stove pipe or 1.5 m flexible pipe", "Both ends clamped and leak checked", "Change it if you see cracks or stiffness"],
     about: "The rubber pipe between the regulator and stove hardens with heat and age. Check the date printed on it and look for cracks near both ends. Replace it if it is damaged or past its date. The technician fits the new pipe, tightens both clamps and checks the joints.",
@@ -336,7 +354,7 @@ export const SERVICES: Service[] = [
     ],
   },
   {
-    id: "copper-gas-pipeline", category: "gas-pipeline-installation", name: "Copper gas pipeline installation", kind: "quote", time: "Half day to 1 day", image: "copper-pipeline",
+    id: "copper-gas-pipeline", category: "gas-pipeline-installation", name: "Copper gas pipeline installation", kind: "quote", time: "Half day to 1 day", image: "copper-pipeline", popular: true,
     points: ["From balcony or utility area to the kitchen", "Shut-off valves where you can reach them", "Written quote after measuring"],
     about: "A copper line lets you keep the cylinder outside the kitchen. The cost depends on pipe length, number of bends, wall drilling and valves, so we measure first and give a written quote. The line is pressure tested before use, and you are shown where to close the gas.",
     included: ["Site measurement and route planning", "Pipe laying, clamps and valves as quoted", "Pressure test before handover"], excluded: ["Civil, tile or paint repair", "Gas company approvals"],
@@ -395,10 +413,13 @@ export const SERVICES: Service[] = [
   },
   {
     id: "commercial-maintenance", category: "commercial-bhatti", name: "Commercial kitchen maintenance plan", kind: "quote", time: "Monthly or quarterly", image: "commercial-kitchen",
-    points: ["Regular burner cleaning and leak checks", "Monthly or quarterly visits", "Plan priced by number of burners"],
-    about: "Regular service costs less than a breakdown on a busy night. A plan covers burner cleaning, valve greasing and leak checks at fixed intervals. We visit once, count the equipment and send you a plan with the price and what it covers.",
-    included: ["Burner cleaning and flame setting", "Leak check on each visit", "Service record for your kitchen"], excluded: ["Spare parts", "Equipment under brand warranty"],
+    points: ["Regular burner, valve and leak checks", "Monthly or quarterly visits", "Plan priced by number of burners"],
+    about: "Regular service costs less than a breakdown on a busy night. A plan covers burner checks, valve greasing and leak checks at fixed intervals. We visit once, count the equipment and send you a plan with the price and what it covers.",
+    included: ["Burner check and flame setting", "Leak check on each visit", "Service record for your kitchen"], excluded: ["Spare parts", "Equipment under brand warranty"],
     groups: [{ name: "How often?", pick: "one", options: [o("monthly", "Monthly visit", null), o("quarterly", "Quarterly visit", null)] }],
     faqs: [{ q: "Is there a minimum contract?", a: "The period is written in the quote, so you can decide before you agree." }],
   },
 ]
+
+export const CATEGORIES = ALL_CATEGORIES.filter((c) => !HIDDEN_CATEGORIES.includes(c.slug))
+export const SERVICES = ALL_SERVICES.filter((s) => !HIDDEN_CATEGORIES.includes(s.category))

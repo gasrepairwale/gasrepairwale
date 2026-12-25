@@ -10,11 +10,11 @@ export function LegalPage({ title, path, updated, intro, sections }: { title: st
       <p className="mt-6 text-lg text-body">{intro}</p>
       {sections.map(([heading, items]) => (
         <section key={heading} className="mt-9">
-          <h2 className="text-xl font-extrabold">{heading}</h2>
+          <h2 className="font-display text-xl font-bold">{heading}</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-body">{items.map((t) => <li key={t}>{t}</li>)}</ul>
         </section>
       ))}
-      <section className="mt-9"><h2 className="text-xl font-extrabold">Questions</h2><p className="mt-3 text-body">Write to <a className="link" href={`mailto:${SITE.email}`}>{SITE.email}</a> or call {CITIES[0].phone} (Pune, Mumbai) or {CITIES[2].phone} (Hyderabad).</p></section>
+      <section className="mt-9"><h2 className="font-display text-xl font-bold">Questions</h2><p className="mt-3 text-body">Write to <a className="link" href={`mailto:${SITE.email}`}>{SITE.email}</a> or call {CITIES[0].phone} (Pune, Mumbai) or {CITIES[2].phone} (Hyderabad).</p></section>
     </article>
   )
 }

@@ -18,13 +18,13 @@ export function priceRange(s: Service): { min: number; max: number } | null {
 export function priceLabel(s: Service): string {
   const r = priceRange(s)
   if (!r) return "Quote after visit"
-  return `${r.min === r.max ? "" : "Starts at "}${inr(r.min)}${s.kind === "parts" ? " + labour" : ""}`
+  return `${r.min === r.max ? "" : "Starts at "}${inr(r.min)}${s.kind === "parts" ? " + labour" : s.kind === "visit" ? " visit" : ""}`
 }
 
 export function rangeLabel(s: Service): string {
   const r = priceRange(s)
   if (!r) return "Quote after visit"
-  return r.min === r.max ? inr(r.min) : `${inr(r.min)} to ${inr(r.max)}`
+  return r.min === r.max ? inr(r.min) + (s.kind === "visit" ? " visit" : "") : `${inr(r.min)} to ${inr(r.max)}`
 }
 
 /** Lowest full price in a category. Part prices are left out because labour is added to them. */

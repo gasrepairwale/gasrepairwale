@@ -23,8 +23,7 @@ Save each file with the name shown.
 | hob-burner-ring-cap | Brass and black hob ring caps in different sizes |
 | hob-pipe-and-tube-replacement | Metal gas distribution pipes under an opened hob |
 | hob-installation | Hands lowering a new glass hob into a granite cut-out |
-| gas-stove-steam-cleaning | Steam gun cleaning a greasy steel gas stove, half dirty and half clean |
-| hob-steam-cleaning | Steam gun cleaning a black glass hob, burners removed |
+| gas-pipeline-repair | Hands tightening a brass joint on a wall-mounted copper gas pipe with two spanners |
 | gas-pipe-replacement | New orange gas hose being clamped to a stove inlet |
 | lpg-to-png-conversion | Small brass jet being changed on a stove, piped gas valve on the wall |
 | copper-gas-pipeline | Neat copper gas pipe with clamps and a valve along a tiled kitchen wall |
