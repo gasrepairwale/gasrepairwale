@@ -169,7 +169,7 @@ export const GUIDES: Guide[] = [
     question: "When should I change my gas pipe?",
     title: "When to Change a Gas Pipe: Expiry Date and Signs",
     description: "Check the date printed on the rubber gas pipe and look for cracks near both ends. When to change it at once and how to test for a leak.",
-    answer: "Change the rubber gas pipe by the date printed on it, even if it looks fine. Change it straight away if it feels hard, shows cracks near either end, has melted from heat or has been bitten by a rat. Use only an ISI-marked pipe, and test both joints with soapy water after fitting.",
+    answer: "Change the rubber gas pipe by the date printed on it, even if it looks fine. Change it straight away if it feels hard, shows cracks near either end, has melted from heat or has been bitten by a rat. Use only an ISI or ISO certified pipe, and test both joints with soapy water after fitting.",
     table: {
       title: "Which pipe is which",
       head: ["Type", "Where it is used", "Good to know"],
@@ -194,7 +194,7 @@ export const GUIDES: Guide[] = [
     ],
     faqs: [
       { q: "Can I change the gas pipe myself?", a: "People do, but a loose clamp is a common cause of leaks. If you are not sure, have it fitted and tested." },
-      { q: "Can I use a plain green or orange plastic tube?", a: "No. Use a pipe made for LPG with an ISI mark. Ordinary tubes harden quickly and are not made for gas." },
+      { q: "Can I use a plain green or orange plastic tube?", a: "No. Use a certified pipe made for LPG, with the ISI or ISO mark on it. Ordinary tubes harden quickly and are not made for gas." },
       { q: "What does a new pipe cost?", a: "Gas pipes start at ₹399 on our price list. Labour is extra, up to ₹299 per appliance, and the leak check is part of the job." },
     ],
     services: ["gas-pipeline-installation/gas-pipe-replacement", "emergency-gas-repair/regulator-and-hose-check"],

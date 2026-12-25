@@ -61,6 +61,8 @@ export interface Category {
 
 export const INSPECTION_FEE = 149
 export const LABOUR_CAP = 299
+/** Usual time to reach a customer once the booking is confirmed. Same for every area. */
+export const ARRIVAL = "within an hour"
 /** Applies to every service, new pipelines included. */
 export const WARRANTY_MONTHS = 2
 
@@ -339,10 +341,10 @@ const ALL_SERVICES: Service[] = [
   },
   {
     id: "gas-pipe-replacement", category: "gas-pipeline-installation", name: "Gas pipe replacement", kind: "parts", time: "20 mins", image: "gas-pipe-replacement", popular: true,
-    points: ["ISO-certified stove pipe or 1.5 m flexible pipe", "Both ends clamped and leak checked", "Change it if you see cracks or stiffness"],
+    points: ["ISI or ISO certified stove pipe, or 1.5 m flexible pipe", "Both ends clamped and leak checked", "Change it if you see cracks or stiffness"],
     about: "The rubber pipe between the regulator and stove hardens with heat and age. Check the date printed on it and look for cracks near both ends. Replace it if it is damaged or past its date. The technician fits the new pipe, tightens both clamps and checks the joints.",
     included: ["The new pipe", "Clamps at both ends", "Leak check"], excluded: [LABOUR_EXTRA, "New regulator"],
-    groups: [{ name: "Select pipe", pick: "many", options: [o("iso-pipe", "ISO-certified gas stove pipe", 449), o("flexible-pipe", "Flexible gas pipe, 1.5 m", 399)] }],
+    groups: [{ name: "Select pipe", pick: "many", options: [o("iso-pipe", "ISI or ISO certified gas stove pipe", 449), o("flexible-pipe", "Flexible gas pipe, 1.5 m", 399)] }],
     faqs: [{ q: "When should I change the gas pipe?", a: "Follow the expiry date printed on the pipe. Change it earlier if it feels hard, looks cracked or has been bitten by rodents." }],
   },
   {
