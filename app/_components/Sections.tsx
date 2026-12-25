@@ -21,7 +21,7 @@ export function HowItWorks() {
     <section className="section" data-section="How it works">
       <div className="wrap">
         <Heading icon={ClipboardList} eyebrow="How it works" title="From booking to" accent="blue flame" />
-        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map(([Icon, title, text], i) => (
             <li key={title} className="card rise relative overflow-hidden p-6">
               <span className="absolute -right-1 -top-4 font-display text-[5.5rem] font-extrabold leading-none text-cream-dark" aria-hidden>{i + 1}</span>
@@ -38,7 +38,7 @@ export function HowItWorks() {
 
 export function PriceRules() {
   return (
-    <ul className="grid gap-4 sm:grid-cols-3">
+    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
       {([
         [BadgeIndianRupee, `₹${INSPECTION_FEE} visit fee`, "Adjusted in your bill when you go ahead with the repair."],
         [Wrench, `Labour up to ₹${LABOUR_CAP}`, "Per appliance, for part changes and minor repairs. Pipeline work is quoted after the visit."],
@@ -82,7 +82,7 @@ export function Problems({ category }: { category: string }) {
     <section className="section bg-cream" data-section="Common problems">
       <div className="wrap">
         <Heading icon={TriangleAlert} eyebrow="Common problems" title="What you see, and" accent="what it means">Match your problem to find the right service.</Heading>
-        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {list.map((p) => {
             const s = getService(category, p.service)
             return s && (
@@ -109,7 +109,7 @@ export function Promise() {
     <section className="section" data-section="Our promise">
       <div className="wrap">
         <Heading icon={UserRoundCheck} eyebrow="What you can expect" title="Your home, your money and" accent="your details are safe" />
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {([
             [IndianRupee, "No surprise bill", ["Every rate is on this website", "You approve the price before work starts", "Nothing to pay in advance"]],
             [ShieldCheck, "Safe gas work", ["Joints checked for leaks after every repair", "Pipelines pressure tested before use", "You are shown where to close the gas"]],
@@ -136,7 +136,7 @@ export function CtaBand({ city, title = "Stove, hob or pipeline trouble?", after
   return (
     <section className={`bg-cream pb-14 sm:pb-20 ${afterFaq ? "" : "pt-14 sm:pt-20"}`} data-section="Closing banner">
       <div className="wrap">
-        <div className="grid items-center gap-8 rounded-3xl bg-flame p-7 text-white sm:p-12 lg:grid-cols-[1.3fr_1fr]">
+        <div className="grid grid-cols-1 items-center gap-8 rounded-3xl bg-flame p-7 text-white sm:p-12 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <h2 className="h2">{title}</h2>
             <p className="mt-3 text-lg text-white/90">Book a visit now. We call you to confirm the time, and you pay only after the work is done.</p>
@@ -154,9 +154,9 @@ export function CtaBand({ city, title = "Stove, hob or pipeline trouble?", after
 /** Four short reasons under a page hero. */
 export function TrustChips() {
   return (
-    <ul className="grid gap-2.5 text-sm font-semibold sm:grid-cols-2">
+    <ul className="grid grid-cols-2 gap-2 text-sm font-semibold leading-snug sm:gap-2.5">
       {([[BadgeIndianRupee, "See the price before you book"], [Wallet, `₹${INSPECTION_FEE} visit, adjusted in the bill`], [ShieldCheck, `${WARRANTY_DAYS}-day repair warranty`], [Lock, "Pay after the work is done"]] as const).map(([Icon, t]) => (
-        <li key={t} className="flex items-center gap-3 rounded-2xl border border-line bg-white px-3.5 py-3"><Icon className="h-5 w-5 shrink-0 text-flame" aria-hidden />{t}</li>
+        <li key={t} className="flex items-center gap-2.5 rounded-2xl border border-line bg-white px-3 py-3 sm:gap-3 sm:px-3.5"><Icon className="h-5 w-5 shrink-0 text-flame" aria-hidden />{t}</li>
       ))}
     </ul>
   )

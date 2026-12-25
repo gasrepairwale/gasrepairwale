@@ -14,7 +14,7 @@ export function ServiceCard({ service: s }: { service: Service }) {
       <div className="flex flex-1 gap-4 sm:gap-6">
         <div className="min-w-0 flex-1">
           <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-flame-tint px-2.5 py-1 text-xs font-semibold text-flame-dark"><ServiceIcon id={s.id} className="h-3.5 w-3.5" />{getCategory(s.category)?.short}</p>
-          <h3 className="font-display text-lg font-bold leading-snug sm:text-xl"><Link href={servicePath(s)} className="hover:text-flame">{s.name}</Link></h3>
+          <h3 className="font-display text-lg font-bold leading-snug sm:text-xl"><Link href={servicePath(s)} className="-my-1 inline-block py-1 hover:text-flame">{s.name}</Link></h3>
           <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5">
             <strong className="text-[1.05rem]">{priceLabel(s)}</strong>
             <span className="inline-flex items-center gap-1 text-sm text-body"><Clock className="h-3.5 w-3.5" aria-hidden />{s.time}</span>

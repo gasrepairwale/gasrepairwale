@@ -34,7 +34,7 @@ export default function HomePage() {
   return (
     <>
       <section className="border-b border-line bg-cream">
-        <div className="wrap grid gap-10 py-9 sm:py-14 lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-14">
+        <div className="wrap grid grid-cols-1 gap-10 py-9 sm:py-14 lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-14">
           <div data-section="Hero">
             <p className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-line bg-white py-1.5 pl-1.5 pr-4 text-sm font-semibold"><span className="grid h-7 w-7 place-items-center rounded-full bg-flame text-white"><Flame className="h-4 w-4" aria-hidden /></span>Repairing gas stoves since {SITE.since}</p>
             <h1 className="h1">Gas stove, hob and pipeline repair <span className="text-flame">at your home</span></h1>
@@ -69,12 +69,12 @@ export default function HomePage() {
       </section>
 
       <section className="section bg-ink text-white" data-section="Pipeline section">
-        <div className="wrap grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="wrap grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
             <Eyebrow icon={Spline} light>Gas pipeline repair</Eyebrow>
             <h2 className="h2">Leaking joint or damaged gas pipe? <span className="text-flame-soft">We repair the line</span></h2>
             <p className="mt-4 text-lg text-white/75">The technician tests every joint, shows you the exact spot and quotes before starting. The line is pressure tested before gas is turned back on.</p>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+            <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {["Leak at a joint or bend", "Bent, cut or drilled copper pipe", "Valve leaking or stuck", "Low pressure on all burners", "Old rubber hose replacement", "New copper line and shifting"].map((t) => <li key={t} className="flex gap-2.5"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-flame-soft" aria-hidden />{t}</li>)}
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -91,7 +91,7 @@ export default function HomePage() {
       <section className="section bg-cream" data-section="Browse by type">
         <div className="wrap">
           <Heading icon={LayoutGrid} eyebrow="Browse by type" title="What needs" accent="fixing?" />
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
             {CATEGORIES.map((c, i) => (
               <Link key={c.slug} href={`/services/${c.slug}`} className={`rise group overflow-hidden rounded-3xl border border-line bg-white transition-shadow hover:shadow-lift ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"} ${i === CATEGORIES.length - 1 ? "sm:max-lg:col-span-2" : ""}`}>
                 <span className={`relative block overflow-hidden ${i < 2 ? "aspect-[2/1]" : "aspect-[16/10]"}`}><Image src={imageSrc(c.image)} alt="" fill sizes="(max-width: 640px) 100vw, 600px" className="object-cover transition-transform duration-500 group-hover:scale-105" /><span className="absolute left-4 top-4 grid h-12 w-12 place-items-center rounded-2xl bg-white text-flame shadow-card"><ServiceIcon id={c.slug} className="h-6 w-6" /></span></span>
@@ -111,7 +111,7 @@ export default function HomePage() {
       <section className="section border-t border-line" data-section="Areas">
         <div className="wrap">
           <Heading icon={MapPin} eyebrow={`${AREAS.length} areas in 3 cities`} title="Find us" accent="near you" />
-          <div className="grid gap-5 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
             {CITIES.map((c) => {
               const areas = AREAS.filter((a) => a.city === c.slug)
               return (
@@ -120,7 +120,7 @@ export default function HomePage() {
                   <ul className="mb-5 mt-4 flex flex-1 flex-wrap content-start gap-2">
                     {[...areas].sort((a, b) => a.name.length - b.name.length).slice(0, 9).map((a) => <li key={a.slug}><Link href={`/locations/${c.slug}/${a.slug}`} className="chip !px-3.5">{a.name}</Link></li>)}
                   </ul>
-                  <div className="flex items-center justify-between border-t border-line pt-4"><Link href={`/locations/${c.slug}`} className="link">All areas</Link><ContactLink type="call" city={c.slug} className="flex min-h-10 items-center gap-2 font-bold hover:text-flame">{c.phone}</ContactLink></div>
+                  <div className="flex items-center justify-between border-t border-line pt-4"><Link href={`/locations/${c.slug}`} className="link inline-flex min-h-10 items-center">All areas</Link><ContactLink type="call" city={c.slug} className="flex min-h-10 items-center gap-2 font-bold hover:text-flame">{c.phone}</ContactLink></div>
                 </div>
               )
             })}

@@ -5,7 +5,8 @@ import { getService, inr, optionsOf } from "@/lib/catalog"
 
 /** Shared by the form (client) and /api/booking (server). The server never trusts names or prices sent by the browser. */
 export const SLOTS = ["As soon as possible", "Morning, 8 am to 12 pm", "Afternoon, 12 pm to 4 pm", "Evening, 4 pm to 8 pm"] as const
-export const DAYS = ["Today", "Tomorrow", "Day after tomorrow"] as const
+/** Visits can be booked from today up to this many days ahead. */
+export const MAX_DAYS_AHEAD = 30
 export const MAX_QTY = 10
 
 export interface Pick {
@@ -53,6 +54,29 @@ export function cleanPhone(value: unknown): string | null {
   return /^[6-9]\d{9}$/.test(digits) ? digits : null
 }
 
+/** Dates are plain yyyy-mm-dd text in Indian time, so the server's own time zone does not matter. */
+export const todayInIndia = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date())
+
+export function addDays(iso: string, n: number): string {
+  const d = new Date(`${iso}T00:00:00Z`)
+  d.setUTCDate(d.getUTCDate() + n)
+  return d.toISOString().slice(0, 10)
+}
+
+/** "Today, 25 Dec", "Tomorrow, 26 Dec" or "Mon, 28 Dec" */
+export function dayLabel(iso: string, today: string): string {
+  const format = (o: Intl.DateTimeFormatOptions) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-IN", { ...o, timeZone: "UTC" })
+  const name = iso === today ? "Today" : iso === addDays(today, 1) ? "Tomorrow" : format({ weekday: "short" })
+  return `${name}, ${format({ day: "numeric", month: "short" })}`
+}
+
+/** A missing, past or too distant day becomes today. The team confirms the time by phone anyway. */
+function visitDay(v: unknown): string {
+  const today = todayInIndia()
+  const days = Array.from({ length: MAX_DAYS_AHEAD + 1 }, (_, i) => addDays(today, i))
+  return dayLabel(oneOf(v, days), today)
+}
+
 const text = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, max) : "")
 const oneOf = (v: unknown, list: readonly string[]) => (typeof v === "string" && list.includes(v) ? v : list[0])
 
@@ -94,7 +118,7 @@ export function parseBooking(raw: unknown): { ok: true; booking: Booking } | { o
       lines,
       total: priced.length ? priced.reduce((sum, l) => sum + (l.price ?? 0) * l.qty, 0) : null,
       labourExtra: service?.kind === "parts",
-      day: oneOf(r.day, DAYS),
+      day: visitDay(r.day),
       slot: oneOf(r.slot, SLOTS),
       notes: text(r.notes, 500),
       page: text(r.page, 200),

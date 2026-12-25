@@ -44,7 +44,7 @@ export function Heading({ icon, eyebrow, title, accent, light, children }: { ico
 export function FaqList({ faqs, title = "Common", accent = "questions" }: { faqs: Faq[]; title?: string; accent?: string }) {
   return (
     <section className="section bg-cream" data-section="FAQ">
-      <div className="wrap grid gap-8 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
+      <div className="wrap grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Heading icon={CircleHelp} eyebrow="Before you book" title={title} accent={accent}>Still not sure? Call us and describe the problem.</Heading>
         </div>

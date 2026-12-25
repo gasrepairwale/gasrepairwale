@@ -34,7 +34,7 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <>
-      <div className="border-b border-line bg-cream"><div className="wrap grid items-center gap-10 py-8 sm:py-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+      <div className="border-b border-line bg-cream"><div className="wrap grid grid-cols-1 items-center gap-10 py-8 sm:py-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         <div data-section="Hero">
           <Crumbs items={[["Services", "/services"], [c.name, `/services/${c.slug}`]]} />
           <Eyebrow icon={BadgeIndianRupee}>{services.length} services. {categoryFrom(c.slug)}</Eyebrow>
@@ -57,7 +57,7 @@ export default async function CategoryPage({ params }: Props) {
 
       <section className="section"><div className="wrap">
         <Heading icon={Tags} eyebrow="Services and prices" title="Pick what you" accent="need fixed" />
-        <div className="grid gap-5 lg:grid-cols-2">{services.map((s) => <ServiceCard key={s.id} service={s} />)}</div>
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">{services.map((s) => <ServiceCard key={s.id} service={s} />)}</div>
       </div></section>
 
       <Problems category={c.slug} />
@@ -72,7 +72,7 @@ export default async function CategoryPage({ params }: Props) {
 
       <section className="section border-t border-line" data-section="Cities"><div className="wrap">
         <Heading icon={MapPin} eyebrow="Where we work" title={`${c.short} in`} accent="your city" />
-        <ul className="grid gap-4 md:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {CITIES.map((x) => (
             <li key={x.slug} className="card p-6 shadow-card">
               <Link href={`/locations/${x.slug}`} className="font-display text-xl font-bold hover:text-flame">{x.name}</Link>

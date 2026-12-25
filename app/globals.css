@@ -2,6 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * The rupee sign comes from the phone's own font. In Inter and Bricolage it sits in "latin-ext" files,
+ * so without this every page downloads 100 KB more for one character.
+ */
+@font-face { font-family: Rupee; src: local("Roboto"), local("Segoe UI"), local("Helvetica Neue"), local("Arial"); unicode-range: U+20B9; }
+
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
   body { @apply bg-white text-ink antialiased; }
@@ -27,8 +33,10 @@
   .btn-line { @apply btn border border-line-dark bg-white text-ink hover:border-ink; }
   .btn-wa { @apply btn bg-whatsapp text-white hover:brightness-90; }
   .card { @apply rounded-2xl border border-line bg-white; }
-  .field { @apply min-h-12 w-full rounded-xl border border-line-dark bg-white px-3 py-2.5 text-base text-ink placeholder:text-body/70 transition-shadow focus:border-flame focus:outline-none focus:ring-4 focus:ring-flame/15 sm:text-[0.95rem]; }
-  .label { @apply mb-1 block text-sm font-semibold; }
+  .field { @apply min-h-[3.25rem] w-full rounded-xl border border-line-dark bg-cream/60 px-3.5 py-2.5 text-base text-ink transition-[border-color,box-shadow,background-color] placeholder:text-body hover:border-body focus:border-flame focus:bg-white focus:outline-none focus:ring-4 focus:ring-flame/15 disabled:cursor-not-allowed disabled:opacity-60 aria-[invalid=true]:border-red-600 aria-[invalid=true]:bg-red-50 sm:text-[0.95rem]; }
+  .field-on { @apply border-flame bg-white ring-4 ring-flame/15; }
+  .field-icon { @apply pointer-events-none absolute left-3.5 top-1/2 h-[1.15rem] w-[1.15rem] -translate-y-1/2 text-flame; }
+  .label { @apply mb-1.5 block text-sm font-semibold; }
   .link { @apply font-semibold text-flame hover:text-flame-dark hover:underline; }
 }
 

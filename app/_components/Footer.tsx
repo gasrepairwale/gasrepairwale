@@ -26,7 +26,7 @@ export function Footer() {
         </ul>
       </div>
 
-      <div className="wrap grid gap-x-8 gap-y-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+      <div className="wrap grid grid-cols-1 gap-x-8 gap-y-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div className="space-y-5">
           <Logo light />
           <p className="max-w-sm leading-relaxed text-white/70">Gas stove, hob and gas pipeline repair at your home and restaurant. Working in kitchens since {SITE.since}.</p>
@@ -41,7 +41,7 @@ export function Footer() {
               const c = CATEGORIES.find((x) => x.slug === slug)
               return c && (
                 <div key={slug}>
-                  <Link href={`/services/${slug}`} className="mb-2 flex items-center gap-2 font-bold hover:text-flame-soft"><ServiceIcon id={slug} className="h-4 w-4 text-flame-soft" />{c.short}</Link>
+                  <Link href={`/services/${slug}`} className="mb-1 flex min-h-9 items-center gap-2 font-bold hover:text-flame-soft"><ServiceIcon id={slug} className="h-4 w-4 text-flame-soft" />{c.short}</Link>
                   <ul>{servicesIn(slug).slice(0, 5).map((s) => <li key={s.id}><Link href={servicePath(s)} className={link}>{s.name}</Link></li>)}</ul>
                 </div>
               )
@@ -51,8 +51,8 @@ export function Footer() {
         <div className="space-y-6">
           {CITIES.map((c) => (
             <address key={c.slug} className="not-italic">
-              <Link href={`/locations/${c.slug}`} className="flex items-center gap-2 font-bold hover:text-flame-soft"><MapPin className="h-4 w-4 text-flame-soft" aria-hidden />{c.name}</Link>
-              <p className="mt-1 leading-relaxed text-white/60">{c.street}, {c.locality} {c.pin}</p>
+              <Link href={`/locations/${c.slug}`} className="flex min-h-9 items-center gap-2 font-bold hover:text-flame-soft"><MapPin className="h-4 w-4 text-flame-soft" aria-hidden />{c.name}</Link>
+              <p className="leading-relaxed text-white/60">{c.street}, {c.locality} {c.pin}</p>
               <ContactLink type="call" city={c.slug} icon={false} className="inline-flex min-h-8 items-center font-semibold hover:text-flame-soft">{c.phone}</ContactLink>
             </address>
           ))}

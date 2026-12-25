@@ -30,7 +30,7 @@ const analytics = `window.dataLayer=window.dataLayer||[];window.gtag=function(){
 /** One business with three branches. Ratings are left out until there is a public source to link to. */
 const business = {
   "@graph": [
-    { "@type": "Organization", "@id": `${SITE.url}/#org`, name: SITE.name, url: SITE.url, email: SITE.email, foundingDate: SITE.since },
+    { "@type": "Organization", "@id": `${SITE.url}/#org`, name: SITE.name, url: SITE.url, email: SITE.email, foundingDate: SITE.since, logo: `${SITE.url}/icon-512.png` },
     { "@type": "WebSite", "@id": `${SITE.url}/#website`, url: SITE.url, name: SITE.name, publisher: { "@id": `${SITE.url}/#org` } },
     ...CITIES.map((c) => ({
       "@type": "HomeAndConstructionBusiness",

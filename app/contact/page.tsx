@@ -9,7 +9,7 @@ export const metadata = pageMeta("Contact Gas Repair Wale | Pune, Mumbai & Hyder
 
 export default function ContactPage() {
   return (
-    <div className="bg-cream"><div className="wrap grid gap-8 py-8 sm:py-12 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
+    <div className="bg-cream"><div className="wrap grid grid-cols-1 gap-8 py-8 sm:py-12 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
       <div>
         <Crumbs items={[["Contact", "/contact"]]} />
         <Eyebrow icon={PhoneCall}>Call, WhatsApp or book online</Eyebrow>
@@ -19,7 +19,7 @@ export default function ContactPage() {
             <section key={c.slug} className="card p-6 shadow-card" data-section={`Contact ${c.name}`}>
               <h2 className="flex items-center gap-2 font-display text-xl font-bold"><MapPin className="h-5 w-5 text-flame" aria-hidden />{c.name}</h2>
               <address className="mt-1 not-italic text-body">{c.street}, {c.locality} {c.pin}</address>
-              <div className="mt-4 flex flex-wrap gap-2"><ContactLink type="call" city={c.slug} className="btn-ink">{c.phone}</ContactLink><ContactLink type="whatsapp" city={c.slug} className="btn-wa">WhatsApp</ContactLink></div>
+              <div className="mt-4 grid gap-2 min-[420px]:flex"><ContactLink type="call" city={c.slug} className="btn-ink">{c.phone}</ContactLink><ContactLink type="whatsapp" city={c.slug} className="btn-wa">WhatsApp</ContactLink></div>
             </section>
           ))}
         </div>

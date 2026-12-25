@@ -3,14 +3,17 @@
 import Link from "next/link"
 import { useEffect, useId, useRef, useState, type FormEvent } from "react"
 import { usePathname } from "next/navigation"
-import { AlertTriangle, ArrowRight, CheckCircle2, Lock } from "lucide-react"
+import { AlertTriangle, ArrowRight, Building2, CheckCircle2, CircleHelp, Lock, MapPin, Moon, Phone, Sun, Sunrise, User, Zap } from "lucide-react"
 import { AREAS } from "@/data/areas"
 import { CATEGORIES, INSPECTION_FEE, LABOUR_CAP, SERVICES } from "@/data/catalog"
-import { bookingRows, DAYS, parseBooking, SLOTS, type Booking, type FieldErrors, type Pick } from "@/lib/booking"
-import { inr, optionsOf, servicesIn } from "@/lib/catalog"
+import { bookingRows, cleanPhone, parseBooking, SLOTS, type Booking, type FieldErrors, type Pick } from "@/lib/booking"
+import { inr, optionsOf, priceLabel, servicesIn } from "@/lib/catalog"
 import { CITIES, cityFromPath } from "@/lib/site"
 import { track, visitInfo } from "@/lib/track"
 import { ContactLink } from "./ContactLink"
+import { DatePicker } from "./DatePicker"
+import { Select, type Choice } from "./Select"
+import { ServiceIcon } from "./icons"
 
 interface Props {
   /** "category/service", when the customer has already chosen one */
@@ -19,6 +22,23 @@ interface Props {
   /** Where the form is, for tracking: "Hero form", "Booking popup" */
   source: string
 }
+
+const ICON = "h-[1.15rem] w-[1.15rem]"
+const CITY_CHOICES: Choice[] = CITIES.map((c) => ({ value: c.slug, label: c.name, sub: `${AREAS.filter((a) => a.city === c.slug).length} areas`, icon: <Building2 className={ICON} aria-hidden /> }))
+const SERVICE_CHOICES: Choice[] = [
+  { value: "", label: "Not sure, please advise", sub: "The technician finds the fault", icon: <CircleHelp className={ICON} aria-hidden /> },
+  ...CATEGORIES.flatMap((c) => servicesIn(c.slug).map((s) => ({ value: `${s.category}/${s.id}`, label: s.name, sub: priceLabel(s), group: c.name, icon: <ServiceIcon id={s.id} className={ICON} /> }))),
+]
+const SLOT_ICONS = [Zap, Sunrise, Sun, Moon]
+const SLOT_CHOICES: Choice[] = SLOTS.map((s, i) => {
+  const Icon = SLOT_ICONS[i]
+  const [label, hours] = s.split(", ")
+  return { value: s, label, sub: hours ?? "We send the next free technician", icon: <Icon className={ICON} aria-hidden /> }
+})
+const areaChoices = (city: string): Choice[] => [
+  ...AREAS.filter((a) => a.city === city).sort((a, b) => a.name.localeCompare(b.name)).map((a) => ({ value: a.slug, label: a.name, sub: `PIN ${a.pincode}`, keywords: a.landmarks.join(" ") })),
+  { value: "", label: "My area is not in the list", sub: "We confirm it on the call" },
+]
 
 const areaFromPath = (path: string) => path.match(/^\/locations\/[^/]+\/([^/]+)/)?.[1] ?? ""
 
@@ -29,6 +49,9 @@ export function BookingForm({ service: initialService = "", picks = [], source }
   const [city, setCity] = useState<string>(cityFromPath(path)?.slug ?? "")
   const [area, setArea] = useState(areaFromPath(path))
   const [service, setService] = useState(initialService)
+  const [day, setDay] = useState("")
+  const [slot, setSlot] = useState<string>(SLOTS[0])
+  const [phoneOk, setPhoneOk] = useState(false)
   const [errors, setErrors] = useState<FieldErrors>({})
   const [failed, setFailed] = useState("")
   const [sending, setSending] = useState(false)
@@ -66,6 +89,13 @@ export function BookingForm({ service: initialService = "", picks = [], source }
     }
   }
 
+  /** Every field change comes here: records progress and clears that field's error. */
+  function changed(field: string, value: string) {
+    onProgress(field, value)
+    if (field === "phone") setPhoneOk(!!cleanPhone(value))
+    if (field in errors) setErrors((e) => ({ ...e, [field]: undefined }))
+  }
+
   const chosen = SERVICES.find((s) => `${s.category}/${s.id}` === service)
   const items = service === initialService && chosen ? picks.flatMap((p) => ({ ...optionsOf(chosen).find((o) => o.id === p.id)!, qty: p.qty })) : []
   const total = items.reduce((sum, i) => sum + (i.price ?? 0) * i.qty, 0)
@@ -75,7 +105,7 @@ export function BookingForm({ service: initialService = "", picks = [], source }
     if (busy.current) return
     const form = e.currentTarget
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>
-    const payload = { ...data, city, area, category: chosen?.category ?? "", service: chosen?.id ?? "", picks: items.map((i) => ({ id: i.id, qty: i.qty })), page: path, visit: visitInfo() }
+    const payload = { ...data, city, area, day, slot, category: chosen?.category ?? "", service: chosen?.id ?? "", picks: items.map((i) => ({ id: i.id, qty: i.qty })), page: path, visit: visitInfo() }
     const parsed = parseBooking(payload)
     setFailed("")
     setErrors(parsed.ok ? {} : parsed.errors)
@@ -136,7 +166,7 @@ export function BookingForm({ service: initialService = "", picks = [], source }
       onSubmit={submit}
       onChange={(e) => {
         const el = e.target as unknown as HTMLInputElement
-        onProgress(el.dataset.field ?? el.name, el.value)
+        changed(el.name, el.value)
       }}
       noValidate
       className="space-y-4"
@@ -170,59 +200,51 @@ export function BookingForm({ service: initialService = "", picks = [], source }
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label className="label" htmlFor={`${id}-name`}>Name</label>
-          <input id={`${id}-name`} name="name" className="field" autoComplete="name" placeholder="Your name" maxLength={60} {...invalid("name")} />
+          <div className="relative">
+            <User className="field-icon" aria-hidden />
+            <input id={`${id}-name`} name="name" className="field !pl-11" autoComplete="name" placeholder="Your name" maxLength={60} {...invalid("name")} />
+          </div>
           {error("name")}
         </div>
         <div>
           <label className="label" htmlFor={`${id}-phone`}>Mobile number</label>
           <div className="relative">
-            <span className="pointer-events-none absolute inset-y-0 left-0 grid w-14 place-items-center border-r border-line text-sm font-semibold text-body" aria-hidden>+91</span>
-            <input id={`${id}-phone`} name="phone" type="tel" inputMode="tel" className="field !pl-[4.25rem]" autoComplete="tel" placeholder="10-digit number" maxLength={16} {...invalid("phone")} />
+            <Phone className="field-icon" aria-hidden />
+            <span className="pointer-events-none absolute inset-y-0 left-11 flex items-center font-semibold sm:text-[0.95rem]" aria-hidden>+91</span>
+            <input id={`${id}-phone`} name="phone" type="tel" inputMode="tel" className="field !pl-[5.25rem] !pr-10" autoComplete="tel" placeholder="10-digit number" maxLength={16} {...invalid("phone")} />
+            {phoneOk && <CheckCircle2 className="pointer-events-none absolute right-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-leaf" aria-hidden />}
           </div>
           {error("phone")}
         </div>
         <div>
           <label className="label" htmlFor={`${id}-city`}>City</label>
-          <select id={`${id}-city`} name="city" className="field" value={city} onChange={(e) => { setCity(e.target.value); setArea("") }} {...invalid("city")}>
-            <option value="">Select city</option>
-            {CITIES.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
-          </select>
+          <Select id={`${id}-city`} name="city" label="City" value={city} onChange={(v) => { setCity(v); setArea(""); changed("city", v) }} choices={CITY_CHOICES} placeholder="Select city" icon={<Building2 className={ICON} aria-hidden />} invalid={!!errors.city} describedBy={errors.city ? `${id}-city-error` : undefined} />
           {error("city")}
         </div>
         <div>
           <label className="label" htmlFor={`${id}-area`}>Area <span className="font-normal text-body">(optional)</span></label>
-          <select id={`${id}-area`} data-field="area" className="field" value={area} onChange={(e) => setArea(e.target.value)} disabled={!city}>
-            <option value="">{city ? "Select area" : "Select city first"}</option>
-            {AREAS.filter((a) => a.city === city).sort((a, b) => a.name.localeCompare(b.name)).map((a) => <option key={a.slug} value={a.slug}>{a.name}</option>)}
-          </select>
+          <Select id={`${id}-area`} name="area" label="Area" value={area} onChange={(v) => { setArea(v); changed("area", v) }} choices={areaChoices(city)} placeholder={city ? "Select area" : "Select city first"} icon={<MapPin className={ICON} aria-hidden />} search="Search area or PIN code" disabled={!city} />
         </div>
       </div>
 
       {!initialService && (
         <div>
           <label className="label" htmlFor={`${id}-service`}>Service</label>
-          <select id={`${id}-service`} data-field="service" className="field" value={service} onChange={(e) => setService(e.target.value)}>
-            <option value="">Not sure, please advise</option>
-            {CATEGORIES.map((c) => (
-              <optgroup key={c.slug} label={c.name}>
-                {servicesIn(c.slug).map((s) => <option key={s.id} value={`${s.category}/${s.id}`}>{s.name}</option>)}
-              </optgroup>
-            ))}
-          </select>
+          <Select id={`${id}-service`} name="service" label="Service" value={service} onChange={(v) => { setService(v); changed("service", v) }} choices={SERVICE_CHOICES} search="Search, for example burner or leak" />
         </div>
       )}
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label className="label" htmlFor={`${id}-day`}>Day</label>
-          <select id={`${id}-day`} name="day" className="field">{DAYS.map((d) => <option key={d}>{d}</option>)}</select>
+          <DatePicker id={`${id}-day`} value={day} onChange={(v) => { setDay(v); changed("day", v) }} />
         </div>
         <div>
           <label className="label" htmlFor={`${id}-slot`}>Time</label>
-          <select id={`${id}-slot`} name="slot" className="field">{SLOTS.map((s) => <option key={s}>{s}</option>)}</select>
+          <Select id={`${id}-slot`} name="slot" label="Time" value={slot} onChange={(v) => { setSlot(v); changed("slot", v) }} choices={SLOT_CHOICES} />
         </div>
       </div>
 

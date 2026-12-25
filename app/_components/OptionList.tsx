@@ -24,18 +24,20 @@ export function OptionList({ service, qty, onChange, name }: { service: Service;
   return (
     <>
       {service.groups.map((g) => (
-        <fieldset key={g.name}>
+        <fieldset key={g.name} className="min-w-0">
           <legend className="font-bold">{g.name}</legend>
           <ul className="mt-2.5 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
             {g.options.map((o) => {
               const n = qty[o.id] ?? 0
+              const cost = o.price === null ? "On quote" : inr(o.price)
               const text = (
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold leading-snug">{o.name}</span>
                   {(o.note || o.unit) && <span className="block text-sm text-body">{[o.note, o.unit].filter(Boolean).join(", ")}</span>}
+                  {g.pick !== "one" && <span className="block font-bold tabular-nums sm:hidden">{cost}</span>}
                 </span>
               )
-              const price = <span className="shrink-0 font-bold tabular-nums">{o.price === null ? <span className="text-sm">On quote</span> : inr(o.price)}</span>
+              const price = <span className={`shrink-0 font-bold tabular-nums ${g.pick === "one" ? "" : "max-sm:hidden"} ${o.price === null ? "text-sm" : ""}`}>{cost}</span>
               return (
                 <li key={o.id} className={`transition-colors ${n ? "bg-flame-tint" : ""}`}>
                   {g.pick === "one" ? (

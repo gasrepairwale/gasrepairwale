@@ -15,7 +15,7 @@ export const metadata = pageMeta("About Gas Repair Wale | Gas Stove and Hob Repa
 export default function AboutPage() {
   return (
     <>
-      <div className="border-b border-line bg-cream"><div className="wrap grid items-center gap-10 py-8 sm:py-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+      <div className="border-b border-line bg-cream"><div className="wrap grid grid-cols-1 items-center gap-10 py-8 sm:py-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         <div data-section="Hero">
           <Crumbs items={[["About", "/about"]]} />
           <Eyebrow icon={Flame}>About us</Eyebrow>
@@ -34,7 +34,7 @@ export default function AboutPage() {
       <div className="bg-cream"><HowItWorks /></div>
       <OurPromise />
       <section className="section border-t border-line" data-section="Offices"><div className="wrap"><Heading icon={MapPin} eyebrow="Our offices" title="Three cities," accent="local teams" />
-        <div className="grid gap-4 md:grid-cols-3">{CITIES.map((c) => <address key={c.slug} className="card p-6 not-italic shadow-card"><h3 className="font-display text-xl font-bold">{c.name}</h3><p className="mb-4 mt-2 text-body">{c.street}, {c.locality} {c.pin}</p><ContactLink type="call" city={c.slug} className="link inline-flex items-center gap-2">{c.phone}</ContactLink></address>)}</div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">{CITIES.map((c) => <address key={c.slug} className="card p-6 not-italic shadow-card"><h3 className="font-display text-xl font-bold">{c.name}</h3><p className="mb-4 mt-2 text-body">{c.street}, {c.locality} {c.pin}</p><ContactLink type="call" city={c.slug} className="link inline-flex items-center gap-2">{c.phone}</ContactLink></address>)}</div>
       </div></section>
       <CtaBand />
     </>

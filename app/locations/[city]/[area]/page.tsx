@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props) {
   const p = await params
   const a = find(p.city, p.area)
   const c = getCity(p.city)
-  return a && c ? pageMeta(`Gas Stove Repair in ${a.name}, ${c.name} ${a.pincode}`, `Gas stove and hob repair at home in ${a.name}, ${c.name}, near ${a.landmarks[0]}. ₹${INSPECTION_FEE} visit, adjusted in the bill. Call ${c.phone}.`, `/locations/${a.city}/${a.slug}`) : {}
+  return a && c ? pageMeta(`Gas Stove Repair in ${a.name}, ${c.name} ${a.pincode}`, `Gas stove and hob repair at home in ${a.name}${a.name.includes(c.name) ? "" : `, ${c.name}`}, near ${a.landmarks[0]}. ₹${INSPECTION_FEE} visit, adjusted in the bill. Call ${c.phone}.`, `/locations/${a.city}/${a.slug}`) : {}
 }
 
 export default async function AreaPage({ params }: Props) {
@@ -43,16 +43,16 @@ export default async function AreaPage({ params }: Props) {
 
       <section className="section"><div className="wrap">
         <Heading icon={Tags} eyebrow="Services and prices" title="Popular repairs in" accent={a.name} />
-        <div className="grid gap-5 lg:grid-cols-2">{popular.slice(0, 6).map((s) => <ServiceCard key={s.id} service={s} />)}</div>
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">{popular.slice(0, 6).map((s) => <ServiceCard key={s.id} service={s} />)}</div>
         <h3 className="mb-4 mt-10 font-display text-xl font-bold">More services</h3>
         <RateTable services={popular.slice(6)} caption={`More gas repair prices in ${a.name}`} />
         <Link href="/services" className="btn-line mt-6">See all {SERVICES.length} services</Link>
       </div></section>
 
-      <section className="section bg-cream" data-section="Nearby areas"><div className="wrap grid gap-10 lg:grid-cols-2">
+      <section className="section bg-cream" data-section="Nearby areas"><div className="wrap grid grid-cols-1 gap-10 lg:grid-cols-2">
         <div>
           <h2 className="h2">Places we cover in {a.name}</h2>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2">{a.landmarks.map((l) => <li key={l} className="card flex items-center gap-2.5 px-4 py-3 font-medium"><MapPin className="h-4 w-4 shrink-0 text-flame" aria-hidden />{l}</li>)}</ul>
+          <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">{a.landmarks.map((l) => <li key={l} className="card flex items-center gap-2.5 px-4 py-3 font-medium"><MapPin className="h-4 w-4 shrink-0 text-flame" aria-hidden />{l}</li>)}</ul>
         </div>
         <div>
           <h2 className="h2 mb-4">Nearby areas</h2>

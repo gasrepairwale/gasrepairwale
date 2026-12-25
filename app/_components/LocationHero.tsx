@@ -8,7 +8,7 @@ import { Eyebrow } from "./ui"
 
 export function LocationHero({ city, place, title, crumbs, children }: { city: City; place: string; title: string; crumbs: ReactNode; children: ReactNode }) {
   return (
-    <div className="bg-cream"><div className="wrap grid gap-10 py-8 sm:py-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+    <div className="bg-cream"><div className="wrap grid grid-cols-1 gap-10 py-8 sm:py-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
       <div data-section="Hero">
         {crumbs}
         <Eyebrow icon={MapPin}>{place === city.name ? "Serving the whole city" : `${city.name} team`}</Eyebrow>

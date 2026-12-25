@@ -40,7 +40,7 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
-      <div className="border-b border-line bg-cream"><div className="wrap grid items-center gap-10 py-8 sm:py-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+      <div className="border-b border-line bg-cream"><div className="wrap grid grid-cols-1 items-center gap-10 py-8 sm:py-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
         <div data-section="Hero">
           <Crumbs items={[["Services", "/services"], [c.short, `/services/${c.slug}`], [s.name, servicePath(s)]]} />
           <p className="eyebrow"><ServiceIcon id={s.id} className="h-4 w-4" />{c.short}</p>
@@ -55,7 +55,7 @@ export default async function ServicePage({ params }: Props) {
         <div className="relative aspect-[16/10] overflow-hidden rounded-3xl shadow-lift lg:aspect-[5/4]"><Image src={imageSrc(s.image)} alt={s.name} fill priority sizes="(max-width: 1024px) 100vw, 560px" className="object-cover" /></div>
       </div></div>
 
-      <section className="section"><div className="wrap grid gap-12 lg:grid-cols-[1fr_22rem] lg:gap-14">
+      <section className="section"><div className="wrap grid grid-cols-1 gap-12 lg:grid-cols-[1fr_22rem] lg:gap-14">
         <div className="min-w-0 space-y-14">
           <div data-section="Options and prices">
             <Heading icon={Tags} eyebrow="Options and prices" title="Choose what" accent="you need">{PRICE_NOTES[s.kind]}</Heading>
@@ -79,7 +79,7 @@ export default async function ServicePage({ params }: Props) {
           <div>
             <h2 className="h2">About <span className="text-flame">this service</span></h2>
             <p className="mt-4 text-lg leading-relaxed text-body">{s.about}</p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="card p-6"><h3 className="h3">Included</h3><ul className="mt-4 space-y-3">{s.included.map((t) => <li key={t} className="flex gap-2.5"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-leaf" aria-hidden />{t}</li>)}</ul></div>
               <div className="card p-6"><h3 className="h3">Not included</h3><ul className="mt-4 space-y-3">{s.excluded.map((t) => <li key={t} className="flex gap-2.5"><X className="mt-0.5 h-5 w-5 shrink-0 text-flame" aria-hidden />{t}</li>)}</ul></div>
             </div>
@@ -109,7 +109,7 @@ export default async function ServicePage({ params }: Props) {
         {related.length > 0 && (
           <>
             <Heading icon={Tags} eyebrow="Often booked together" title="Related" accent="services" />
-            <ul className="grid gap-4 md:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
               {related.map((r) => (
                 <li key={r.id}><Link href={servicePath(r)} className="card group flex h-full items-center gap-4 p-5 transition-all hover:-translate-y-0.5 hover:border-flame hover:shadow-lift">
                   <span className="tile !h-12 !w-12"><ServiceIcon id={r.id} className="h-6 w-6" /></span>

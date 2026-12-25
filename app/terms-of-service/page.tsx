@@ -2,7 +2,7 @@ import { INSPECTION_FEE, LABOUR_CAP, WARRANTY_DAYS } from "@/data/catalog"
 import { pageMeta } from "@/lib/seo"
 import { LegalPage } from "../_components/LegalPage"
 
-export const metadata = pageMeta("Terms of Service | Gas Repair Wale", "Terms for booking, prices, payment, cancellation and warranty when you use Gas Repair Wale.", "/terms-of-service")
+export const metadata = pageMeta("Terms of Service | Gas Repair Wale", "Terms for booking, prices, payment, cancellation and warranty when you book gas stove, hob or pipeline repair with Gas Repair Wale.", "/terms-of-service")
 
 export default function TermsPage() {
   return (

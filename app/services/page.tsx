@@ -18,18 +18,18 @@ export default function ServicesPage() {
         <Eyebrow icon={LayoutGrid}>{SERVICES.length} services in {CATEGORIES.length} groups</Eyebrow>
         <h1 className="h1">All gas <span className="text-flame">repair services</span></h1>
         <p className="mt-4 max-w-2xl text-lg text-body">Open a service to see every option and its price. Labour for parts and minor repairs is extra, up to ₹{LABOUR_CAP} per appliance.</p>
-        <nav aria-label="Service groups" className="mt-7 flex flex-wrap gap-2">{CATEGORIES.map((c) => <a key={c.slug} href={`#${c.slug}`} className="chip"><ServiceIcon id={c.slug} className="h-4 w-4 text-flame" />{c.short}</a>)}</nav>
+        <nav aria-label="Service groups" className="mt-7 flex flex-wrap gap-2">{CATEGORIES.map((c, i) => <a key={c.slug} href={`#${c.slug}`} className="chip"><ServiceIcon id={c.slug} className="h-4 w-4 text-flame" />{c.short}</a>)}</nav>
       </div></div>
       {CATEGORIES.map((c, i) => (
         <section key={c.slug} id={c.slug} className={`section ${i % 2 ? "bg-cream" : ""}`} data-section={c.name}>
-          <div className="wrap grid gap-8 lg:grid-cols-[1fr_2.1fr] lg:gap-12">
+          <div className="wrap grid grid-cols-1 gap-8 lg:grid-cols-[1fr_2.1fr] lg:gap-12">
             <div className="lg:sticky lg:top-28 lg:self-start">
-              <div className="relative aspect-[16/9] overflow-hidden rounded-3xl lg:aspect-[4/3]"><Image src={imageSrc(c.image)} alt={c.name} fill sizes="(max-width: 1024px) 100vw, 380px" className="object-cover" /></div>
+              <div className="relative aspect-[16/9] overflow-hidden rounded-3xl lg:aspect-[4/3]"><Image src={imageSrc(c.image)} alt={c.name} fill priority={i === 0} sizes="(max-width: 1024px) 100vw, 380px" className="object-cover" /></div>
               <h2 className="mt-5 font-display text-2xl font-extrabold leading-tight sm:text-3xl">{c.name}</h2>
               <p className="mt-2 text-body">{c.intro}</p>
               <Link href={`/services/${c.slug}`} className="btn-ink mt-5">{categoryFrom(c.slug)}, see all<ArrowUpRight className="h-4 w-4" aria-hidden /></Link>
             </div>
-            <ul className="grid content-start gap-3 sm:grid-cols-2">
+            <ul className="grid grid-cols-1 content-start gap-3 sm:grid-cols-2">
               {servicesIn(c.slug).map((s) => (
                 <li key={s.id}><Link href={servicePath(s)} className="card group flex h-full gap-4 p-5 transition-all hover:-translate-y-0.5 hover:border-flame hover:shadow-lift">
                   <span className="tile !h-12 !w-12"><ServiceIcon id={s.id} className="h-6 w-6" /></span>

@@ -61,7 +61,7 @@ export function Catalogue() {
         ) : table ? (
           <RateTable services={list} caption="Service prices" />
         ) : (
-          <div className="grid gap-5 lg:grid-cols-2">{list.map((s) => <ServiceCard key={`${s.category}/${s.id}`} service={s} />)}</div>
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">{list.map((s) => <ServiceCard key={`${s.category}/${s.id}`} service={s} />)}</div>
         )}
       </div>
     </div>
