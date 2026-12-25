@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { ArrowRight, BadgeIndianRupee, CalendarCheck, ClipboardList, EyeOff, IndianRupee, Lock, PhoneCall, ScanSearch, ShieldCheck, TriangleAlert, UserRoundCheck, Wallet, Wrench } from "lucide-react"
-import { INSPECTION_FEE, LABOUR_CAP, WARRANTY_DAYS, type Service } from "@/data/catalog"
+import { INSPECTION_FEE, LABOUR_CAP, WARRANTY_MONTHS, type Service } from "@/data/catalog"
 import { PROBLEMS } from "@/data/problems"
 import { getService, priceLabel, priceRange, rangeLabel, servicePath } from "@/lib/catalog"
 import { CITIES } from "@/lib/site"
@@ -13,7 +13,7 @@ const STEPS = [
   [CalendarCheck, "Choose the service", "Pick the problem or part, or tell us you are not sure. No advance payment."],
   [PhoneCall, "We confirm the time", "Our team calls you to confirm the visit and asks for your stove or hob brand."],
   [ScanSearch, "Check, then quote", "The technician finds the fault and gives you the price. Work starts only after you agree."],
-  [ShieldCheck, "Repair and test", `Every burner is lit and joints are checked for leaks. Repairs carry a ${WARRANTY_DAYS}-day warranty.`],
+  [ShieldCheck, "Repair and test", `Every burner is lit and joints are checked for leaks. Repairs carry a ${WARRANTY_MONTHS}-month warranty.`],
 ] as const
 
 export function HowItWorks() {
@@ -42,7 +42,7 @@ export function PriceRules() {
       {([
         [BadgeIndianRupee, `₹${INSPECTION_FEE} visit fee`, "Adjusted in your bill when you go ahead with the repair."],
         [Wrench, `Labour up to ₹${LABOUR_CAP}`, "Per appliance, for part changes and minor repairs. Pipeline work is quoted after the visit."],
-        [ShieldCheck, `${WARRANTY_DAYS}-day repair warranty`, "If the same problem comes back, we visit again and fix it."],
+        [ShieldCheck, `${WARRANTY_MONTHS}-month repair warranty`, "If the same problem comes back, we visit again and fix it."],
       ] as const).map(([Icon, title, text]) => (
         <li key={title} className="card p-6"><Icon className="h-7 w-7 text-flame" aria-hidden /><p className="mt-4 font-display text-xl font-bold">{title}</p><p className="mt-1 text-body">{text}</p></li>
       ))}
@@ -155,7 +155,7 @@ export function CtaBand({ city, title = "Stove, hob or pipeline trouble?", after
 export function TrustChips() {
   return (
     <ul className="grid grid-cols-2 gap-2 text-sm font-semibold leading-snug sm:gap-2.5">
-      {([[BadgeIndianRupee, "See the price before you book"], [Wallet, `₹${INSPECTION_FEE} visit, adjusted in the bill`], [ShieldCheck, `${WARRANTY_DAYS}-day repair warranty`], [Lock, "Pay after the work is done"]] as const).map(([Icon, t]) => (
+      {([[BadgeIndianRupee, "See the price before you book"], [Wallet, `₹${INSPECTION_FEE} visit, adjusted in the bill`], [ShieldCheck, `${WARRANTY_MONTHS}-month repair warranty`], [Lock, "Pay after the work is done"]] as const).map(([Icon, t]) => (
         <li key={t} className="flex items-center gap-2.5 rounded-2xl border border-line bg-white px-3 py-3 sm:gap-3 sm:px-3.5"><Icon className="h-5 w-5 shrink-0 text-flame" aria-hidden />{t}</li>
       ))}
     </ul>

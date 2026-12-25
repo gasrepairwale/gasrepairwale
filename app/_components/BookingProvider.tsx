@@ -5,7 +5,7 @@ import Link from "next/link"
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { usePathname } from "next/navigation"
 import { ArrowRight, CalendarCheck, Clock, ShieldCheck, X } from "lucide-react"
-import { PRICE_NOTES, SERVICES, WARRANTY_DAYS, type Service } from "@/data/catalog"
+import { PRICE_NOTES, SERVICES, WARRANTY_MONTHS, type Service } from "@/data/catalog"
 import type { Pick } from "@/lib/booking"
 import { getCategory, imageSrc, inr, optionsOf, priceLabel, servicePath } from "@/lib/catalog"
 import { track } from "@/lib/track"
@@ -123,7 +123,7 @@ function Options({ service, initial, onBook, onClose }: { service: Service; init
             <p className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-body">
               <strong className="text-base text-ink">{priceLabel(service)}</strong>
               <span className="inline-flex items-center gap-1"><Clock className="h-4 w-4" aria-hidden />{service.time}</span>
-              <span className="inline-flex items-center gap-1"><ShieldCheck className="h-4 w-4" aria-hidden />{WARRANTY_DAYS}-day repair warranty</span>
+              <span className="inline-flex items-center gap-1"><ShieldCheck className="h-4 w-4" aria-hidden />{WARRANTY_MONTHS}-month repair warranty</span>
             </p>
             <p className="mt-4 rounded-xl border border-line bg-cream p-3.5 text-sm">{PRICE_NOTES[service.kind]}</p>
           </div>

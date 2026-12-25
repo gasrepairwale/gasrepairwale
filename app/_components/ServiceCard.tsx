@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, Clock, ListChecks, Plus, ShieldCheck } from "lucide-react"
-import { WARRANTY_DAYS, type Service } from "@/data/catalog"
+import { WARRANTY_MONTHS, type Service } from "@/data/catalog"
 import { getCategory, imageSrc, optionsOf, priceLabel, servicePath } from "@/lib/catalog"
 import { BookButton } from "./BookButton"
 import { ServiceIcon } from "./icons"
@@ -32,7 +32,7 @@ export function ServiceCard({ service: s }: { service: Service }) {
       </div>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3.5 text-sm">
         <span className="inline-flex items-center gap-1.5 text-body">
-          {s.kind === "quote" ? <><ListChecks className="h-4 w-4 text-leaf" aria-hidden />Written quote first</> : <><ShieldCheck className="h-4 w-4 text-leaf" aria-hidden />{WARRANTY_DAYS}-day warranty</>}
+          {s.kind === "quote" ? <><ListChecks className="h-4 w-4 text-leaf" aria-hidden />Written quote first</> : <><ShieldCheck className="h-4 w-4 text-leaf" aria-hidden />{WARRANTY_MONTHS}-month warranty</>}
         </span>
         <BookButton service={key} ev="view_details" className="link inline-flex min-h-10 items-center gap-1" label={`View details of ${s.name}`}>View details{count > 1 && ` (${count} options)`}<ArrowUpRight className="h-4 w-4" aria-hidden /></BookButton>
       </div>

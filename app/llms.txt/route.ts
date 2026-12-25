@@ -1,6 +1,6 @@
 import { AREAS } from "@/data/areas"
 import { ANSWERS, BRANDS } from "@/data/answers"
-import { CATEGORIES, INSPECTION_FEE, LABOUR_CAP, WARRANTY_DAYS } from "@/data/catalog"
+import { CATEGORIES, INSPECTION_FEE, LABOUR_CAP, WARRANTY_MONTHS } from "@/data/catalog"
 import { GUIDES } from "@/data/guides"
 import { priceLabel, servicePath, servicesIn } from "@/lib/catalog"
 import { CITIES, SITE } from "@/lib/site"
@@ -19,7 +19,7 @@ export function GET() {
     `- Email: ${SITE.email}`,
     `- Visit fee: ₹${INSPECTION_FEE}, adjusted in the bill if you repair`,
     `- Labour for parts and minor repairs: extra, up to ₹${LABOUR_CAP} per appliance`,
-    `- Warranty: ${WARRANTY_DAYS} days on repairs, 1 year on new pipelines`,
+    `- Warranty: ${WARRANTY_MONTHS} months on repairs and new pipelines`,
     "- Payment: after the work, by cash or UPI",
     `- Brands repaired: ${BRANDS.join(", ")} and others. Independent service, not an authorised centre.`,
     "",

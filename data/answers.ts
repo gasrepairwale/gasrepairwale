@@ -8,11 +8,11 @@ export const ANSWERS: Record<string, Faq> = {
   },
   "gas-stove-repair": {
     q: "How much does gas stove repair cost at home?",
-    a: "A gas stove check-up costs ₹149, and that amount is adjusted in your bill if you go ahead. Minor repairs start at ₹309 and a small brass burner is ₹209. Labour is extra, up to ₹379 per appliance. You see the full price and agree to it before the technician starts.",
+    a: "A gas stove check-up costs ₹149, and that amount is adjusted in your bill if you go ahead. Minor repairs start at ₹309 and a small brass burner is ₹349. Labour is extra, up to ₹379 per appliance. You see the full price and agree to it before the technician starts.",
   },
   "gas-hob-repair": {
     q: "How much does hob repair cost at home?",
-    a: "A hob check-up costs ₹149, adjusted in your bill if you repair. Ignition parts start at ₹89 for a battery. Valves and burners cost more and are priced by type on this page. Labour is extra, up to ₹379 per appliance. Most hobs are repaired at your counter without removing them from the house.",
+    a: "A hob check-up costs ₹149, adjusted in your bill if you repair. Ignition parts start at ₹139 for a wire. Valves and burners cost more and are priced by type on this page. Labour is extra, up to ₹379 per appliance. Most hobs are repaired at your counter without removing them from the house.",
   },
   "gas-pipeline-installation": {
     q: "How does gas pipeline repair work?",

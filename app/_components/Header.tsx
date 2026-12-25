@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { AlertTriangle, ArrowRight, ArrowUpRight, ChevronDown, CheckCircle2, LayoutGrid, MapPin, Menu, ShieldCheck, X } from "lucide-react"
 import { AREAS } from "@/data/areas"
-import { CATEGORIES, INSPECTION_FEE, SERVICES, WARRANTY_DAYS } from "@/data/catalog"
+import { CATEGORIES, INSPECTION_FEE, SERVICES, WARRANTY_MONTHS } from "@/data/catalog"
 import { categoryFrom, getCategory, priceLabel, servicePath, servicesIn } from "@/lib/catalog"
 import { CITIES, cityFromPath } from "@/lib/site"
 import { BookButton } from "./BookButton"
@@ -88,7 +88,7 @@ export function Header() {
                         <p className="flex items-center gap-2.5 text-base font-bold"><LayoutGrid className="h-5 w-5 text-flame" aria-hidden />All repair services<span className="rounded-full border border-line bg-white px-2.5 py-0.5 text-xs font-semibold text-body">{SERVICES.length} services</span></p>
                         <p className="flex gap-5 font-medium text-body">
                           <span className="flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-leaf" aria-hidden />₹{INSPECTION_FEE} visit, adjusted in the bill</span>
-                          <span className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-leaf" aria-hidden />{WARRANTY_DAYS}-day repair warranty</span>
+                          <span className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-leaf" aria-hidden />{WARRANTY_MONTHS}-month repair warranty</span>
                         </p>
                       </div>
                       <div className="grid grid-cols-[1fr_1fr_1fr_0.95fr]">

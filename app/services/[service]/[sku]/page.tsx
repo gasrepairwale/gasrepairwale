@@ -3,7 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowRight, CheckCircle2, Clock, Lock, MapPin, ShieldCheck, Tags, Wallet, X } from "lucide-react"
 import { AREAS } from "@/data/areas"
-import { PRICE_NOTES, SERVICES, WARRANTY_DAYS } from "@/data/catalog"
+import { PRICE_NOTES, SERVICES, WARRANTY_MONTHS } from "@/data/catalog"
 import { getCategory, getService, imageSrc, inr, priceLabel, priceRange, rangeLabel, servicePath, servicesIn } from "@/lib/catalog"
 import { pageMeta } from "@/lib/seo"
 import { CITIES, SITE } from "@/lib/site"
@@ -91,7 +91,7 @@ export default async function ServicePage({ params }: Props) {
             <div className="bg-ink p-6 text-white"><p className="text-white/70">{s.name}</p><p className="mt-1 font-display text-2xl font-extrabold">{priceLabel(s)}</p></div>
             <ul className="space-y-3.5 p-6">
               <li className="flex gap-3"><Clock className="h-5 w-5 shrink-0 text-flame" aria-hidden />Takes about {s.time}</li>
-              {s.kind !== "quote" && <li className="flex gap-3"><ShieldCheck className="h-5 w-5 shrink-0 text-flame" aria-hidden />{WARRANTY_DAYS}-day repair warranty</li>}
+              <li className="flex gap-3"><ShieldCheck className="h-5 w-5 shrink-0 text-flame" aria-hidden />{WARRANTY_MONTHS}-month repair warranty</li>
               <li className="flex gap-3"><Wallet className="h-5 w-5 shrink-0 text-flame" aria-hidden />Pay after the work is done</li>
               <li className="flex gap-3"><Lock className="h-5 w-5 shrink-0 text-flame" aria-hidden />Your number is never sold</li>
             </ul>

@@ -1,4 +1,4 @@
-import { INSPECTION_FEE, LABOUR_CAP, WARRANTY_DAYS } from "@/data/catalog"
+import { INSPECTION_FEE, LABOUR_CAP, WARRANTY_MONTHS } from "@/data/catalog"
 import { pageMeta } from "@/lib/seo"
 import { LegalPage } from "../_components/LegalPage"
 
@@ -13,7 +13,7 @@ export default function TermsPage() {
         ["Cancellation", ["Please cancel at least 2 hours before the visit.", "Cancelling an emergency visit may be charged.", "Repeated cancellations may limit future bookings."]],
         ["Our responsibilities", ["Send a trained technician.", "Use suitable parts and follow safety steps.", "Honour the warranty below."]],
         ["Your responsibilities", ["Give safe access to the appliance and gas connection.", "Have an adult present during the visit.", "Follow the safety advice given by the technician."]],
-        ["Warranty", [`Repairs carry a ${WARRANTY_DAYS}-day warranty for the same problem.`, "New installations carry a 1-year warranty.", "Parts follow the manufacturer's warranty."]],
+        ["Warranty", [`Repairs carry a ${WARRANTY_MONTHS}-month warranty for the same problem.`, `New installations carry a ${WARRANTY_MONTHS}-month warranty.`, "Parts follow the manufacturer's warranty."]],
         ["Limit of liability", ["Our liability is limited to the amount you paid for the service in question. We are not liable for indirect or consequential losses."]],
       ]} />
   )

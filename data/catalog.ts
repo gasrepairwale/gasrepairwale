@@ -59,7 +59,8 @@ export interface Category {
 
 export const INSPECTION_FEE = 149
 export const LABOUR_CAP = 379
-export const WARRANTY_DAYS = 30
+/** Applies to every service, new pipelines included. */
+export const WARRANTY_MONTHS = 2
 
 export const PRICE_NOTES: Record<PriceKind, string> = {
   service: "Labour included. Spare parts, if needed, are extra and quoted first.",
@@ -81,7 +82,7 @@ const ALL_CATEGORIES: Category[] = [
     short: "Stove repair",
     image: "stove-repair",
     intro: "Low flame, stiff knob, gas smell or a worn burner. Pick the problem or the part and see its price before you book.",
-    description: "Gas stove repair at home: ₹149 check-up, brass burners from ₹209, valves, knobs and nozzles at listed prices. Book in Pune, Mumbai or Hyderabad.",
+    description: "Gas stove repair at home: ₹149 check-up, brass burners from ₹349, valves, knobs and nozzles at listed prices. Book in Pune, Mumbai or Hyderabad.",
   },
   {
     slug: "gas-hob-repair",
@@ -89,7 +90,7 @@ const ALL_CATEGORIES: Category[] = [
     short: "Hob repair",
     image: "hob-repair",
     intro: "Built-in hob not sparking, clicking non-stop or burning low? We repair ignition, valves, burners and pipes at your kitchen counter.",
-    description: "Built-in hob repair at home: ₹149 check-up, auto-ignition parts from ₹89, hob valves and burners at listed prices. Pune, Mumbai and Hyderabad.",
+    description: "Built-in hob repair at home: ₹149 check-up, auto-ignition parts from ₹139, hob valves and burners at listed prices. Pune, Mumbai and Hyderabad.",
   },
   {
     slug: "burner-descaling",
@@ -169,7 +170,7 @@ const ALL_SERVICES: Service[] = [
     points: ["Small, medium, large and jumbo sizes", "Brass burner heads matched to your stove", "Price shown is per burner"],
     about: "Replace a burner head when it is cracked, bent or so worn that the flame lifts or burns unevenly even after cleaning. Size is measured across the burner head, so keep a ruler handy if you want to select it yourself. If you are not sure, choose the nearest size and the technician will confirm it before fitting.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA, "Mixing tube or jet, if those are also worn"],
-    groups: [{ name: "Select burner size", pick: "many", options: [o("small", "Small burner", 209, { unit: "per burner", note: "Below 67 mm" }), o("medium", "Medium burner", 279, { unit: "per burner", note: "Below 78 mm" }), o("large", "Large burner", 349, { unit: "per burner", note: "Below 84 mm" }), o("jumbo", "Jumbo burner", 429, { unit: "per burner", note: "Below 92 mm" })] }],
+    groups: [{ name: "Select burner size", pick: "many", options: [o("small", "Small burner", 349, { unit: "per burner", note: "Below 67 mm" }), o("medium", "Medium burner", 449, { unit: "per burner", note: "Below 78 mm" }), o("large", "Large burner", 549, { unit: "per burner", note: "Below 84 mm" }), o("jumbo", "Jumbo burner", 699, { unit: "per burner", note: "Below 92 mm" })] }],
     faqs: [
       { q: "How do I know the burner needs replacing?", a: "If the flame stays uneven or yellow after a proper clean, or you can see cracks or a warped rim, the burner head is worn out." },
       { q: "Will the burner fit my brand?", a: "Most Indian stoves use common sizes. The technician checks the fit before you pay for the part." },
@@ -180,7 +181,7 @@ const ALL_SERVICES: Service[] = [
     points: ["For stiff knobs and smell near the knob", "Brass, cast iron, aluminium and auto-ignition types", "Leak check after fitting"],
     about: "The valve sits behind each knob and controls the gas. When its grease dries out the knob turns hard, and when it wears out gas can escape near the knob. Greasing helps in early stages. A valve that still leaks or jams must be replaced. Turn off the cylinder until the technician has checked it.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA, "New knobs"],
-    groups: [{ name: "Select valve type", pick: "many", options: [o("brass-cast-iron", "Brass or cast iron valve", 279, { unit: "per valve" }), o("aluminium", "Aluminium valve", 709, { unit: "per valve" }), o("auto-ignition", "Auto-ignition valve", 829, { unit: "per valve" })] }],
+    groups: [{ name: "Select valve type", pick: "many", options: [o("brass-cast-iron", "Brass or cast iron valve", 449, { unit: "per valve" }), o("aluminium", "Aluminium valve", 709, { unit: "per valve" }), o("auto-ignition", "Auto-ignition valve", 829, { unit: "per valve" })] }],
     faqs: [
       { q: "My knob is very hard to turn. Do I need a new valve?", a: "Not always. The technician tries cleaning and greasing first. Replacement is needed only if it stays jammed or leaks." },
       { q: "Can I keep using the stove if I smell gas near a knob?", a: "No. Close the cylinder or main valve, open the windows and call us." },
@@ -191,7 +192,7 @@ const ALL_SERVICES: Service[] = [
     points: ["For yellow flame that returns after cleaning", "Small, large, jumbo and auto-ignition tubes", "Fresh nut available if the thread is worn"],
     about: "The mixing tube blends gas with air below the burner. A rusted or blocked tube lets in too little air, so the flame turns yellow and blackens your vessels. If cleaning the burner has not helped, the tube is the next part to check.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA, "Burner head"],
-    groups: [{ name: "Select tube", pick: "many", options: [o("small", "Small mixing tube", 189, { note: "Below 78 mm" }), o("large-jumbo", "Large or jumbo mixing tube", 279, { note: "Below 92 mm" }), o("auto-ignition", "Auto-ignition mixing tube", 349), o("nut", "Mixing tube nut", 189)] }],
+    groups: [{ name: "Select tube", pick: "many", options: [o("small", "Small mixing tube", 249, { note: "Below 78 mm" }), o("large-jumbo", "Large or jumbo mixing tube", 449, { note: "Below 92 mm" }), o("auto-ignition", "Auto-ignition mixing tube", 449), o("nut", "Mixing tube nut", 189)] }],
     faqs: [{ q: "Why do my vessels turn black?", a: "Black soot comes from a yellow flame, which means the gas is not getting enough air. The usual causes are a dirty burner, a blocked mixing tube or a wrong jet." }],
   },
   {
@@ -199,7 +200,7 @@ const ALL_SERVICES: Service[] = [
     points: ["Fixes low or weak flame from a damaged jet", "Jet matched to LPG or PNG", "L nozzle in brass or cast iron"],
     about: "The jet is a tiny brass piece with a measured hole that decides how much gas reaches the burner. LPG and PNG need different hole sizes. The L nozzle is the bent inlet where the gas pipe joins the stove. Replace it if the pipe slips off easily or the end is worn.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA, "Gas pipe"],
-    groups: [{ name: "Select part", pick: "many", options: [o("jet", "Jet", 25, { unit: "per jet" }), o("cast-iron-l-nozzle", "Cast iron L nozzle", 69), o("brass-l-nozzle", "Brass L nozzle", 109)] }],
+    groups: [{ name: "Select part", pick: "many", options: [o("jet", "Jet", 25, { unit: "per jet" }), o("cast-iron-l-nozzle", "Cast iron L nozzle", 349), o("brass-l-nozzle", "Brass L nozzle", 549)] }],
     faqs: [{ q: "Do I need new jets when I shift from LPG to PNG?", a: "Yes. PNG has lower pressure and needs a different jet size. See our LPG to PNG conversion service." }],
   },
   {
@@ -236,7 +237,7 @@ const ALL_SERVICES: Service[] = [
     points: ["For no spark or non-stop clicking", "Battery, wire, microswitch and generator", "Every burner tested after the repair"],
     about: "If the hob does not spark, start with the battery. It is the cheapest fix and often the right one. Clicking that does not stop usually points to moisture or a stuck microswitch. When only one burner fails to spark, its wire is the likely fault. If no burner sparks with a new battery, the generator needs checking.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA],
-    groups: [{ name: "Select part", pick: "many", options: [o("battery", "Battery 1.5 V", 89), o("battery-box", "Battery box", 189), o("ignition-wire", "Auto-ignition wire", 139, { unit: "per wire" }), o("universal-wire", "Universal ignition wire", 189, { unit: "per wire" }), o("microswitch", "Microswitch", 139, { unit: "per switch" }), o("microswitch-set", "Microswitch set", 949), o("generator", "Spark generator", 349)] }],
+    groups: [{ name: "Select part", pick: "many", options: [o("battery", "Battery 1.5 V", 199), o("battery-box", "Battery box", 189), o("ignition-wire", "Auto-ignition wire", 139, { unit: "per wire" }), o("universal-wire", "Universal ignition wire", 189, { unit: "per wire" }), o("microswitch", "Microswitch", 139, { unit: "per switch" }), o("microswitch-set", "Microswitch set", 949), o("generator", "Spark generator", 849)] }],
     faqs: [
       { q: "Why does my hob keep clicking after it is lit?", a: "Water or grease near the switch is the most common reason. Dry the area first. If it continues, the microswitch may be stuck." },
       { q: "Can I light the hob with a lighter until it is fixed?", a: "On most hobs, yes, if there is no gas smell. Hold the lighter at the burner first, then turn the knob." },
@@ -255,7 +256,7 @@ const ALL_SERVICES: Service[] = [
     points: ["For a flame that will not go to simmer", "Common and dual-output valves", "Leak check after fitting"],
     about: "A worn hob valve can jam, leak near the knob or stop holding a low flame. Most burners use a common valve. Large burners with an inner and outer ring use a dual-output valve, which costs more. The technician confirms the type after opening the hob.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA, "Knobs"],
-    groups: [{ name: "Select valve", pick: "many", options: [o("common", "Common hob valve", 709, { unit: "per valve" }), o("dual-output", "Dual-output hob valve", 2989, { unit: "per valve", note: "For burners with two flame rings" })] }],
+    groups: [{ name: "Select valve", pick: "many", options: [o("common", "Common hob valve", 1449, { unit: "per valve" }), o("dual-output", "Dual-output hob valve", 2989, { unit: "per valve", note: "For burners with two flame rings" })] }],
     faqs: [{ q: "The flame goes out when I release the knob. Is it the valve?", a: "On hobs with flame-failure safety, a dirty or faulty sensor is more likely. Book a hob check-up so the cause is confirmed before you buy a valve." }],
   },
   {
@@ -264,7 +265,7 @@ const ALL_SERVICES: Service[] = [
     about: "Hob burners come in two families, Indian and Italian, and they do not fit each other. Choose the type if you know it from your hob manual. If not, send us a photo on WhatsApp. A burner is expensive, so we suggest a check-up first when the flame problem may be only dirt.",
     included: PART_INCLUDED, excluded: [LABOUR_EXTRA, "Ring caps"],
     groups: [
-      { name: "Indian type", pick: "many", options: [o("indian-small", "Small burner, Indian", 829), o("indian-medium", "Medium burner, Indian", 2269), o("indian-mtr", "Mini triple-ring burner, Indian", 2269), o("indian-tr", "Triple-ring burner, Indian", 3339)] },
+      { name: "Indian type", pick: "many", options: [o("indian-small", "Small burner, Indian", 1349), o("indian-medium", "Medium burner, Indian", 2269), o("indian-mtr", "Mini triple-ring burner, Indian", 2269), o("indian-tr", "Triple-ring burner, Indian", 3339)] },
       { name: "Italian type", pick: "many", options: [o("italian-small", "Small burner, Italian", 1429), o("italian-medium", "Medium burner, Italian", 2149), o("italian-mtr", "Mini triple-ring burner, Italian", 2269), o("italian-tr", "Triple-ring burner, Italian", 2269)] },
     ],
     faqs: [{ q: "What is a triple-ring burner?", a: "It is the large burner with inner and outer flame rings, used for a kadai or big vessel. The mini version is slightly smaller." }],
@@ -361,7 +362,7 @@ const ALL_SERVICES: Service[] = [
     groups: [{ name: "What do you need?", pick: "one", options: [o("new-line", "New copper line", null), o("extension", "Extend an existing line", null), o("shifting", "Shift the line for renovation", null)] }],
     faqs: [
       { q: "Why is there no fixed price?", a: "Pipe length and wall work differ in every home. You get an itemised quote before any work starts." },
-      { q: "What warranty do I get?", a: "New installations carry a 1-year warranty as stated in our terms of service." },
+      { q: "What warranty do I get?", a: `New installations carry a ${WARRANTY_MONTHS}-month warranty, as stated in our terms of service.` },
     ],
   },
   {

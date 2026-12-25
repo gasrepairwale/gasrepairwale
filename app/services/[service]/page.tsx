@@ -3,7 +3,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { BadgeIndianRupee, MapPin, Tags } from "lucide-react"
 import { AREAS } from "@/data/areas"
-import { CATEGORIES, INSPECTION_FEE, LABOUR_CAP, WARRANTY_DAYS } from "@/data/catalog"
+import { CATEGORIES, INSPECTION_FEE, LABOUR_CAP, WARRANTY_MONTHS } from "@/data/catalog"
 import { categoryFrom, getCategory, imageSrc, servicePath, servicesIn } from "@/lib/catalog"
 import { CATEGORY_FAQS } from "@/data/answers"
 import { guidesFor } from "@/data/guides"
@@ -55,7 +55,7 @@ export default async function CategoryPage({ params }: Props) {
         </div>
         <div className="relative aspect-[16/10] overflow-hidden rounded-3xl shadow-lift lg:aspect-[5/4.4]">
           <Image src={imageSrc(c.image)} alt={c.name} fill priority sizes="(max-width: 1024px) 100vw, 560px" className="object-cover" />
-          <p className="absolute bottom-4 left-4 flex items-center gap-3 rounded-2xl bg-white p-3 pr-5 shadow-card"><span className="tile"><ServiceIcon id={c.slug} /></span><span><span className="block text-sm text-body">{WARRANTY_DAYS}-day warranty</span><strong className="font-display text-lg leading-none">{categoryFrom(c.slug)}</strong></span></p>
+          <p className="absolute bottom-4 left-4 flex items-center gap-3 rounded-2xl bg-white p-3 pr-5 shadow-card"><span className="tile"><ServiceIcon id={c.slug} /></span><span><span className="block text-sm text-body">{WARRANTY_MONTHS}-month warranty</span><strong className="font-display text-lg leading-none">{categoryFrom(c.slug)}</strong></span></p>
         </div>
       </div></div>
 

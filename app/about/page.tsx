@@ -1,7 +1,7 @@
 import Image from "next/image"
 import { BadgeIndianRupee, CalendarDays, Flame, MapPin, ShieldCheck, Wrench } from "lucide-react"
 import { AREAS } from "@/data/areas"
-import { SERVICES, WARRANTY_DAYS } from "@/data/catalog"
+import { SERVICES, WARRANTY_MONTHS } from "@/data/catalog"
 import { imageSrc } from "@/lib/catalog"
 import { pageMeta } from "@/lib/seo"
 import { CITIES, SITE } from "@/lib/site"
@@ -26,7 +26,7 @@ export default function AboutPage() {
         <div className="relative aspect-[5/4] overflow-hidden rounded-3xl shadow-lift"><Image src={imageSrc("hero")} alt="Technician repairing a gas stove burner" fill priority sizes="(max-width: 1024px) 100vw, 560px" className="object-cover" /></div>
       </div></div>
       <section className="border-b border-line"><ul className="wrap grid grid-cols-2 gap-4 py-10 lg:grid-cols-4">
-        {([[CalendarDays, SITE.since, "Working since"], [MapPin, String(AREAS.length), "Areas in three cities"], [Wrench, String(SERVICES.length), "Services with details"], [ShieldCheck, `${WARRANTY_DAYS} days`, "Repair warranty"]] as const).map(([Icon, n, t]) => (
+        {([[CalendarDays, SITE.since, "Working since"], [MapPin, String(AREAS.length), "Areas in three cities"], [Wrench, String(SERVICES.length), "Services with details"], [ShieldCheck, `${WARRANTY_MONTHS} months`, "Repair warranty"]] as const).map(([Icon, n, t]) => (
           <li key={t} className="rounded-3xl bg-cream p-6"><Icon className="h-6 w-6 text-flame" aria-hidden /><p className="mt-4 font-display text-4xl font-extrabold">{n}</p><p className="mt-1 text-body">{t}</p></li>
         ))}
       </ul></section>

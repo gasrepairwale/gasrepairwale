@@ -1,7 +1,7 @@
 import Link from "next/link"
 import { BadgeIndianRupee, Lock, Mail, MapPin, ShieldCheck, Wallet } from "lucide-react"
 import { AREAS } from "@/data/areas"
-import { CATEGORIES, INSPECTION_FEE, WARRANTY_DAYS } from "@/data/catalog"
+import { CATEGORIES, INSPECTION_FEE, WARRANTY_MONTHS } from "@/data/catalog"
 import { servicePath, servicesIn } from "@/lib/catalog"
 import { CITIES, SITE } from "@/lib/site"
 import { ContactLink } from "./ContactLink"
@@ -17,7 +17,7 @@ export function Footer() {
         <ul className="wrap grid grid-cols-2 gap-x-6 gap-y-5 py-8 lg:grid-cols-4">
           {([
             [BadgeIndianRupee, "Prices shown first", `₹${INSPECTION_FEE} visit, adjusted in the bill`],
-            [ShieldCheck, `${WARRANTY_DAYS}-day repair warranty`, "Same problem again? We come back"],
+            [ShieldCheck, `${WARRANTY_MONTHS}-month repair warranty`, "Same problem again? We come back"],
             [Wallet, "Pay after the work", "Cash or UPI, no advance"],
             [Lock, "Your details stay private", "Never sold to anyone"],
           ] as const).map(([Icon, title, text]) => (
