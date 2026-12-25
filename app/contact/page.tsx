@@ -5,7 +5,7 @@ import { BookingCard } from "../_components/BookingCard"
 import { ContactLink } from "../_components/ContactLink"
 import { Crumbs, Eyebrow } from "../_components/ui"
 
-export const metadata = pageMeta("Contact Gas Repair Wale | Pune, Mumbai & Hyderabad", "Call or WhatsApp Gas Repair Wale. Pune and Mumbai: +91 83027 13127. Hyderabad: +91 63047 39440. Office addresses and online booking.", "/contact")
+export const metadata = pageMeta("Contact Gas Repair Wale | Pune, Mumbai & Hyderabad", "Call or WhatsApp Gas Repair Wale. Pune and Mumbai: +91 89051 67105. Hyderabad: +91 63047 39440. Office addresses and online booking.", "/contact")
 
 export default function ContactPage() {
   return (
