@@ -34,3 +34,12 @@ npm run build
 | `BOOKING_DRY_RUN=1` | Local testing: logs the booking, sends nothing |
 
 A booking shows as successful only when Telegram or email accepts it.
+
+## Test a build while `npm run dev` is running
+
+```
+NEXT_DIST_DIR=.next-check npx next build
+NEXT_DIST_DIR=.next-check BOOKING_DRY_RUN=1 npx next start -p 3190
+```
+
+Building into `.next` while the dev server runs breaks its CSS.

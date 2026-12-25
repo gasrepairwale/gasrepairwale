@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Set NEXT_DIST_DIR to build or test while "npm run dev" is running. Sharing .next breaks the CSS of the dev server.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
   // There is no ESLint config in this project. Type errors do stop the build.
   eslint: { ignoreDuringBuilds: true },
