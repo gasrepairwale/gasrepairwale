@@ -74,7 +74,10 @@ export function Footer() {
 
       <div className="border-t border-ink-line">
         <div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-3 pt-6">
-          <p className="text-white/60">© {new Date().getFullYear()} {SITE.name}</p>
+          <p className="flex flex-wrap items-center gap-x-4 text-white/60">
+            <span>© {new Date().getFullYear()} {SITE.name}</span>
+            <span>Website by <a href="https://b29technology.com/" target="_blank" rel="noopener" className="inline-flex min-h-8 items-center font-semibold text-white transition-colors hover:text-flame-soft">B29 Technology</a></span>
+          </p>
           <ul className="flex flex-wrap gap-x-6">
             {[["/services", "All services"], ["/pricing", "Price list"], ["/locations", "Areas"], ["/about", "About us"], ["/contact", "Contact"], ["/privacy-policy", "Privacy policy"], ["/terms-of-service", "Terms"]].map(([h, l]) => <li key={h}><Link href={h} className={link}>{l}</Link></li>)}
           </ul>
