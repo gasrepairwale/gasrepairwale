@@ -15,7 +15,8 @@ export function Tracker() {
       const el = (e.target as Element | null)?.closest<HTMLElement>("a, button, summary, [data-ev]")
       if (!el || el.dataset.ev === "none") return
       const href = el.getAttribute("href") ?? ""
-      const name = href.startsWith("tel:") ? "phone_call" : href.includes("wa.me/") ? "whatsapp_contact" : el.dataset.ev || (href ? "link_click" : "button_click")
+      // Other companies' helplines are not leads, so they must not count as a call to us.
+      const name = el.dataset.ev === "helpline_call" ? "helpline_call" : href.startsWith("tel:") ? "phone_call" : href.includes("wa.me/") ? "whatsapp_contact" : el.dataset.ev || (href ? "link_click" : "button_click")
       const label = (el.getAttribute("aria-label") || el.innerText || href).replace(/\s+/g, " ").trim().slice(0, 100)
       track(name, {
         label,

@@ -5,6 +5,7 @@ import { AREAS } from "@/data/areas"
 import { INSPECTION_FEE, SERVICES } from "@/data/catalog"
 import { pageMeta } from "@/lib/seo"
 import { getCity, SITE } from "@/lib/site"
+import { WhoToCall } from "../../../_components/Answers"
 import { AreaLinks } from "../../../_components/AreaLinks"
 import { LocationHero } from "../../../_components/LocationHero"
 import { CtaBand, HowItWorks, Promise as OurPromise, RateTable } from "../../../_components/Sections"
@@ -62,9 +63,12 @@ export default async function AreaPage({ params }: Props) {
 
       <HowItWorks />
       <OurPromise />
+      <WhoToCall city={c} place={a.name} />
       <FaqList title={`Gas repair in ${a.name}:`} accent="questions" faqs={[
         { q: `How soon can a technician reach ${a.name}?`, a: `Usually ${a.arrival} after we confirm your booking. Traffic and the time of day can change this, and we will tell you on the call.` },
         { q: `How much is a gas stove check-up in ${a.name}?`, a: `₹${INSPECTION_FEE}, adjusted in your bill when you repair. Prices are the same in all areas of ${c.name}.` },
+        { q: `Which parts of ${a.name} do you cover?`, a: `All of PIN code ${a.pincode}, including ${a.landmarks.slice(0, -1).join(", ")} and ${a.landmarks[a.landmarks.length - 1]}.` },
+        { q: `I have piped gas in ${a.name}. Can you repair my stove?`, a: `Yes. We work on the stove, hob and pipe after the meter. The meter and supply line belong to ${c.png.name}, emergency number ${c.png.emergency}.` },
         { q: `Do you also cover areas around ${a.name}?`, a: `Yes, including ${nearby.slice(0, 4).map((n) => n.name).join(", ")}.` },
         { q: "What should I do if I smell gas right now?", a: `Close the cylinder or main valve, open the windows, do not touch switches, step outside and call ${c.phone}. You can also call the LPG helpline 1906.` },
       ]} />

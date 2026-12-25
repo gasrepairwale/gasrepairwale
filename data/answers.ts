@@ -1,0 +1,59 @@
+import type { Faq } from "./catalog"
+
+/** One plain answer of about 40 to 60 words near the top of a page. */
+export const ANSWERS: Record<string, Faq> = {
+  home: {
+    q: "What does Gas Repair Wale do?",
+    a: "Gas Repair Wale repairs gas stoves, built-in hobs and gas pipelines at homes and restaurants in Pune, Mumbai and Hyderabad. Prices are listed on this website. A visit costs ₹149, which is adjusted in your bill if you repair, and you pay after the work is done. We have done this work since 2013.",
+  },
+  "gas-stove-repair": {
+    q: "How much does gas stove repair cost at home?",
+    a: "A gas stove check-up costs ₹149, and that amount is adjusted in your bill if you go ahead. Minor repairs start at ₹309 and a small brass burner is ₹209. Labour is extra, up to ₹379 per appliance. You see the full price and agree to it before the technician starts.",
+  },
+  "gas-hob-repair": {
+    q: "How much does hob repair cost at home?",
+    a: "A hob check-up costs ₹149, adjusted in your bill if you repair. Ignition parts start at ₹89 for a battery. Valves and burners cost more and are priced by type on this page. Labour is extra, up to ₹379 per appliance. Most hobs are repaired at your counter without removing them from the house.",
+  },
+  "gas-pipeline-installation": {
+    q: "How does gas pipeline repair work?",
+    a: "The technician closes the supply, tests each joint and shows you where the leak or damage is. You then get a price for the repair, which may be a joint, a valve or a short length of pipe. The visit is ₹149, adjusted in the bill. The line is pressure tested before gas is turned back on.",
+  },
+  "emergency-gas-repair": {
+    q: "Who should I call for a gas leak?",
+    a: "Get outside first. For a leaking cylinder, call 1906, the national LPG emergency helpline. For a leak at the meter or in the building line, call your piped gas company. For the pipe, regulator, stove or hob inside your kitchen, call us. The leak check visit is ₹149, adjusted in the repair bill.",
+  },
+  "commercial-bhatti": {
+    q: "How is commercial kitchen repair priced?",
+    a: "Commercial work is priced after a visit, because burner size, gas pressure and pipe length differ in every kitchen. The visit is ₹149 and is adjusted in the bill. You get a written quote before work starts, and we plan the job around your busy hours so service is not interrupted.",
+  },
+}
+
+/** Extra questions for each category page, shown with the questions from its services. */
+export const CATEGORY_FAQS: Record<string, Faq[]> = {
+  "gas-stove-repair": [
+    { q: "Do you repair 2, 3 and 4 burner stoves?", a: "Yes, both steel and glass-top stoves. Tell us the number of burners and the brand when you book." },
+    { q: "How long does a stove repair take?", a: "A burner, knob or jet usually takes under an hour. Time is shown next to each service on this page." },
+    { q: "Do I need to clean the stove before the visit?", a: "No. Turn it off an hour earlier so it is cool, and clear the counter around it." },
+  ],
+  "gas-hob-repair": [
+    { q: "Why does my hob flame go out when I release the knob?", a: "The safety sensor is dirty or worn, so it does not hold the gas open. Keep the knob pressed for a few seconds. If it still goes out, book a check-up." },
+    { q: "Will the glass be removed during repair?", a: "For most internal parts, yes. The technician lifts the glass, does the repair and fits it back. Any crack that is already there is shown to you first." },
+  ],
+  "gas-pipeline-installation": [
+    { q: "Do you repair the line before the gas meter?", a: "No. The meter and everything before it belong to your gas company. We work on the line after the meter, and on cylinder lines inside your home." },
+    { q: "How long is the gas off during a repair?", a: "Most single-joint repairs take one to two hours, including the pressure test. A new line can take half a day or more." },
+    { q: "Can you shift a gas point during a kitchen renovation?", a: "Yes. Call us before the tiles go up, because the pipe route is easier to change at that stage." },
+  ],
+  "emergency-gas-repair": [
+    { q: "What does LPG smell like?", a: "Like rotten eggs or cabbage. Cooking gas has no smell of its own, so the smell is added to warn you about a leak." },
+    { q: "Can a gas leak happen when the stove is off?", a: "Yes. If the cylinder or main valve is open, gas can leak from the regulator, the pipe or a joint even when no burner is on. Close the valve at night." },
+    { q: "Is it safe to use soapy water to find a leak?", a: "Yes, for a faint smell with no flame nearby. Bubbles show the leak. Never use a match." },
+  ],
+  "commercial-bhatti": [
+    { q: "Which commercial equipment do you repair?", a: "Bhattis, Chinese ranges, multi-burner stoves and the gas lines and manifolds that feed them." },
+    { q: "Can the repair be done at night?", a: "Tell us your closing time when you book, and we will confirm if a technician is free." },
+  ],
+}
+
+/** Brands we work on. We are independent of all of them. */
+export const BRANDS = ["Prestige", "Butterfly", "Glen", "Sunflame", "Pigeon", "Hindware", "Elica", "Faber", "Kaff", "Bosch"]

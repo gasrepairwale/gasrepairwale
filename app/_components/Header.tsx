@@ -200,7 +200,7 @@ export function Header() {
                 {CITIES.map((c) => <Link key={c.slug} href={`/locations/${c.slug}`} className="rounded-2xl border border-line p-3 text-center"><MapPin className="mx-auto h-5 w-5 text-flame" aria-hidden /><span className="mt-1 block text-sm font-bold">{c.name}</span></Link>)}
               </div>
               <div className="mt-4 divide-y divide-line border-t border-line">
-                {LINKS.map(([href, label]) => <Link key={href} href={href} className="flex min-h-12 items-center justify-between px-1 font-semibold">{label}<ArrowUpRight className="h-4 w-4 text-body" aria-hidden /></Link>)}
+                {[...LINKS, ["/guides", "Guides"] as const].map(([href, label]) => <Link key={href} href={href} className="flex min-h-12 items-center justify-between px-1 font-semibold">{label}<ArrowUpRight className="h-4 w-4 text-body" aria-hidden /></Link>)}
               </div>
             </div>
           )}

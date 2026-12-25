@@ -2,10 +2,13 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight, CheckCircle2, Flame, LayoutGrid, MapPin, Spline, Tags } from "lucide-react"
 import { AREAS } from "@/data/areas"
+import { BRANDS } from "@/data/answers"
 import { CATEGORIES, INSPECTION_FEE, LABOUR_CAP, WARRANTY_DAYS, type Faq } from "@/data/catalog"
 import { categoryFrom, imageSrc, servicesIn } from "@/lib/catalog"
+import { GUIDES } from "@/data/guides"
 import { pageMeta } from "@/lib/seo"
 import { CITIES, SITE } from "@/lib/site"
+import { Brands, Guides, QuickAnswer } from "./_components/Answers"
 import { BookButton } from "./_components/BookButton"
 import { BookingCard } from "./_components/BookingCard"
 import { Catalogue } from "./_components/Catalogue"
@@ -24,6 +27,8 @@ export const metadata = pageMeta(
 const FAQS: Faq[] = [
   { q: "How much does gas stove repair cost?", a: `The visit is ₹${INSPECTION_FEE} and is adjusted in your bill if you repair. Minor repairs start at ₹309 and a small brass burner is ₹209. Labour for part changes and minor repairs is extra, up to ₹${LABOUR_CAP} per appliance.` },
   { q: "Do you repair gas pipelines too?", a: `Yes. We repair leaking joints, bent or drilled copper pipe and stuck valves, and we install new lines. The visit is ₹${INSPECTION_FEE}. You get the repair price after the leak test.` },
+  { q: "Which stove and hob brands do you repair?", a: `${BRANDS.slice(0, -1).join(", ")} and ${BRANDS[BRANDS.length - 1]}, along with most other Indian and imported brands. We are independent, so call the brand first if your stove is still under its warranty.` },
+  { q: "How soon can a technician come?", a: "You can ask for a visit today or up to 30 days ahead. Pick the day and time in the form, and our team calls you to confirm it. Each area page shows the usual arrival time." },
   { q: "Do I have to pay in advance?", a: "No. You pay after the work is done, by cash or UPI." },
   { q: "What should I do if I smell gas?", a: "Close the cylinder or main valve, put out flames, open doors and windows and do not touch electrical switches. Go outside and call us. For an LPG emergency you can also call 1906." },
   { q: "Do repairs come with a warranty?", a: `Yes. Repairs carry a ${WARRANTY_DAYS}-day warranty. If the same problem returns, we visit again. New pipeline installations carry a 1-year warranty.` },
@@ -51,6 +56,8 @@ export default function HomePage() {
           <BookingCard />
         </div>
       </section>
+
+      <QuickAnswer id="home" />
 
       <section className="border-b border-line bg-white" data-section="Category strip">
         <ul className="wrap grid grid-cols-2 gap-3 py-8 md:grid-cols-3 lg:grid-cols-5">
@@ -107,6 +114,8 @@ export default function HomePage() {
 
       <Estimator />
       <OurPromise />
+      <Brands />
+      <Guides guides={GUIDES} />
 
       <section className="section border-t border-line" data-section="Areas">
         <div className="wrap">

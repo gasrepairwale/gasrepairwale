@@ -5,8 +5,11 @@ import { BadgeIndianRupee, MapPin, Tags } from "lucide-react"
 import { AREAS } from "@/data/areas"
 import { CATEGORIES, INSPECTION_FEE, LABOUR_CAP, WARRANTY_DAYS } from "@/data/catalog"
 import { categoryFrom, getCategory, imageSrc, servicePath, servicesIn } from "@/lib/catalog"
+import { CATEGORY_FAQS } from "@/data/answers"
+import { guidesFor } from "@/data/guides"
 import { pageMeta } from "@/lib/seo"
 import { CITIES, SITE } from "@/lib/site"
+import { Brands, Guides, QuickAnswer } from "../../_components/Answers"
 import { BookButton } from "../../_components/BookButton"
 import { ContactLink } from "../../_components/ContactLink"
 import { Estimator } from "../../_components/Estimator"
@@ -22,7 +25,7 @@ export const generateStaticParams = () => CATEGORIES.map((c) => ({ service: c.sl
 
 export async function generateMetadata({ params }: Props) {
   const c = getCategory((await params).service)
-  return c ? pageMeta(`${c.name} in Pune, Mumbai & Hyderabad`, c.description, `/services/${c.slug}`) : {}
+  return c ? pageMeta(c.name.length > 27 ? `${c.name} | Gas Repair Wale` : `${c.name} in Pune, Mumbai & Hyderabad`, c.description, `/services/${c.slug}`) : {}
 }
 
 export default async function CategoryPage({ params }: Props) {
@@ -30,7 +33,7 @@ export default async function CategoryPage({ params }: Props) {
   if (!c) notFound()
   const services = servicesIn(c.slug)
   const leak = c.slug === "emergency-gas-repair"
-  const faqs = services.flatMap((s) => s.faqs.slice(0, 1)).slice(0, 6)
+  const faqs = [...(CATEGORY_FAQS[c.slug] ?? []), ...services.flatMap((s) => s.faqs.slice(0, 1)), ...services.flatMap((s) => s.faqs.slice(1))].slice(0, 9)
 
   return (
     <>
@@ -54,6 +57,8 @@ export default async function CategoryPage({ params }: Props) {
           <p className="absolute bottom-4 left-4 flex items-center gap-3 rounded-2xl bg-white p-3 pr-5 shadow-card"><span className="tile"><ServiceIcon id={c.slug} /></span><span><span className="block text-sm text-body">{WARRANTY_DAYS}-day warranty</span><strong className="font-display text-lg leading-none">{categoryFrom(c.slug)}</strong></span></p>
         </div>
       </div></div>
+
+      <QuickAnswer id={c.slug} />
 
       <section className="section"><div className="wrap">
         <Heading icon={Tags} eyebrow="Services and prices" title="Pick what you" accent="need fixed" />
@@ -83,6 +88,8 @@ export default async function CategoryPage({ params }: Props) {
         </ul>
       </div></section>
 
+      {(c.slug === "gas-stove-repair" || c.slug === "gas-hob-repair") && <Brands />}
+      <Guides guides={guidesFor(c.slug)} />
       <FaqList faqs={faqs} title={`${c.short}:`} />
       <CtaBand afterFaq />
       <JsonLd data={{ "@type": "Service", name: c.name, description: c.description, url: `${SITE.url}/services/${c.slug}`, provider: { "@id": `${SITE.url}/#org` }, areaServed: CITIES.map((x) => x.name), hasOfferCatalog: { "@type": "OfferCatalog", name: c.name, itemListElement: services.map((s) => ({ "@type": "Service", name: s.name, url: SITE.url + servicePath(s), offers: offerSchema(s) })) } }} />

@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props) {
   const s = getService(p.service, p.sku)
   if (!s) return {}
   const r = priceRange(s)
-  return pageMeta(`${s.name}${r ? ` from ${inr(r.min)}` : ""} | Gas Repair Wale`, `${s.name} at home in Pune, Mumbai and Hyderabad. ${s.points[0]}. ${r ? `Price: ${rangeLabel(s)}.` : "Written quote after a visit."}`, servicePath(s))
+  return pageMeta(`${s.name}${r ? ` from ${inr(r.min)}` : ""} | Gas Repair Wale`, `${s.name} at home in Pune, Mumbai and Hyderabad. ${s.points[0]}. ${r ? `Price: ${rangeLabel(s)}. Pay after the work.` : "Written quote after a visit."}`, servicePath(s))
 }
 
 export default async function ServicePage({ params }: Props) {
@@ -108,7 +108,7 @@ export default async function ServicePage({ params }: Props) {
       <section className="section" data-section="Related services"><div className="wrap">
         {related.length > 0 && (
           <>
-            <Heading icon={Tags} eyebrow="Often booked together" title="Related" accent="services" />
+            <Heading icon={Tags} eyebrow="In the same group" title="Related" accent="services" />
             <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
               {related.map((r) => (
                 <li key={r.id}><Link href={servicePath(r)} className="card group flex h-full items-center gap-4 p-5 transition-all hover:-translate-y-0.5 hover:border-flame hover:shadow-lift">

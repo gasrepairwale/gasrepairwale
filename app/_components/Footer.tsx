@@ -79,7 +79,7 @@ export function Footer() {
             <span>Website by <a href="https://b29technology.com/" target="_blank" rel="noopener" className="inline-flex min-h-8 items-center font-semibold text-white transition-colors hover:text-flame-soft">B29 Technology</a></span>
           </p>
           <ul className="flex flex-wrap gap-x-6">
-            {[["/services", "All services"], ["/pricing", "Price list"], ["/locations", "Areas"], ["/about", "About us"], ["/contact", "Contact"], ["/privacy-policy", "Privacy policy"], ["/terms-of-service", "Terms"]].map(([h, l]) => <li key={h}><Link href={h} className={link}>{l}</Link></li>)}
+            {[["/services", "All services"], ["/pricing", "Price list"], ["/locations", "Areas"], ["/guides", "Guides"], ["/about", "About us"], ["/contact", "Contact"], ["/privacy-policy", "Privacy policy"], ["/terms-of-service", "Terms"]].map(([h, l]) => <li key={h}><Link href={h} className={link}>{l}</Link></li>)}
           </ul>
         </div>
       </div>
