@@ -8,6 +8,7 @@ import { getCategory, getService, imageSrc, inr, priceLabel, priceRange, rangeLa
 import { pageMeta } from "@/lib/seo"
 import { CITIES, SITE } from "@/lib/site"
 import { BookButton } from "../../../_components/BookButton"
+import { Reviews } from "../../../_components/Reviews"
 import { ContactLink } from "../../../_components/ContactLink"
 import { CtaBand, HowItWorks, offerSchema } from "../../../_components/Sections"
 import { Crumbs, FaqList, Heading, JsonLd } from "../../../_components/ui"
@@ -103,6 +104,7 @@ export default async function ServicePage({ params }: Props) {
       </div></section>
 
       <div className="border-t border-line"><HowItWorks /></div>
+      <Reviews category={s.category} />
       <FaqList faqs={s.faqs} title={`${s.name}:`} />
 
       <section className="section" data-section="Related services"><div className="wrap">

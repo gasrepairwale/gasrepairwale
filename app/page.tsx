@@ -9,6 +9,7 @@ import { GUIDES } from "@/data/guides"
 import { pageMeta } from "@/lib/seo"
 import { CITIES, SITE } from "@/lib/site"
 import { Brands, Guides, QuickAnswer } from "./_components/Answers"
+import { Reviews } from "./_components/Reviews"
 import { BookButton } from "./_components/BookButton"
 import { BookingCard } from "./_components/BookingCard"
 import { Catalogue } from "./_components/Catalogue"
@@ -114,6 +115,7 @@ export default function HomePage() {
 
       <Estimator />
       <OurPromise />
+      <Reviews />
       <Brands />
       <Guides guides={GUIDES} />
 

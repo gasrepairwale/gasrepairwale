@@ -10,6 +10,7 @@ import { guidesFor } from "@/data/guides"
 import { pageMeta } from "@/lib/seo"
 import { CITIES, SITE } from "@/lib/site"
 import { Brands, Guides, QuickAnswer } from "../../_components/Answers"
+import { Reviews } from "../../_components/Reviews"
 import { BookButton } from "../../_components/BookButton"
 import { ContactLink } from "../../_components/ContactLink"
 import { Estimator } from "../../_components/Estimator"
@@ -89,6 +90,7 @@ export default async function CategoryPage({ params }: Props) {
       </div></section>
 
       {(c.slug === "gas-stove-repair" || c.slug === "gas-hob-repair") && <Brands />}
+      <Reviews category={c.slug} />
       <Guides guides={guidesFor(c.slug)} />
       <FaqList faqs={faqs} title={`${c.short}:`} />
       <CtaBand afterFaq />

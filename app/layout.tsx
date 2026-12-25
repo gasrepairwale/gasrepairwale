@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next"
 import { Bricolage_Grotesque, Inter } from "next/font/google"
 import type { ReactNode } from "react"
+import { reviewsFor } from "@/lib/reviews"
 import { CITIES, SITE } from "@/lib/site"
 import { BackToTop } from "./_components/BackToTop"
 import { BookingProvider } from "./_components/BookingProvider"
 import { Footer } from "./_components/Footer"
 import { Header } from "./_components/Header"
+import { ReviewPopup } from "./_components/ReviewPopup"
 import { StickyBar } from "./_components/StickyBar"
 import { Tracker } from "./_components/Tracker"
 import { JsonLd } from "./_components/ui"
@@ -60,6 +62,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <main id="main">{children}</main>
           <Footer />
           <BackToTop />
+          <ReviewPopup reviews={reviewsFor()} />
           <StickyBar />
           <Tracker />
         </BookingProvider>

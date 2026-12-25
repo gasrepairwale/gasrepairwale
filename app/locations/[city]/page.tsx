@@ -5,6 +5,7 @@ import { INSPECTION_FEE, LABOUR_CAP, SERVICES, WARRANTY_DAYS } from "@/data/cata
 import { pageMeta } from "@/lib/seo"
 import { CITIES, getCity, SITE } from "@/lib/site"
 import { WhoToCall } from "../../_components/Answers"
+import { Reviews } from "../../_components/Reviews"
 import { AreaLinks } from "../../_components/AreaLinks"
 import { Catalogue } from "../../_components/Catalogue"
 import { Estimator } from "../../_components/Estimator"
@@ -37,6 +38,7 @@ export default async function CityPage({ params }: Props) {
       <HowItWorks />
       <Estimator />
       <OurPromise />
+      <Reviews city={c.slug} />
       <WhoToCall city={c} place={c.name} />
       <FaqList faqs={[
         { q: `What does a gas stove check-up cost in ${c.name}?`, a: `₹${INSPECTION_FEE}. It is adjusted in your bill when you go ahead with the repair.` },

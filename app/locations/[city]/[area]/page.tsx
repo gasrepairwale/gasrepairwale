@@ -6,6 +6,7 @@ import { INSPECTION_FEE, SERVICES } from "@/data/catalog"
 import { pageMeta } from "@/lib/seo"
 import { getCity, SITE } from "@/lib/site"
 import { WhoToCall } from "../../../_components/Answers"
+import { Reviews } from "../../../_components/Reviews"
 import { AreaLinks } from "../../../_components/AreaLinks"
 import { LocationHero } from "../../../_components/LocationHero"
 import { CtaBand, HowItWorks, Promise as OurPromise, RateTable } from "../../../_components/Sections"
@@ -63,6 +64,7 @@ export default async function AreaPage({ params }: Props) {
 
       <HowItWorks />
       <OurPromise />
+      <Reviews city={c.slug} area={a.slug} />
       <WhoToCall city={c} place={a.name} />
       <FaqList title={`Gas repair in ${a.name}:`} accent="questions" faqs={[
         { q: `How soon can a technician reach ${a.name}?`, a: `Usually ${a.arrival} after we confirm your booking. Traffic and the time of day can change this, and we will tell you on the call.` },
