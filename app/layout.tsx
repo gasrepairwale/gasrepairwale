@@ -43,6 +43,7 @@ const business = {
       image: `${SITE.url}/images/services/hero-technician.webp`,
       telephone: `+${c.phoneRaw}`,
       priceRange: "₹₹",
+      openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: SITE.hours.opens, closes: SITE.hours.closes },
       parentOrganization: { "@id": `${SITE.url}/#org` },
       areaServed: { "@type": "City", name: c.name },
       address: { "@type": "PostalAddress", streetAddress: c.street, addressLocality: c.locality, addressRegion: c.state, postalCode: c.pin, addressCountry: "IN" },

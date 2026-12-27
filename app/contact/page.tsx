@@ -23,7 +23,8 @@ export default function ContactPage() {
             </section>
           ))}
         </div>
-        <p className="mt-5">Email: <a href={`mailto:${SITE.email}`} className="link break-words">{SITE.email}</a></p>
+        <p className="mt-5">Open: {SITE.hours.text}</p>
+        <p className="mt-1">Email: <a href={`mailto:${SITE.email}`} className="link break-words">{SITE.email}</a></p>
       </div>
       <div className="space-y-4">
         <section className="card border-flame p-5">

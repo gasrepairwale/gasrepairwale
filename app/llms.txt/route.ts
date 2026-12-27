@@ -17,6 +17,7 @@ export function GET() {
     "",
     ...CITIES.map((c) => `- ${c.name}: phone and WhatsApp ${c.phone}. Office: ${c.street}, ${c.locality} ${c.pin}`),
     `- Email: ${SITE.email}`,
+    `- Hours: ${SITE.hours.text}`,
     `- Visit fee: ₹${INSPECTION_FEE}, adjusted in the bill if you repair`,
     `- Labour for parts and minor repairs: extra, up to ₹${LABOUR_CAP} per appliance`,
     `- Warranty: ${WARRANTY_MONTHS} months on repairs and new pipelines`,

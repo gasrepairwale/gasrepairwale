@@ -5,6 +5,8 @@ export const SITE = {
   url: "https://gasrepairwale.com",
   email: "info@gasrepairwale.com",
   since: "2013",
+  /** Every day, same as the time slots in lib/booking.ts. */
+  hours: { text: "Every day, 8 am to 8 pm", opens: "08:00", closes: "20:00" },
   gaId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-ELBP9XJCKC",
 }
 
