@@ -14,7 +14,7 @@ export interface Guide {
   services: string[]
 }
 
-export const GUIDES_UPDATED = "2026-12-25"
+export const GUIDES_UPDATED = "2026-12-27"
 
 export const GUIDES: Guide[] = [
   {
@@ -241,8 +241,8 @@ export const GUIDES: Guide[] = [
     slug: "repair-or-replace-gas-stove",
     question: "Should I repair my gas stove or buy a new one?",
     title: "Repair or Replace a Gas Stove? How to Decide",
-    description: "Burners, knobs, valves and jets are worth repairing. A rusted body or cracked glass usually is not. A simple way to decide using listed prices.",
-    answer: "Repair it if the body and glass are sound, because burners, jets, knobs and valves can all be changed one at a time. Think about a new stove when the base has rusted through, the glass is cracked, or the repair quote comes to more than half the price of a similar new stove.",
+    description: "Burners, knobs, valves and jets are worth repairing. A rusted body usually is not, and cracked glass depends on the quote. A simple way to decide.",
+    answer: "Repair it if the body is sound, because burners, jets, knobs and valves can all be changed one at a time. Think about a new stove when the base has rusted through, or when the repair quote comes to more than half the price of a similar new stove.",
     table: {
       title: "Repair or replace",
       head: ["Problem", "Better choice", "Why"],
@@ -250,7 +250,7 @@ export const GUIDES: Guide[] = [
         ["Low or yellow flame", "Repair", "Usually dirt, a jet or a mixing tube"],
         ["Hard or slipping knob", "Repair", "The knob or valve is changed alone"],
         ["One worn burner", "Repair", "Burners are sold by size"],
-        ["Cracked glass top", "Replace, or fit new glass if the maker sells it", "Hot glass can break further"],
+        ["Cracked glass top", "Compare the quote for new glass", "Stop using it until the glass is changed"],
         ["Base rusted through", "Replace", "Burners no longer sit level"],
         ["Several valves leaking", "Compare the quote", "The parts add up"],
       ],
@@ -273,7 +273,46 @@ export const GUIDES: Guide[] = [
       { q: "What if I decide not to repair?", a: "You pay only the ₹149 visit fee." },
       { q: "Do you sell new stoves?", a: "No. We repair stoves and hobs, and we can fit a new stove or hob that you have bought." },
     ],
-    services: ["gas-stove-repair/gas-stove-check-up", "gas-stove-repair/stove-burner-replacement", "gas-hob-repair/hob-check-up"],
+    services: ["gas-stove-repair/gas-stove-check-up", "gas-stove-repair/stove-burner-replacement", "gas-hob-repair/hob-check-up", "kitchen-appliance-repair/glass-top-replacement"],
+  },
+  {
+    slug: "gas-geyser-safety",
+    question: "How do I use a gas geyser safely?",
+    title: "Gas Geyser Safety: Where to Fit It and How to Use It",
+    description: "A gas geyser can fill a closed bathroom with carbon monoxide. Where to fit it, how to use it, the warning signs and what to do if someone feels dizzy.",
+    answer: "Fit the gas geyser outside the bathroom, in a place with steady fresh air, and bring only the hot water pipe inside. A burning geyser uses up oxygen and can produce carbon monoxide, which has no smell or colour and can kill. If anyone feels dizzy or gets a headache, get out into fresh air at once.",
+    table: {
+      title: "Warning signs and what to do",
+      head: ["What you notice", "What it can mean", "What to do"],
+      rows: [
+        ["Headache, dizziness, nausea or weakness", "Carbon monoxide in the room", "Go out into fresh air and get medical help"],
+        ["Yellow flame or black soot", "Gas is not burning fully", "Turn it off and have it checked"],
+        ["Geyser keeps shutting off", "Low water flow, weak battery or not enough fresh air", "Air the room and do not keep restarting it"],
+        ["Smell of gas", "Leak at a joint, pipe or valve", "Close the gas, open windows, touch no switches"],
+      ],
+    },
+    steps: {
+      title: "Every time you use it",
+      items: [
+        "Open a window or door near the geyser before you light it, and keep it open.",
+        "See that the flame is blue. If it is yellow, turn the geyser off.",
+        "Keep towels, clothes and plastic away from the top and sides of the geyser.",
+        "Do not run it for a long time without a break. Let the room air out between two baths.",
+        "Turn off the geyser and its gas valve when you finish.",
+      ],
+    },
+    more: [
+      { title: "If your geyser is already inside the bathroom", text: "Have it moved. The safety rules of the piped gas company in Pune do not allow gas geysers in bathrooms, because fumes can collect there. Until it is moved, do not bathe while it is running. Keep the door and window open, fill a bucket, turn the geyser off, let the room air out and only then go in to bathe." },
+      { title: "If someone faints in the bathroom", text: "Open the door and windows, turn the geyser off if you can reach it quickly and bring the person out into fresh air. Do not stay inside yourself. Call 112 or 108 and tell them a gas geyser was running. Take the person to hospital even if they wake up and feel better." },
+      { title: "Where to fit a gas geyser", text: "Choose a kitchen, utility area or passage with good airflow, and follow the maker's manual for the exhaust pipe and the gaps around it. Do not hide it in a closed cabinet. An open balcony with strong wind is also a poor place, because wind can disturb the flame or put it out." },
+    ],
+    faqs: [
+      { q: "Can I smell carbon monoxide?", a: "No. It has no smell and no colour. The smell added to cooking gas warns you about a gas leak, but it does not warn you about carbon monoxide. That is why fresh air matters even when everything seems normal." },
+      { q: "Is a geyser with an oxygen sensor safe in a bathroom?", a: "No. The sensor is made to turn the geyser off when oxygen runs low, and it is a useful backup. It can fail like any part, and it does not replace fresh air. Keep the geyser outside the bathroom." },
+      { q: "Does an exhaust fan make a bathroom geyser safe?", a: "Do not rely on it. A fan can stop in a power cut or be left off, and it needs fresh air coming in to work properly. Moving the geyser out of the bathroom is the safer fix." },
+      { q: "How often should a gas geyser be checked?", a: "Every six months is a sensible gap for the burner and heat exchanger. Look at the flame and the gas pipe yourself more often. Our visit is ₹149, adjusted in the bill if you go ahead with a repair." },
+    ],
+    services: ["kitchen-appliance-repair/gas-geyser-repair"],
   },
 ]
 

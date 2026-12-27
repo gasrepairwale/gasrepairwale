@@ -35,7 +35,7 @@ export function Footer() {
             {[CITIES[0], CITIES[2]].map((c) => <ContactLink key={c.slug} type="whatsapp" city={c.slug} className="btn bg-whatsapp text-white hover:brightness-110">{c.slug === "pune" ? "Pune, Mumbai" : c.name}</ContactLink>)}
           </div>
         </div>
-        {[["gas-stove-repair", "gas-hob-repair", "burner-descaling"], ["gas-pipeline-installation", "emergency-gas-repair", "commercial-bhatti"]].map((slugs) => (
+        {[["gas-stove-repair", "gas-hob-repair", "kitchen-appliance-repair"], ["gas-pipeline-installation", "emergency-gas-repair", "burner-descaling", "commercial-bhatti"]].map((slugs) => (
           <div key={slugs[0]} className="space-y-7">
             {slugs.map((slug) => {
               const c = CATEGORIES.find((x) => x.slug === slug)

@@ -18,6 +18,7 @@ const COLUMNS: [string, string[]][] = [
   ["gas-stove-repair", ["gas-stove-check-up", "stove-minor-repair", "stove-burner-replacement", "stove-gas-valve-replacement"]],
   ["gas-hob-repair", ["hob-check-up", "hob-auto-ignition-repair", "hob-burner-replacement", "hob-installation"]],
   ["gas-pipeline-installation", ["gas-pipeline-repair", "gas-pipe-replacement", "copper-gas-pipeline", "lpg-to-png-conversion"]],
+  ["kitchen-appliance-repair", ["chimney-repair", "gas-geyser-repair", "cooking-range-repair", "glass-top-replacement"]],
 ]
 const LINKS = [["/pricing", "Price list"], ["/about", "About us"], ["/contact", "Contact"]] as const
 
@@ -100,13 +101,13 @@ export function Header() {
                           <span className="flex items-center gap-1.5"><ShieldCheck className="h-4 w-4 text-leaf" aria-hidden />{WARRANTY_MONTHS}-month repair warranty</span>
                         </p>
                       </div>
-                      <div className="grid grid-cols-[1fr_1fr_1fr_0.95fr]">
+                      <div className="grid grid-cols-4">
                         {COLUMNS.map(([slug, ids]) => {
                           const cat = getCategory(slug)
                           const list = servicesIn(slug)
                           if (!cat) return null
                           return (
-                            <div key={slug} className="border-r border-line p-4">
+                            <div key={slug} className="border-r border-line p-4 last:border-0">
                               <Link href={`/services/${slug}`} aria-current={current(`/services/${slug}`)} className={`group mb-1.5 flex items-center justify-between rounded-xl px-2.5 py-2 text-base font-bold hover:text-flame ${on(`/services/${slug}`) ? "text-flame-dark" : ""} ${path === `/services/${slug}` ? "bg-flame-tint" : ""}`}>
                                 <span className="flex items-center gap-2"><ServiceIcon id={slug} className="h-5 w-5 text-flame" />{cat.short}</span>
                                 <ArrowUpRight className="h-4 w-4 text-body group-hover:text-flame" aria-hidden />
@@ -127,21 +128,20 @@ export function Header() {
                             </div>
                           )
                         })}
-                        <div className="flex flex-col gap-3 p-4">
-                          {["burner-descaling", "emergency-gas-repair", "commercial-bhatti"].map((slug) => {
-                            const cat = getCategory(slug)
-                            return cat && (
-                              <Link key={slug} href={`/services/${slug}`} aria-current={current(`/services/${slug}`)} className={`group flex items-start gap-3 rounded-2xl border p-3.5 transition-colors hover:border-flame ${on(`/services/${slug}`) ? "border-flame bg-flame-tint text-flame-dark" : "border-line"}`}>
-                                <span className={`tile ${on(`/services/${slug}`) ? activeTile : ""}`}><ServiceIcon id={slug} /></span>
-                                <span><span className="block font-semibold leading-snug">{cat.name}</span><span className="mt-0.5 block text-[0.8rem] font-normal text-body">{categoryFrom(slug)}</span></span>
-                              </Link>
-                            )
-                          })}
-                          <div className="mt-auto rounded-2xl bg-ink p-4 font-normal text-white">
-                            <p className="font-display text-base font-bold">Not sure what is wrong?</p>
-                            <p className="mt-1 text-white/75">Book a visit. The technician finds the fault and quotes first.</p>
-                            <BookButton className="btn mt-3 w-full bg-white text-ink hover:bg-cream">Book a visit</BookButton>
-                          </div>
+                      </div>
+                      <div className="grid grid-cols-4 gap-3 border-t border-line p-4">
+                        {["emergency-gas-repair", "burner-descaling", "commercial-bhatti"].map((slug) => {
+                          const cat = getCategory(slug)
+                          return cat && (
+                            <Link key={slug} href={`/services/${slug}`} aria-current={current(`/services/${slug}`)} className={`group flex items-center gap-3 rounded-2xl border p-3 transition-colors hover:border-flame ${on(`/services/${slug}`) ? "border-flame bg-flame-tint text-flame-dark" : "border-line"}`}>
+                              <span className={`tile ${on(`/services/${slug}`) ? activeTile : ""}`}><ServiceIcon id={slug} /></span>
+                              <span><span className="block font-semibold leading-snug">{cat.short}</span><span className="block text-[0.8rem] font-normal text-body">{categoryFrom(slug)}</span></span>
+                            </Link>
+                          )
+                        })}
+                        <div className="flex items-center justify-between gap-3 rounded-2xl bg-ink p-3 pl-4 text-white">
+                          <p className="font-semibold leading-snug">Not sure what is wrong?</p>
+                          <BookButton className="btn shrink-0 !px-4 bg-white text-ink hover:bg-cream">Book a visit</BookButton>
                         </div>
                       </div>
                       <div className="flex justify-end gap-6 border-t border-line bg-cream px-6 py-3">

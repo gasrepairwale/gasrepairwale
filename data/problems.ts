@@ -54,4 +54,12 @@ export const PROBLEMS: Record<string, Problem[]> = {
     { sign: "Manifold valve leaks or is stuck", cause: "Valve seat is worn", service: "commercial-gas-line" },
     { sign: "The same burner fails again and again", cause: "No regular service, so small faults grow", service: "commercial-maintenance" },
   ],
+  "kitchen-appliance-repair": [
+    { sign: "Chimney runs but smoke stays in the kitchen", cause: "Filters or fan are full of grease, or the duct is bent", service: "chimney-repair" },
+    { sign: "Oil drips from the chimney", cause: "Filter is soaked or the oil tray is full", service: "chimney-repair" },
+    { sign: "Gas geyser does not light", cause: "Battery is weak, water flow is low or the water filter is blocked", service: "gas-geyser-repair" },
+    { sign: "Oven stays cold but the top burners work", cause: "Oven igniter, safety valve or heating element has failed", service: "cooking-range-repair" },
+    { sign: "Stove or hob glass has a crack", cause: "A knock or repeated heating. Close the gas and stop using it", service: "glass-top-replacement" },
+    { sign: "Cooker leaks steam and does not whistle", cause: "Gasket is worn, or the vent is blocked", service: "pressure-cooker-repair" },
+  ],
 }

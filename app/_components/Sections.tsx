@@ -11,9 +11,9 @@ import { Heading } from "./ui"
 
 const STEPS = [
   [CalendarCheck, "Choose the service", "Pick the problem or part, or tell us you are not sure. No advance payment."],
-  [PhoneCall, "We confirm the time", "Our team calls you to confirm the visit and asks for your stove or hob brand."],
+  [PhoneCall, "We confirm the time", "Our team calls you to confirm the visit and asks for the brand of your stove or appliance."],
   [ScanSearch, "Check, then quote", "The technician finds the fault and gives you the price. Work starts only after you agree."],
-  [ShieldCheck, "Repair and test", `Every burner is lit and joints are checked for leaks. Repairs carry a ${WARRANTY_MONTHS}-month warranty.`],
+  [ShieldCheck, "Repair and test", `The repair is tested and the gas joints are checked for leaks. Repairs carry a ${WARRANTY_MONTHS}-month warranty.`],
 ] as const
 
 const PREPARE = [
@@ -54,7 +54,7 @@ export function PriceRules() {
     <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
       {([
         [BadgeIndianRupee, `₹${INSPECTION_FEE} visit fee`, "Adjusted in your bill when you go ahead with the repair."],
-        [Wrench, `Labour up to ₹${LABOUR_CAP}`, "Per appliance, for part changes and minor repairs. Pipeline work is quoted after the visit."],
+        [Wrench, `Labour up to ₹${LABOUR_CAP}`, "Per appliance, for part changes and minor repairs. Pipeline, chimney and geyser work is quoted after the visit."],
         [ShieldCheck, `${WARRANTY_MONTHS}-month repair warranty`, "If the same problem comes back, we visit again and fix it."],
       ] as const).map(([Icon, title, text]) => (
         <li key={title} className="card p-6"><Icon className="h-7 w-7 text-flame" aria-hidden /><p className="mt-4 font-display text-xl font-bold">{title}</p><p className="mt-1 text-body">{text}</p></li>

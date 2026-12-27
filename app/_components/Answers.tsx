@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, BadgeCheck, BookOpen, MessageCircleQuestion, PhoneCall } from "lucide-react"
 import { ANSWERS, BRANDS } from "@/data/answers"
@@ -50,13 +51,23 @@ export function Guides({ guides, title = "Fix it yourself," }: { guides?: Guide[
   )
 }
 
+/** Every brand once. Logos are in public/images/brands, named after the brand. */
+const BRAND_NAMES = [...new Set(BRANDS.flatMap(([, names]) => names))]
+
 export function Brands() {
   return (
     <section className="section border-t border-line" data-section="Brands">
       <div className="wrap">
-        <Heading icon={BadgeCheck} eyebrow="Brands" title="Stove and hob brands" accent="we repair">Other brands too. Tell us the name when you book.</Heading>
-        <ul className="flex flex-wrap gap-2.5">{BRANDS.map((b) => <li key={b} className="rounded-2xl border border-line bg-cream px-5 py-3 font-display text-lg font-bold">{b}</li>)}</ul>
-        <p className="mt-5 max-w-3xl text-sm text-body">We are an independent repair service and not an authorised service centre of these brands. If your stove or hob is still under the maker&rsquo;s warranty, call the brand first.</p>
+        <Heading icon={BadgeCheck} eyebrow="Brands" title="We repair" accent="all brands">These are the common ones. We work on other brands too. Tell us the name when you book.</Heading>
+        <ul className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3 lg:grid-cols-8">
+          {BRAND_NAMES.map((b) => (
+            <li key={b} className="flex flex-col items-center gap-2 rounded-2xl border border-line bg-white px-2 pb-2.5 pt-4 text-center">
+              <span className="relative block h-9 w-full max-w-[6.5rem]"><Image src={`/images/brands/${b.toLowerCase().replace(/ /g, "-")}.webp`} alt="" fill sizes="104px" className="object-contain" /></span>
+              <span className="text-sm font-semibold leading-tight">{b}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5 max-w-3xl text-sm text-body">We are an independent repair service and not an authorised service centre of these brands. The logos belong to their owners and are shown only to tell you which brands we repair. If your appliance is still under the maker&rsquo;s warranty, call the brand first.</p>
       </div>
     </section>
   )

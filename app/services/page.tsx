@@ -8,7 +8,7 @@ import { CtaBand, HowItWorks } from "../_components/Sections"
 import { Crumbs, Eyebrow } from "../_components/ui"
 import { ServiceIcon } from "../_components/icons"
 
-export const metadata = pageMeta("Gas Repair Services and Prices | Gas Repair Wale", `All ${SERVICES.length} gas repair services with prices: stove and hob repair, gas pipeline repair, leak checks and commercial kitchens.`, "/services")
+export const metadata = pageMeta("Gas Repair Services and Prices | Gas Repair Wale", `All ${SERVICES.length} services with prices: gas stove, hob and pipeline repair, chimney and gas geyser repair, leak checks and commercial kitchens.`, "/services")
 
 export default function ServicesPage() {
   return (
@@ -17,7 +17,7 @@ export default function ServicesPage() {
         <Crumbs items={[["Services", "/services"]]} />
         <Eyebrow icon={LayoutGrid}>{SERVICES.length} services in {CATEGORIES.length} groups</Eyebrow>
         <h1 className="h1">All gas <span className="text-flame">repair services</span></h1>
-        <p className="mt-4 max-w-2xl text-lg text-body">Open a service to see every option and its price. Labour for parts and minor repairs is extra, up to ₹{LABOUR_CAP} per appliance.</p>
+        <p className="mt-4 max-w-2xl text-lg text-body">Open a service to see its options and prices. Labour for parts and minor repairs is extra, up to ₹{LABOUR_CAP} per appliance. Other work is quoted in writing after the visit.</p>
         <nav aria-label="Service groups" className="mt-7 flex flex-wrap gap-2">{CATEGORIES.map((c, i) => <a key={c.slug} href={`#${c.slug}`} className="chip"><ServiceIcon id={c.slug} className="h-4 w-4 text-flame" />{c.short}</a>)}</nav>
       </div></div>
       {CATEGORIES.map((c, i) => (

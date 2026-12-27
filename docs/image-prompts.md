@@ -37,6 +37,11 @@ Save each file with the name shown.
 | commercial-stove-repair | Technician's hands repairing a large restaurant bhatti burner |
 | commercial-gas-line | Gas manifold with valves on a restaurant kitchen wall |
 | commercial-maintenance | Clean multi-burner restaurant range with blue flames |
+| chimney-repair | Hands removing a steel baffle filter from a kitchen chimney |
+| gas-geyser-repair | Screwdriver opening the lower cover of a white wall-mounted gas geyser by an open window |
+| cooking-range-repair | Four burner steel cooking range, oven door open, hands checking the oven burner |
+| glass-top-replacement | Gloved hands lowering a black toughened glass top onto a three burner stove |
+| pressure-cooker-repair | Hands fitting a new gasket into a steel pressure cooker lid |
 | hero | Wide 4:3 photo: technician in plain navy shirt repairing a gas stove, face not visible |
 
 To add a photo: save it as an 800 x 800 webp in `public/images/services/`, then set `image` for that service in `data/catalog.ts`.

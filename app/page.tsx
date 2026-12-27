@@ -3,7 +3,7 @@ import Link from "next/link"
 import { ArrowRight, ArrowUpRight, CheckCircle2, Flame, LayoutGrid, MapPin, Spline, Tags } from "lucide-react"
 import { AREAS } from "@/data/areas"
 import { BRANDS } from "@/data/answers"
-import { ARRIVAL, CATEGORIES, INSPECTION_FEE, LABOUR_CAP, WARRANTY_MONTHS, type Faq } from "@/data/catalog"
+import { ARRIVAL, CATEGORIES, INSPECTION_FEE, LABOUR_CAP, SERVICES, WARRANTY_MONTHS, type Faq } from "@/data/catalog"
 import { categoryFrom, imageSrc, servicesIn } from "@/lib/catalog"
 import { GUIDES } from "@/data/guides"
 import { pageMeta } from "@/lib/seo"
@@ -28,7 +28,7 @@ export const metadata = pageMeta(
 const FAQS: Faq[] = [
   { q: "How much does gas stove repair cost?", a: `The visit is ₹${INSPECTION_FEE} and is adjusted in your bill if you repair. Minor repairs start at ₹309 and a small brass burner is ₹349. Labour for part changes and minor repairs is extra, up to ₹${LABOUR_CAP} per appliance.` },
   { q: "Do you repair gas pipelines too?", a: `Yes. We repair leaking joints, bent or drilled copper pipe and stuck valves, and we install new lines. The visit is ₹${INSPECTION_FEE}. You get the repair price after the leak test.` },
-  { q: "Which stove and hob brands do you repair?", a: `${BRANDS.slice(0, -1).join(", ")} and ${BRANDS[BRANDS.length - 1]}, along with most other Indian and imported brands. We are independent, so call the brand first if your stove is still under its warranty.` },
+  { q: "Which stove and hob brands do you repair?", a: `${[...new Set(BRANDS.slice(0, 2).flatMap(([, names]) => names))].join(", ")} and all other brands. We are independent, so call the brand first if your stove is still under its warranty.` },
   { q: "How soon can a technician come?", a: `You can ask for a visit today or up to 30 days ahead. Pick the day and time in the form, and our team calls you to confirm it. For a visit right away, we usually reach you ${ARRIVAL} of confirming.` },
   { q: "Do I have to pay in advance?", a: "No. You pay after the work is done, by cash or UPI." },
   { q: "What should I do if I smell gas?", a: "Close the cylinder or main valve, put out flames, open doors and windows and do not touch electrical switches. Go outside and call us. For an LPG emergency you can also call 1906." },
@@ -61,10 +61,11 @@ export default function HomePage() {
       <QuickAnswer id="home" />
 
       <section className="border-b border-line bg-white" data-section="Category strip">
-        <ul className="wrap grid grid-cols-2 gap-3 py-8 md:grid-cols-3 xl:grid-cols-6">
+        <ul className="wrap grid grid-cols-2 gap-3 py-8 lg:grid-cols-4">
           {CATEGORIES.map((c) => (
             <li key={c.slug}><Link href={`/services/${c.slug}`} className="group flex h-full items-center gap-3 rounded-2xl border border-transparent p-2.5 max-[380px]:flex-col max-[380px]:items-start transition-colors hover:border-line hover:bg-cream"><span className="tile !h-12 !w-12"><ServiceIcon id={c.slug} className="h-6 w-6" /></span><span><span className="block font-bold leading-tight">{c.short}</span><span className="text-sm text-body">{categoryFrom(c.slug)}</span></span></Link></li>
           ))}
+          <li><Link href="/pricing" className="group flex h-full items-center gap-3 rounded-2xl border border-transparent p-2.5 max-[380px]:flex-col max-[380px]:items-start transition-colors hover:border-line hover:bg-cream"><span className="tile !h-12 !w-12"><Tags className="h-6 w-6" aria-hidden /></span><span><span className="block font-bold leading-tight">Price list</span><span className="text-sm text-body">All {SERVICES.length} services</span></span></Link></li>
         </ul>
       </section>
 
@@ -101,16 +102,20 @@ export default function HomePage() {
       <section className="section bg-cream" data-section="Browse by type">
         <div className="wrap">
           <Heading icon={LayoutGrid} eyebrow="Browse by type" title="What needs" accent="fixing?" />
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {CATEGORIES.map((c) => (
               <Link key={c.slug} href={`/services/${c.slug}`} className="rise group overflow-hidden rounded-3xl border border-line bg-white transition-shadow hover:shadow-lift">
                 <span className="relative block aspect-[16/10] overflow-hidden"><Image src={imageSrc(c.image)} alt="" fill sizes="(max-width: 640px) 100vw, 600px" className="object-cover transition-transform duration-500 group-hover:scale-105" /><span className="absolute left-4 top-4 grid h-12 w-12 place-items-center rounded-2xl bg-white text-flame shadow-card"><ServiceIcon id={c.slug} className="h-6 w-6" /></span></span>
-                <span className="flex items-center justify-between gap-4 p-5 sm:p-6">
-                  <span><span className="block font-display text-xl font-bold leading-snug group-hover:text-flame">{c.name}</span><span className="mt-1 block text-body">{servicesIn(c.slug).length} services. {categoryFrom(c.slug)}</span></span>
+                <span className="flex items-center justify-between gap-3 p-5">
+                  <span><span className="block font-display text-lg font-bold leading-snug group-hover:text-flame">{c.name}</span><span className="mt-1 block text-body">{servicesIn(c.slug).length} services. {categoryFrom(c.slug)}</span></span>
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-line transition-colors group-hover:border-flame group-hover:bg-flame group-hover:text-white"><ArrowUpRight className="h-5 w-5" aria-hidden /></span>
                 </span>
               </Link>
             ))}
+            <div className="flex flex-col justify-between gap-6 rounded-3xl bg-ink p-6 text-white">
+              <div><h3 className="font-display text-xl font-bold leading-snug">Not in this list?</h3><p className="mt-2 text-white/75">Tell us what is wrong. The technician finds the fault and gives you a price first.</p></div>
+              <BookButton className="btn w-full bg-white text-ink hover:bg-cream">Book a visit</BookButton>
+            </div>
           </div>
         </div>
       </section>
@@ -131,7 +136,7 @@ export default function HomePage() {
                 <div key={c.slug} className="flex flex-col rounded-3xl border border-line bg-white p-6 shadow-card">
                   <div className="flex items-center justify-between"><h3 className="font-display text-2xl font-bold">{c.name}</h3><span className="rounded-full bg-flame-tint px-3 py-1 text-sm font-semibold text-flame-dark">{areas.length} areas</span></div>
                   <ul className="mb-5 mt-4 flex flex-1 flex-wrap content-start gap-2">
-                    {[...areas].sort((a, b) => a.name.length - b.name.length).slice(0, 9).map((a) => <li key={a.slug}><Link href={`/locations/${c.slug}/${a.slug}`} className="chip !px-3.5">{a.name}</Link></li>)}
+                    {areas.slice(0, 9).map((a) => <li key={a.slug}><Link href={`/locations/${c.slug}/${a.slug}`} className="chip !px-3.5">{a.name}</Link></li>)}
                   </ul>
                   <div className="flex items-center justify-between border-t border-line pt-4"><Link href={`/locations/${c.slug}`} className="link inline-flex min-h-10 items-center">All areas</Link><ContactLink type="call" city={c.slug} className="flex min-h-10 items-center gap-2 font-bold hover:text-flame">{c.phone}</ContactLink></div>
                 </div>

@@ -1,8 +1,9 @@
 import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowRight, CheckCircle2, Clock, Lock, MapPin, ShieldCheck, Tags, Wallet, X } from "lucide-react"
+import { ArrowRight, BookOpen, CheckCircle2, Clock, Lock, MapPin, ShieldCheck, Tags, Wallet, X } from "lucide-react"
 import { AREAS } from "@/data/areas"
+import { GUIDES } from "@/data/guides"
 import { PRICE_NOTES, SERVICES, WARRANTY_MONTHS } from "@/data/catalog"
 import { getCategory, getService, imageSrc, inr, priceLabel, priceRange, rangeLabel, servicePath, servicesIn } from "@/lib/catalog"
 import { pageMeta } from "@/lib/seo"
@@ -36,6 +37,7 @@ export default async function ServicePage({ params }: Props) {
   const siblings = servicesIn(c.slug)
   const start = siblings.findIndex((x) => x.id === s.id)
   const related = [...siblings.slice(start + 1), ...siblings.slice(0, start)].slice(0, 3)
+  const guides = GUIDES.filter((g) => g.services.includes(key))
 
   const leak = c.slug === "emergency-gas-repair" || s.id === "gas-pipeline-repair"
 
@@ -121,10 +123,16 @@ export default async function ServicePage({ params }: Props) {
             </ul>
           </>
         )}
+        {guides.length > 0 && (
+          <>
+            <h2 className="mb-3 mt-10 font-display text-lg font-bold">Good to know</h2>
+            <ul className="flex flex-wrap gap-2">{guides.map((g) => <li key={g.slug}><Link href={`/guides/${g.slug}`} className="chip"><BookOpen className="h-4 w-4 shrink-0 text-flame" aria-hidden />{g.question}</Link></li>)}</ul>
+          </>
+        )}
         <h2 className="mb-3 mt-10 font-display text-lg font-bold">Available in</h2>
         <ul className="flex flex-wrap gap-2">{CITIES.map((x) => <li key={x.slug}><Link href={`/locations/${x.slug}`} className="chip"><MapPin className="h-4 w-4 text-flame" aria-hidden />{x.name}, {AREAS.filter((a) => a.city === x.slug).length} areas</Link></li>)}</ul>
       </div></section>
-      <CtaBand />
+      <CtaBand title={s.category === "kitchen-appliance-repair" ? "Chimney, geyser or oven trouble?" : undefined} />
       <JsonLd data={{ "@type": "Service", name: s.name, description: s.about, url: SITE.url + servicePath(s), image: SITE.url + imageSrc(s.image), provider: { "@id": `${SITE.url}/#org` }, areaServed: CITIES.map((x) => x.name), offers: offerSchema(s) }} />
     </>
   )

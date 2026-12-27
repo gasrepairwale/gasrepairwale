@@ -38,7 +38,7 @@ export const PAGES: Record<string, Share> = {
 }
 
 /** Change this after running "npm run share-images", so WhatsApp and Facebook fetch the new pictures. */
-const SHARE_VERSION = "20261227"
+const SHARE_VERSION = "20261227b"
 
 export const shareFile = (path: string) => `/og${path || "/home"}.jpg`
 export const shareImage = (path: string) => `${shareFile(path)}?v=${SHARE_VERSION}`

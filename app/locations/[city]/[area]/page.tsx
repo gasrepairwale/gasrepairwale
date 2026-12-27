@@ -5,11 +5,11 @@ import { AREAS } from "@/data/areas"
 import { ARRIVAL, INSPECTION_FEE, SERVICES } from "@/data/catalog"
 import { pageMeta } from "@/lib/seo"
 import { getCity, SITE } from "@/lib/site"
-import { WhoToCall } from "../../../_components/Answers"
+import { Brands, WhoToCall } from "../../../_components/Answers"
 import { Reviews } from "../../../_components/Reviews"
 import { AreaLinks } from "../../../_components/AreaLinks"
 import { LocationHero } from "../../../_components/LocationHero"
-import { CtaBand, HowItWorks, Promise as OurPromise, RateTable } from "../../../_components/Sections"
+import { CtaBand, HowItWorks, Problems, Promise as OurPromise, RateTable } from "../../../_components/Sections"
 import { ServiceCard } from "../../../_components/ServiceCard"
 import { Crumbs, FaqList, Heading, JsonLd } from "../../../_components/ui"
 
@@ -45,7 +45,9 @@ export default async function AreaPage({ params }: Props) {
         <p className="mt-4 flex items-center gap-2 font-semibold"><Clock className="h-5 w-5 text-flame" aria-hidden />Usual arrival: {ARRIVAL} of confirming</p>
       </LocationHero>
 
-      <section className="section"><div className="wrap">
+      <Problems className="bg-white" />
+
+      <section className="section border-t border-line"><div className="wrap">
         <Heading icon={Tags} eyebrow="Services and prices" title="Popular repairs in" accent={a.name} />
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">{popular.slice(0, 6).map((s) => <ServiceCard key={s.id} service={s} />)}</div>
         <h3 className="mb-4 mt-10 font-display text-xl font-bold">More services</h3>
@@ -56,7 +58,8 @@ export default async function AreaPage({ params }: Props) {
       <section className="section bg-cream" data-section="Nearby areas"><div className="wrap grid grid-cols-1 gap-10 lg:grid-cols-2">
         <div>
           <h2 className="h2">Places we cover in {a.name}</h2>
-          <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">{a.landmarks.map((l) => <li key={l} className="card flex items-center gap-2.5 px-4 py-3 font-medium"><MapPin className="h-4 w-4 shrink-0 text-flame" aria-hidden />{l}</li>)}</ul>
+          <p className="mt-3 text-lg leading-relaxed text-body">{a.about}</p>
+          <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">{a.landmarks.map((l) => <li key={l} className="card flex items-center gap-2.5 px-4 py-3 font-medium"><MapPin className="h-4 w-4 shrink-0 text-flame" aria-hidden />{l}</li>)}</ul>
         </div>
         <div>
           <h2 className="h2 mb-4">Nearby areas</h2>
@@ -67,6 +70,7 @@ export default async function AreaPage({ params }: Props) {
       <HowItWorks />
       <OurPromise />
       <Reviews city={c.slug} area={a.slug} />
+      <Brands />
       <WhoToCall city={c} place={a.name} />
       <FaqList title={`Gas repair in ${a.name}:`} accent="questions" faqs={[
         { q: `How soon can a technician reach ${a.name}?`, a: `Usually ${ARRIVAL} of confirming your booking. Traffic and the time of day can change this, and we will tell you on the call.` },

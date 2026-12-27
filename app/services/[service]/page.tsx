@@ -89,11 +89,11 @@ export default async function CategoryPage({ params }: Props) {
         </ul>
       </div></section>
 
-      {(c.slug === "gas-stove-repair" || c.slug === "gas-hob-repair") && <Brands />}
+      {["gas-stove-repair", "gas-hob-repair", "kitchen-appliance-repair"].includes(c.slug) && <Brands />}
       <Reviews category={c.slug} />
       <Guides guides={guidesFor(c.slug)} />
       <FaqList faqs={faqs} title={`${c.short}:`} />
-      <CtaBand afterFaq />
+      <CtaBand afterFaq title={c.slug === "kitchen-appliance-repair" ? "Chimney, geyser or oven trouble?" : undefined} />
       <JsonLd data={{ "@type": "Service", name: c.name, description: c.description, url: `${SITE.url}/services/${c.slug}`, provider: { "@id": `${SITE.url}/#org` }, areaServed: CITIES.map((x) => x.name), hasOfferCatalog: { "@type": "OfferCatalog", name: c.name, itemListElement: services.map((s) => ({ "@type": "Service", name: s.name, url: SITE.url + servicePath(s), offers: offerSchema(s) })) } }} />
     </>
   )

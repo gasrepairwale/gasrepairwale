@@ -1,6 +1,6 @@
 import {
   BadgeCheck, Cable, CalendarCheck, ChefHat, CircleDot, ClipboardCheck, Cog, CookingPot, Cylinder, Disc3, Factory, Flame, Grid2x2,
-  Hammer, Heater, Layers, Pipette, RefreshCw, Route, ScanSearch, Settings2, Siren, Sparkles, Spline, Wrench, Zap, type LucideIcon,
+  Hammer, Heater, CloudFog, Fan, Microwave, ShowerHead, Soup, SquareDashed, Layers, Pipette, RefreshCw, Route, ScanSearch, Settings2, Siren, Sparkles, Spline, Wrench, Zap, type LucideIcon,
 } from "lucide-react"
 
 /** Icon for each category slug and service id. */
@@ -11,6 +11,7 @@ const ICONS: Record<string, LucideIcon> = {
   "gas-pipeline-installation": Spline,
   "emergency-gas-repair": Siren,
   "commercial-bhatti": ChefHat,
+  "kitchen-appliance-repair": Fan,
 
   "gas-stove-check-up": ClipboardCheck,
   "stove-minor-repair": Wrench,
@@ -45,6 +46,12 @@ const ICONS: Record<string, LucideIcon> = {
   "commercial-stove-repair": CookingPot,
   "commercial-gas-line": Factory,
   "commercial-maintenance": CalendarCheck,
+
+  "chimney-repair": CloudFog,
+  "gas-geyser-repair": ShowerHead,
+  "cooking-range-repair": Microwave,
+  "glass-top-replacement": SquareDashed,
+  "pressure-cooker-repair": Soup,
 }
 
 export function ServiceIcon({ id, className = "h-5 w-5" }: { id: string; className?: string }) {
