@@ -6,6 +6,7 @@
     "build": "next build",
     "dev": "next dev",
     "lint": "next lint",
+    "share-images": "node --experimental-strip-types --no-warnings scripts/share-images.mjs",
     "start": "next start"
   },
   "dependencies": {

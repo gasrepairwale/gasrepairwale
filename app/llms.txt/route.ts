@@ -34,6 +34,7 @@ export function GET() {
     "",
     "## Other pages",
     "",
+    `- [Every price option and question in one file](${u}/llms-full.txt)`,
     `- [Full price list](${u}/pricing)`,
     `- [About](${u}/about)`,
     `- [Contact](${u}/contact)`,

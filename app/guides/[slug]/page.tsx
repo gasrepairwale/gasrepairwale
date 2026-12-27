@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import { AlertTriangle, ArrowRight, BookOpen } from "lucide-react"
 import { GUIDES, GUIDES_UPDATED } from "@/data/guides"
 import { getService, priceLabel, servicePath } from "@/lib/catalog"
+import { shareImage } from "@/lib/pages"
 import { pageMeta } from "@/lib/seo"
 import { SITE } from "@/lib/site"
 import { GuideCards } from "../../_components/Answers"
@@ -75,7 +76,7 @@ export default async function GuidePage({ params }: Props) {
       <FaqList faqs={g.faqs} title="More" />
       <section className="section" data-section="More guides"><div className="wrap"><h2 className="h2 mb-8">Other guides</h2><GuideCards guides={next} /></div></section>
       <CtaBand />
-      <JsonLd data={{ "@type": "Article", headline: g.question, description: g.description, url: SITE.url + path, mainEntityOfPage: SITE.url + path, image: `${SITE.url}/opengraph-image`, datePublished: GUIDES_UPDATED, dateModified: GUIDES_UPDATED, inLanguage: "en-IN", author: { "@id": `${SITE.url}/#org` }, publisher: { "@id": `${SITE.url}/#org` } }} />
+      <JsonLd data={{ "@type": "Article", headline: g.question, description: g.description, url: SITE.url + path, mainEntityOfPage: SITE.url + path, image: SITE.url + shareImage(path), datePublished: GUIDES_UPDATED, dateModified: GUIDES_UPDATED, inLanguage: "en-IN", author: { "@id": `${SITE.url}/#org` }, publisher: { "@id": `${SITE.url}/#org` } }} />
     </>
   )
 }
