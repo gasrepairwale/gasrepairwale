@@ -1,6 +1,6 @@
 import { AlertTriangle, MapPin, PhoneCall } from "lucide-react"
 import { pageMeta } from "@/lib/seo"
-import { CITIES, SITE } from "@/lib/site"
+import { CITIES, officeText, SITE } from "@/lib/site"
 import { BookingCard } from "../_components/BookingCard"
 import { ContactLink } from "../_components/ContactLink"
 import { Crumbs, Eyebrow } from "../_components/ui"
@@ -18,7 +18,7 @@ export default function ContactPage() {
           {CITIES.map((c) => (
             <section key={c.slug} className="card p-6 shadow-card" data-section={`Contact ${c.name}`}>
               <h2 className="flex items-center gap-2 font-display text-xl font-bold"><MapPin className="h-5 w-5 text-flame" aria-hidden />{c.name}</h2>
-              <address className="mt-1 not-italic text-body">{c.street}, {c.locality} {c.pin}</address>
+              <address className="mt-1 not-italic text-body">{officeText(c)}</address>
               <div className="mt-4 grid gap-2 min-[420px]:flex"><ContactLink type="call" city={c.slug} className="btn-ink">{c.phone}</ContactLink><ContactLink type="whatsapp" city={c.slug} className="btn-wa">WhatsApp</ContactLink></div>
             </section>
           ))}

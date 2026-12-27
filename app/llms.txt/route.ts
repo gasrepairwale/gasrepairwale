@@ -3,7 +3,7 @@ import { ANSWERS, BRANDS } from "@/data/answers"
 import { CATEGORIES, INSPECTION_FEE, LABOUR_CAP, WARRANTY_MONTHS } from "@/data/catalog"
 import { GUIDES } from "@/data/guides"
 import { priceLabel, servicePath, servicesIn } from "@/lib/catalog"
-import { CITIES, SITE } from "@/lib/site"
+import { CITIES, officeText, SITE } from "@/lib/site"
 
 /** Plain text summary of the site for AI assistants. Built from the same data as the pages, so prices cannot differ. */
 export const dynamic = "force-static"
@@ -15,7 +15,7 @@ export function GET() {
     "",
     `> ${ANSWERS.home.a}`,
     "",
-    ...CITIES.map((c) => `- ${c.name}: phone and WhatsApp ${c.phone}. Office: ${c.street}, ${c.locality} ${c.pin}`),
+    ...CITIES.map((c) => `- ${c.name}: phone and WhatsApp ${c.phone}. ${c.office ? "Office: " : ""}${officeText(c)}`),
     `- Email: ${SITE.email}`,
     `- Hours: ${SITE.hours.text}`,
     `- Visit fee: ₹${INSPECTION_FEE}, adjusted in the bill if you repair`,

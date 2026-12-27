@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props) {
   const p = await params
   const a = find(p.city, p.area)
   const c = getCity(p.city)
-  return a && c ? pageMeta(`Gas Stove Repair in ${a.name}, ${c.name} ${a.pincode}`, `Gas stove and hob repair at home in ${a.name}${a.name.includes(c.name) ? "" : `, ${c.name}`}, near ${a.landmarks[0]}. ₹${INSPECTION_FEE} visit, adjusted in the bill. Call ${c.phone}.`, `/locations/${a.city}/${a.slug}`) : {}
+  return a && c ? pageMeta(`Gas Repair in ${a.name} | Gas Stove ${a.name.length > 20 ? "" : "and Hob "}Service`, `Gas repair and gas stove service in ${a.name}${a.name.includes(c.name) ? "" : `, ${c.name}`}, near ${a.landmarks[0]}. ₹${INSPECTION_FEE} visit, adjusted in the bill. Call ${c.phone}.`, `/locations/${a.city}/${a.slug}`) : {}
 }
 
 export default async function AreaPage({ params }: Props) {
@@ -41,7 +41,7 @@ export default async function AreaPage({ params }: Props) {
   return (
     <>
       <LocationHero city={c} place={a.name} title="Gas stove repair in" crumbs={<Crumbs items={[["Areas", "/locations"], [c.name, `/locations/${c.slug}`], [a.name, path]]} />}>
-        <p className="mt-3 text-lg text-body">Stove, hob and gas pipe repair at your home in {a.name} ({a.pincode}), including homes near {list(a.landmarks.slice(0, 3))}.</p>
+        <p className="mt-3 text-lg text-body">Gas repair near you: gas stove, hob and gas pipe service at your home in {a.name} ({a.pincode}), including homes near {list(a.landmarks.slice(0, 3))}.</p>
         <p className="mt-4 flex items-center gap-2 font-semibold"><Clock className="h-5 w-5 text-flame" aria-hidden />Usual arrival: {ARRIVAL} of confirming</p>
       </LocationHero>
 

@@ -30,7 +30,7 @@ export const viewport: Viewport = { themeColor: "#13233A" }
  */
 const analytics = `window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","${SITE.gaId}");if(!/^(localhost|127\\.)/.test(location.hostname))addEventListener("load",function(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}";document.head.appendChild(s)})`
 
-/** One business with three branches. Ratings are left out until there is a public source to link to. */
+/** One business in three cities. A city without an office has no street address. Ratings are left out until there is a public source to link to. */
 const business = {
   "@graph": [
     { "@type": "Organization", "@id": `${SITE.url}/#org`, name: SITE.name, url: SITE.url, email: SITE.email, foundingDate: SITE.since, contactPoint: [CITIES[0], CITIES[2]].map((c) => ({ "@type": "ContactPoint", telephone: `+${c.phoneRaw}`, contactType: "customer service", areaServed: c.slug === "pune" ? ["Pune", "Mumbai"] : ["Hyderabad"] })), logo: `${SITE.url}/icon-512.png` },
@@ -46,7 +46,7 @@ const business = {
       openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: SITE.hours.opens, closes: SITE.hours.closes },
       parentOrganization: { "@id": `${SITE.url}/#org` },
       areaServed: { "@type": "City", name: c.name },
-      address: { "@type": "PostalAddress", streetAddress: c.street, addressLocality: c.locality, addressRegion: c.state, postalCode: c.pin, addressCountry: "IN" },
+      address: { "@type": "PostalAddress", addressLocality: c.name, addressRegion: c.state, ...(c.office && { streetAddress: c.office.street, postalCode: c.office.pin }), addressCountry: "IN" },
     })),
   ],
 }

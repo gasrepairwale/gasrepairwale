@@ -15,7 +15,7 @@ import { BookingCard } from "./_components/BookingCard"
 import { Catalogue } from "./_components/Catalogue"
 import { ContactLink } from "./_components/ContactLink"
 import { Estimator } from "./_components/Estimator"
-import { CtaBand, HowItWorks, Promise as OurPromise, TrustChips } from "./_components/Sections"
+import { CtaBand, HowItWorks, Problems, Promise as OurPromise, TrustChips } from "./_components/Sections"
 import { Eyebrow, FaqList, Heading } from "./_components/ui"
 import { ServiceIcon } from "./_components/icons"
 
@@ -67,6 +67,8 @@ export default function HomePage() {
           ))}
         </ul>
       </section>
+
+      <Problems />
 
       <section className="section" id="services">
         <div className="wrap">

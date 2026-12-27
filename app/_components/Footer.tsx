@@ -3,7 +3,7 @@ import { BadgeIndianRupee, Lock, Mail, MapPin, ShieldCheck, Wallet } from "lucid
 import { AREAS } from "@/data/areas"
 import { CATEGORIES, INSPECTION_FEE, WARRANTY_MONTHS } from "@/data/catalog"
 import { servicePath, servicesIn } from "@/lib/catalog"
-import { CITIES, SITE } from "@/lib/site"
+import { CITIES, officeText, SITE } from "@/lib/site"
 import { ContactLink } from "./ContactLink"
 import { Logo } from "./Logo"
 import { ServiceIcon } from "./icons"
@@ -52,7 +52,7 @@ export function Footer() {
           {CITIES.map((c) => (
             <address key={c.slug} className="not-italic">
               <Link href={`/locations/${c.slug}`} className="flex min-h-9 items-center gap-2 font-bold hover:text-flame-soft"><MapPin className="h-4 w-4 text-flame-soft" aria-hidden />{c.name}</Link>
-              <p className="leading-relaxed text-white/60">{c.street}, {c.locality} {c.pin}</p>
+              <p className="leading-relaxed text-white/60">{officeText(c)}</p>
               <ContactLink type="call" city={c.slug} icon={false} className="inline-flex min-h-8 items-center font-semibold hover:text-flame-soft">{c.phone}</ContactLink>
             </address>
           ))}

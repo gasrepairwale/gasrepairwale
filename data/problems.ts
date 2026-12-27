@@ -5,6 +5,16 @@ export interface Problem {
   service: string
 }
 
+/** The most common signs from all categories, for people who do not know what to book. */
+export const START_HERE: [category: string, sign: string][] = [
+  ["gas-stove-repair", "Flame is low on one burner"],
+  ["gas-stove-repair", "Yellow flame and black vessels"],
+  ["gas-stove-repair", "Knob is hard to turn"],
+  ["gas-hob-repair", "No spark when you press the knob"],
+  ["gas-pipeline-installation", "All burners are low together"],
+  ["emergency-gas-repair", "Smell near the cylinder"],
+]
+
 export const PROBLEMS: Record<string, Problem[]> = {
   "gas-stove-repair": [
     { sign: "Flame is low on one burner", cause: "Jet or burner holes are blocked by spilled food", service: "stove-minor-repair" },
@@ -33,7 +43,7 @@ export const PROBLEMS: Record<string, Problem[]> = {
     { sign: "Weak flame after moving to piped gas", cause: "Stove still has LPG jets", service: "lpg-to-png-conversion" },
   ],
   "emergency-gas-repair": [
-    { sign: "Smell near the cylinder", cause: "Regulator washer is worn or the regulator is not seated", service: "regulator-and-hose-check" },
+    { sign: "Smell near the cylinder", cause: "Regulator washer is worn or the regulator is not seated. Close the valve and call us", service: "regulator-and-hose-check" },
     { sign: "Hissing sound", cause: "Regulator is loose or the hose has come off the nozzle", service: "regulator-and-hose-check" },
     { sign: "Smell only when the stove is on", cause: "Leak at the stove valve or mixing tube", service: "gas-leak-check" },
     { sign: "Smell that comes and goes", cause: "Small leak at a pipe joint or an old hose", service: "gas-leak-check" },

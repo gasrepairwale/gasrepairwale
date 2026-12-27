@@ -5,7 +5,7 @@ import { PAGES } from "@/lib/pages"
 import { SITE } from "@/lib/site"
 
 /** Change this when prices, services or areas change. Do not use new Date(). */
-const UPDATED = "2026-12-26"
+const UPDATED = "2026-12-27"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const images = new Map<string, string>([["", "hero-technician"], ...CATEGORIES.map((c): [string, string] => [`/services/${c.slug}`, c.image]), ...SERVICES.map((s): [string, string] => [servicePath(s), s.image])])

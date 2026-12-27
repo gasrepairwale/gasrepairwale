@@ -4,7 +4,7 @@ import { AREAS } from "@/data/areas"
 import { SERVICES, WARRANTY_MONTHS } from "@/data/catalog"
 import { imageSrc } from "@/lib/catalog"
 import { pageMeta } from "@/lib/seo"
-import { CITIES, SITE } from "@/lib/site"
+import { CITIES, officeText, SITE } from "@/lib/site"
 import { BookButton } from "../_components/BookButton"
 import { ContactLink } from "../_components/ContactLink"
 import { CtaBand, HowItWorks, PriceRules, Promise as OurPromise } from "../_components/Sections"
@@ -33,8 +33,8 @@ export default function AboutPage() {
       <section className="section"><div className="wrap"><Heading icon={BadgeIndianRupee} eyebrow="How we charge" title="Check every rate" accent="before calling us" /><PriceRules /></div></section>
       <div className="bg-cream"><HowItWorks /></div>
       <OurPromise />
-      <section className="section border-t border-line" data-section="Offices"><div className="wrap"><Heading icon={MapPin} eyebrow="Our offices" title="Three cities," accent="local teams" />
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">{CITIES.map((c) => <address key={c.slug} className="card p-6 not-italic shadow-card"><h3 className="font-display text-xl font-bold">{c.name}</h3><p className="mb-4 mt-2 text-body">{c.street}, {c.locality} {c.pin}</p><ContactLink type="call" city={c.slug} className="link inline-flex items-center gap-2">{c.phone}</ContactLink></address>)}</div>
+      <section className="section border-t border-line" data-section="Offices"><div className="wrap"><Heading icon={MapPin} eyebrow="Where we work" title="Three cities," accent="local teams" />
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">{CITIES.map((c) => <address key={c.slug} className="card p-6 not-italic shadow-card"><h3 className="font-display text-xl font-bold">{c.name}</h3><p className="mb-4 mt-2 text-body">{officeText(c)}</p><ContactLink type="call" city={c.slug} className="link inline-flex items-center gap-2">{c.phone}</ContactLink></address>)}</div>
       </div></section>
       <CtaBand />
     </>

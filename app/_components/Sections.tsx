@@ -1,7 +1,7 @@
 import Link from "next/link"
-import { ArrowRight, BadgeIndianRupee, CalendarCheck, ClipboardList, EyeOff, IndianRupee, Lock, PhoneCall, ScanSearch, ShieldCheck, TriangleAlert, UserRoundCheck, Wallet, Wrench } from "lucide-react"
+import { ArrowRight, BadgeIndianRupee, CalendarCheck, CircleCheck, ClipboardList, EyeOff, IndianRupee, Lock, PhoneCall, ScanSearch, ShieldCheck, TriangleAlert, UserRoundCheck, Wallet, Wrench } from "lucide-react"
 import { INSPECTION_FEE, LABOUR_CAP, WARRANTY_MONTHS, type Service } from "@/data/catalog"
-import { PROBLEMS } from "@/data/problems"
+import { PROBLEMS, START_HERE } from "@/data/problems"
 import { getService, priceLabel, priceRange, rangeLabel, servicePath } from "@/lib/catalog"
 import { CITIES } from "@/lib/site"
 import { BookButton } from "./BookButton"
@@ -15,6 +15,13 @@ const STEPS = [
   [ScanSearch, "Check, then quote", "The technician finds the fault and gives you the price. Work starts only after you agree."],
   [ShieldCheck, "Repair and test", `Every burner is lit and joints are checked for leaks. Repairs carry a ${WARRANTY_MONTHS}-month warranty.`],
 ] as const
+
+const PREPARE = [
+  "Turn the stove or hob off an hour before, so it is cool to touch.",
+  "Clear the counter and the space around the cylinder or gas valve.",
+  "Keep the brand name and number of burners ready. A photo on WhatsApp helps.",
+  "If you smell gas, do not wait. Close the valve, open the windows, go outside and call.",
+]
 
 export function HowItWorks() {
   return (
@@ -31,6 +38,12 @@ export function HowItWorks() {
             </li>
           ))}
         </ol>
+        <div className="mt-6 rounded-3xl border border-line bg-white p-6 sm:p-7">
+          <h3 className="h3">Before the technician arrives</h3>
+          <ul className="mt-4 grid grid-cols-1 gap-3 text-body md:grid-cols-2 md:gap-x-10">
+            {PREPARE.map((t) => <li key={t} className="flex gap-3"><CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-flame" aria-hidden />{t}</li>)}
+          </ul>
+        </div>
       </div>
     </section>
   )
@@ -74,17 +87,19 @@ export function RateTable({ services, caption }: { services: Service[]; caption:
   )
 }
 
-/** "What you see, why, what to book" cards for a category. */
-export function Problems({ category }: { category: string }) {
-  const list = PROBLEMS[category] ?? []
+/** "What you see, why, what to book" cards for a category, or the common ones from every category. */
+export function Problems({ category, className = "bg-cream" }: { category?: string; className?: string }) {
+  const list = category ? (PROBLEMS[category] ?? []).map((p) => ({ ...p, category })) : START_HERE.flatMap(([c, sign]) => (PROBLEMS[c] ?? []).filter((p) => p.sign === sign).map((p) => ({ ...p, category: c })))
   if (!list.length) return null
   return (
-    <section className="section bg-cream" data-section="Common problems">
+    <section className={`section ${className}`} data-section="Common problems">
       <div className="wrap">
-        <Heading icon={TriangleAlert} eyebrow="Common problems" title="What you see, and" accent="what it means">Match your problem to find the right service.</Heading>
+        {category
+          ? <Heading icon={TriangleAlert} eyebrow="Common problems" title="What you see, and" accent="what it means">Match your problem to find the right service.</Heading>
+          : <Heading icon={TriangleAlert} eyebrow="Start here" title="What is wrong with" accent="your stove or hob?">Find your problem to see the likely cause, what to book and the price.</Heading>}
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {list.map((p) => {
-            const s = getService(category, p.service)
+            const s = getService(p.category, p.service)
             return s && (
               <li key={p.sign} className="card rise flex flex-col p-6">
                 <h3 className="h3">{p.sign}</h3>
@@ -98,6 +113,12 @@ export function Problems({ category }: { category: string }) {
             )
           })}
         </ul>
+        {!category && (
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-line bg-white p-6">
+            <p className="max-w-2xl"><strong className="block font-display text-lg">Not sure what is wrong?</strong><span className="text-body">Book a check-up. The technician finds the fault and tells you the price before any repair. The ₹{INSPECTION_FEE} visit is adjusted in your bill.</span></p>
+            <BookButton>Book a check-up</BookButton>
+          </div>
+        )}
       </div>
     </section>
   )
