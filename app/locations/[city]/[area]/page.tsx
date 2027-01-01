@@ -86,7 +86,7 @@ export default async function AreaPage({ params }: Props) {
         { q: `How soon can a technician reach ${a.name}?`, a: `Usually ${ARRIVAL} of confirming your booking. Traffic and the time of day can change this, and we will tell you on the call.` },
         { q: `How much is a gas stove check-up in ${a.name}?`, a: `₹${INSPECTION_FEE}, adjusted in your bill when you repair. Prices are the same in all areas of ${c.name}.` },
         { q: `Which parts of ${a.name} do you cover?`, a: `All of PIN code ${a.pincode}, including ${list(a.landmarks)}.` },
-        ...(homes.length > 3 ? [{ q: `Do you come to apartments and gated communities in ${a.name}?`, a: `Yes, including ${list(homes.slice(0, 5).map((h) => h.name))}. Please tell the security gate about the visit and send us your tower and flat number.` }] : []),
+        ...(homes.length > 3 ? [{ q: `Do you come to apartments and gated communities in ${a.name}?`, a: `Yes, we come to every apartment, gated community, colony and independent house in ${a.name}. Some well-known ones are ${list(homes.slice(0, 5).map((h) => h.name))}. Please tell the security gate about the visit and send us your tower and flat number.` }] : []),
         { q: `I have piped gas in ${a.name}. Can you repair my stove?`, a: `Yes. We work on the stove, hob and pipe after the meter. The meter and supply line belong to ${c.png.name}, emergency number ${c.png.emergency}.` },
         { q: `Do you also cover areas around ${a.name}?`, a: `Yes, including ${list(nearby.slice(0, 4).map((n) => n.name))}.` },
         { q: "What should I do if I smell gas right now?", a: `Close the cylinder or main valve, open the windows, do not touch switches, step outside and call ${c.phone}. You can also call the LPG helpline 1906.` },
