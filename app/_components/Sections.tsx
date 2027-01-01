@@ -132,7 +132,7 @@ export function Promise() {
         <Heading icon={UserRoundCheck} eyebrow="What you can expect" title="Your home, your money and" accent="your details are safe" />
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           {([
-            [IndianRupee, "No surprise bill", ["Every rate is on this website", "You approve the price before work starts", "Nothing to pay in advance"]],
+            [IndianRupee, "No surprise bill", ["Stove and hob prices are on this website", "You approve the price before work starts", "Nothing to pay in advance"]],
             [ShieldCheck, "Safe gas work", ["Joints checked for leaks after every repair", "Pipelines pressure tested before use", "You are shown where to close the gas"]],
             [Lock, "Private by default", ["Your number goes only to our booking team", "This site uses an encrypted connection", "We do not sell your details. Ask us to delete them any time"]],
           ] as const).map(([Icon, title, points], i) => (

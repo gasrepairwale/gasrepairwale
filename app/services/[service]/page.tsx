@@ -26,7 +26,7 @@ export const generateStaticParams = () => CATEGORIES.map((c) => ({ service: c.sl
 
 export async function generateMetadata({ params }: Props) {
   const c = getCategory((await params).service)
-  return c ? pageMeta(c.name.length > 27 ? `${c.name} | Gas Repair Wale` : `${c.name} in Pune, Mumbai & Hyderabad`, c.description, `/services/${c.slug}`) : {}
+  return c ? pageMeta(c.name.length > 27 ? `${c.name} | Gas Repair Wale` : `${c.name} in Hyderabad, Mumbai & Pune`, c.description, `/services/${c.slug}`) : {}
 }
 
 export default async function CategoryPage({ params }: Props) {
@@ -80,10 +80,11 @@ export default async function CategoryPage({ params }: Props) {
         <Heading icon={MapPin} eyebrow="Where we work" title={`${c.short} in`} accent="your city" />
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {CITIES.map((x) => (
-            <li key={x.slug} className="card p-6 shadow-card">
+            <li key={x.slug} className="card flex flex-col p-6 shadow-card">
               <Link href={`/locations/${x.slug}`} className="font-display text-xl font-bold hover:text-flame">{x.name}</Link>
               <p className="mt-1 text-body">{AREAS.filter((a) => a.city === x.slug).length} areas covered</p>
-              <ContactLink type="call" city={x.slug} service={c.name} className="btn-line mt-4 w-full">{x.phone}</ContactLink>
+              <ul className="mt-4 flex flex-wrap gap-2">{AREAS.filter((a) => a.city === x.slug).slice(0, 6).map((a) => <li key={a.slug}><Link href={`/locations/${x.slug}/${a.slug}`} className="chip !px-3.5">{a.name}</Link></li>)}</ul>
+              <ContactLink type="call" city={x.slug} service={c.name} className="btn-line mt-auto w-full">{x.phone}</ContactLink>
             </li>
           ))}
         </ul>

@@ -86,7 +86,7 @@ const ALL_CATEGORIES: Category[] = [
     short: "Stove repair",
     image: "gas-stove-check-up",
     intro: "Low flame, stiff knob, gas smell or a worn burner. Pick the problem or the part and see its price before you book.",
-    description: "Gas stove repair at home: ₹149 check-up, brass burners from ₹349, valves, knobs and nozzles at listed prices. Book in Pune, Mumbai or Hyderabad.",
+    description: "Gas stove repair at home: ₹149 check-up, brass burners from ₹349, valves, knobs and nozzles at listed prices. Book in Hyderabad, Mumbai or Pune.",
   },
   {
     slug: "gas-hob-repair",
@@ -94,7 +94,7 @@ const ALL_CATEGORIES: Category[] = [
     short: "Hob repair",
     image: "hob-check-up",
     intro: "Built-in hob not sparking, clicking non-stop or burning low? We repair ignition, valves, burners and pipes at your kitchen counter.",
-    description: "Built-in hob repair at home: ₹149 check-up, auto-ignition parts from ₹139, hob valves and burners at listed prices. Pune, Mumbai and Hyderabad.",
+    description: "Built-in hob repair at home: ₹149 check-up, auto-ignition parts from ₹139, hob valves and burners at listed prices. Hyderabad, Mumbai and Pune.",
   },
   {
     slug: "burner-descaling",
@@ -131,7 +131,7 @@ const ALL_CATEGORIES: Category[] = [
   {
     slug: "kitchen-appliance-repair", name: "Chimney, geyser and appliance repair", short: "Chimney and geyser", image: "chimney-repair",
     intro: "Chimney not pulling smoke, gas geyser not lighting or oven not heating? We also fit new stove glass and repair pressure cookers. Pick the problem and book a visit.",
-    description: "Chimney, gas geyser, cooking range, glass top and pressure cooker repair at home in Pune, Mumbai and Hyderabad. ₹149 visit, adjusted in the bill.",
+    description: "Chimney, gas geyser, cooking range, glass top and pressure cooker repair at home in Hyderabad, Mumbai and Pune. ₹149 visit, adjusted in the bill.",
   },
 ]
 

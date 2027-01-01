@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE.name,
     short_name: "Gas Repair",
-    description: "Gas stove, hob and gas pipeline repair at home in Pune, Mumbai and Hyderabad.",
+    description: "Gas stove, hob and gas pipeline repair at home in Hyderabad, Mumbai and Pune.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",

@@ -14,15 +14,15 @@ export interface Share {
 }
 
 const VISIT = `₹${INSPECTION_FEE} visit, adjusted in the bill`
-const IN_CITIES = "At your home in Pune, Mumbai and Hyderabad"
+const IN_CITIES = "At your home in Hyderabad, Mumbai and Pune"
 const AREA_PHOTOS = ["gas-stove-check-up", "hob-check-up", "stove-minor-repair", "gas-pipe-replacement", "stove-burner-replacement", "hob-burner-replacement"]
 
 /** Every page of the site. The sitemap and the share pictures are both made from this list. "" is the home page. */
 export const PAGES: Record<string, Share> = {
   "": { title: "Gas stove, hob and pipeline repair", line: IN_CITIES, tag: VISIT, photo: "hero-technician" },
   "/services": { title: "Gas repair services and prices", line: `${SERVICES.length} services for stoves, hobs, pipes and restaurants`, tag: "See the price before you book", photo: "stove-gas-valve-replacement" },
-  "/pricing": { title: "Gas repair price list", line: "Same prices in Pune, Mumbai and Hyderabad", tag: VISIT, photo: "stove-burner-replacement" },
-  "/locations": { title: "Gas repair near you", line: `${AREAS.length} areas in Pune, Mumbai and Hyderabad`, tag: "Pick your area", photo: "gas-stove-check-up" },
+  "/pricing": { title: "Gas repair price list", line: "Same prices in Hyderabad, Mumbai and Pune", tag: VISIT, photo: "stove-burner-replacement" },
+  "/locations": { title: "Areas we cover", line: `${AREAS.length} areas in Hyderabad, Mumbai and Pune`, tag: "Pick your area", photo: "gas-stove-check-up" },
   "/guides": { title: "Gas stove and hob guides", line: "Yellow flame, low flame, no spark, gas smell and more", tag: "Short, simple answers", photo: "hob-check-up" },
   "/about": { title: "We show the price first", line: "Repairing gas stoves, hobs and pipelines since 2013", tag: "About us", photo: "hero-technician" },
   "/contact": { title: "Call, WhatsApp or book online", line: CITIES.filter((c) => c.slug !== "mumbai").map((c) => `${c.slug === "pune" ? "Pune, Mumbai" : c.name}: ${c.phone}`).join("\n"), tag: "Contact", photo: "gas-pipe-replacement" },
@@ -38,7 +38,7 @@ export const PAGES: Record<string, Share> = {
 }
 
 /** Change this after running "npm run share-images", so WhatsApp and Facebook fetch the new pictures. */
-const SHARE_VERSION = "20261227b"
+const SHARE_VERSION = "20270101"
 
 export const shareFile = (path: string) => `/og${path || "/home"}.jpg`
 export const shareImage = (path: string) => `${shareFile(path)}?v=${SHARE_VERSION}`

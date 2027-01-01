@@ -62,7 +62,7 @@ export function Footer() {
       <div className="border-t border-ink-line">
         <div className="wrap space-y-3 py-8">
           {CITIES.map((c) => (
-            <details key={c.slug} className="group rounded-2xl border border-ink-line px-4" open={c.slug === "pune"}>
+            <details key={c.slug} className="group rounded-2xl border border-ink-line px-4" open={c.slug === "hyderabad"}>
               <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between font-semibold">Gas stove repair areas in {c.name}<span className="text-white/60">{AREAS.filter((a) => a.city === c.slug).length} areas</span></summary>
               <ul className="flex flex-wrap gap-2 pb-4">
                 {AREAS.filter((a) => a.city === c.slug).map((a) => <li key={a.slug}><Link href={`/locations/${c.slug}/${a.slug}`} className="inline-flex min-h-9 items-center rounded-full bg-ink-soft px-3.5 text-white/80 transition-colors hover:bg-flame hover:text-white">{a.name}</Link></li>)}

@@ -20,7 +20,7 @@ export default function AboutPage() {
           <Crumbs items={[["About", "/about"]]} />
           <Eyebrow icon={Flame}>About us</Eyebrow>
           <h1 className="h1">We fix gas stoves, and show <span className="text-flame">the price first</span></h1>
-          <p className="mt-5 text-lg leading-relaxed text-body">Gas Repair Wale has worked in home kitchens since {SITE.since}. We cover {AREAS.length} areas in Pune, Mumbai and Hyderabad, from a loose knob to a leaking gas pipeline.</p>
+          <p className="mt-5 text-lg leading-relaxed text-body">Gas Repair Wale has worked in home kitchens since {SITE.since}. We cover {AREAS.length} areas in Hyderabad, Mumbai and Pune, from a loose knob to a leaking gas pipeline.</p>
           <div className="mt-7 flex flex-wrap gap-3"><BookButton>Book a visit</BookButton><ContactLink type="call" city="pune" className="btn-line">Pune, Mumbai</ContactLink><ContactLink type="call" city="hyderabad" className="btn-line">Hyderabad</ContactLink></div>
         </div>
         <div className="relative aspect-[5/4] overflow-hidden rounded-3xl shadow-lift"><Image src={imageSrc("hero-technician")} alt="Technician repairing a gas stove burner" fill priority sizes="(max-width: 1024px) 100vw, 560px" className="object-cover" /></div>

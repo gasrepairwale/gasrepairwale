@@ -7,8 +7,7 @@ import type { City } from "@/lib/site"
 import { Heading } from "./ui"
 
 /** The main question of a page with a short, complete answer. */
-export function QuickAnswer({ id }: { id: string }) {
-  const item = ANSWERS[id]
+export function QuickAnswer({ id = "", item = ANSWERS[id] }: { id?: string; item?: { q: string; a: string } }) {
   if (!item) return null
   return (
     <section className="border-b border-line bg-white" data-section="Quick answer">

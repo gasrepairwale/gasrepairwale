@@ -20,8 +20,8 @@ import { Eyebrow, FaqList, Heading } from "./_components/ui"
 import { ServiceIcon } from "./_components/icons"
 
 export const metadata = pageMeta(
-  "Gas Stove Repair in Pune, Mumbai & Hyderabad | Gas Repair Wale",
-  "Gas stove, hob and gas pipeline repair at home in Pune, Mumbai and Hyderabad. See the price before you book. ₹149 visit fee adjusted in the bill.",
+  "Gas Stove Repair Hyderabad, Mumbai, Pune | Gas Repair Wale",
+  "Gas stove, hob and gas pipeline repair at home in Hyderabad, Mumbai and Pune. See the price before you book. ₹149 visit fee adjusted in the bill.",
   "/",
 )
 
@@ -44,7 +44,7 @@ export default function HomePage() {
           <div data-section="Hero">
             <p className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-line bg-white py-1.5 pl-1.5 pr-4 text-sm font-semibold"><span className="grid h-7 w-7 place-items-center rounded-full bg-flame text-white"><Flame className="h-4 w-4" aria-hidden /></span>Repairing gas stoves since {SITE.since}</p>
             <h1 className="h1">Gas stove, hob and pipeline repair <span className="text-flame">at your home</span></h1>
-            <p className="mb-6 mt-5 max-w-xl text-lg leading-relaxed text-body">Pick the problem, see the price, book a visit. Our technicians cover {AREAS.length} areas in Pune, Mumbai and Hyderabad.</p>
+            <p className="mb-6 mt-5 max-w-xl text-lg leading-relaxed text-body">Pick the problem, see the price, book a visit. Our technicians cover {AREAS.length} areas in Hyderabad, Mumbai and Pune.</p>
             <TrustChips />
             <div className="relative mt-6 hidden overflow-hidden rounded-3xl lg:block">
               <Image src={imageSrc("hero-technician")} alt="Technician repairing a gas stove burner in a home kitchen" width={1200} height={796} priority sizes="(max-width: 1024px) 1px, 620px" className="aspect-[2/1] w-full object-cover" />

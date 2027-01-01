@@ -4,7 +4,7 @@ import type { Faq } from "./catalog"
 export const ANSWERS: Record<string, Faq> = {
   home: {
     q: "What does Gas Repair Wale do?",
-    a: "Gas Repair Wale repairs gas stoves, built-in hobs, gas pipelines, chimneys and gas geysers in Pune, Mumbai and Hyderabad. Most stove and hob prices are listed on this website, and other work is quoted after a visit. A visit costs ₹149, which is adjusted in your bill if you repair, and you pay after the work is done. We have done this work since 2013.",
+    a: "Gas Repair Wale repairs gas stoves, built-in hobs, gas pipelines, chimneys and gas geysers in Hyderabad, Mumbai and Pune. Most stove and hob prices are listed on this website, and other work is quoted after a visit. A visit costs ₹149, which is adjusted in your bill if you repair, and you pay after the work is done. We have done this work since 2013.",
   },
   "gas-stove-repair": {
     q: "How much does gas stove repair cost at home?",
@@ -39,15 +39,20 @@ export const ANSWERS: Record<string, Faq> = {
 /** Extra questions for each category page, shown with the questions from its services. */
 export const CATEGORY_FAQS: Record<string, Faq[]> = {
   "gas-stove-repair": [
+    { q: "What is the total cost to clear a blocked burner?", a: "Clearing a blocked burner is listed at ₹309. Labour is extra, up to ₹299 per appliance, so this job alone comes to ₹608 at most. The ₹149 visit fee is adjusted in that bill. If the technician finds another fault, you hear the price first and decide." },
+    { q: "Should I call the brand or an independent technician?", a: "Call the brand first if your stove is under warranty, because an outside repair can end it. Once it is over, you can choose an independent service like ours. We repair all brands but are not an authorised centre." },
     { q: "Do you repair 2, 3 and 4 burner stoves?", a: "Yes, both steel and glass-top stoves. Tell us the number of burners and the brand when you book." },
     { q: "How long does a stove repair take?", a: "A burner, knob or jet usually takes under an hour. Time is shown next to each service on this page." },
     { q: "Do I need to clean the stove before the visit?", a: "No. Turn it off an hour earlier so it is cool, and clear the counter around it." },
   ],
   "gas-hob-repair": [
+    { q: "Can you fit a hob or stove I bought online?", a: "Yes. Hob installation costs ₹479 and gas stove installation costs ₹529, with labour included. We connect the gas, check for leaks and show you how the burners work. The counter cut-out must be ready, because we do not cut granite." },
+    { q: "Does the warranty cover new parts?", a: "Repairs carry a 2-month warranty for the same problem. New parts follow the warranty given by their maker, which can be different. Ask the technician about the part before you agree to the price." },
     { q: "Why does my hob flame go out when I release the knob?", a: "The safety sensor is dirty or worn, so it does not hold the gas open. Keep the knob pressed for a few seconds. If it still goes out, book a check-up." },
     { q: "Will the glass be removed during repair?", a: "For most internal parts, yes. The technician lifts the glass, does the repair and fits it back. Any crack that is already there is shown to you first." },
   ],
   "gas-pipeline-installation": [
+    { q: "What gas checks should I do before moving into a rented flat?", a: "Book a gas safety inspection for ₹149. The technician checks the joints for leaks and looks at the pipe, regulator and valves, and you get a clear list of what to fix. Repairs and parts are extra. It is not a government or gas company certificate." },
     { q: "Do you repair the line before the gas meter?", a: "No. The meter and everything before it belong to your gas company. We work on the line after the meter, and on cylinder lines inside your home." },
     { q: "How long is the gas off during a repair?", a: "Most single-joint repairs take one to two hours, including the pressure test. A new line can take half a day or more." },
     { q: "Can you shift a gas point during a kitchen renovation?", a: "Yes. Call us before the tiles go up, because the pipe route is easier to change at that stage." },

@@ -17,7 +17,7 @@ export default function PricingPage() {
         <Crumbs items={[["Price list", "/pricing"]]} />
         <Eyebrow icon={BadgeIndianRupee}>Same price in every city</Eyebrow>
         <h1 className="h1">Gas repair <span className="text-flame">price list</span></h1>
-        <p className="mb-7 mt-3 max-w-2xl text-lg text-body">{SERVICES.flatMap(optionsOf).filter((o) => o.price !== null).length} listed prices. The same prices apply in Pune, Mumbai and Hyderabad.</p>
+        <p className="mb-7 mt-3 max-w-2xl text-lg text-body">{SERVICES.flatMap(optionsOf).filter((o) => o.price !== null).length} listed prices. The same prices apply in Hyderabad, Mumbai and Pune.</p>
         <PriceRules />
         <nav aria-label="Price groups" className="mt-7 flex flex-wrap gap-2 text-sm">{CATEGORIES.map((c) => <a key={c.slug} href={`#${c.slug}`} className="chip"><ServiceIcon id={c.slug} className="h-4 w-4 text-flame" />{c.short}</a>)}</nav>
       </div></div>

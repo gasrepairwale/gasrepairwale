@@ -1,13 +1,15 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { Clock, MapPin, Tags } from "lucide-react"
-import { AREAS } from "@/data/areas"
+import { AREAS, type Area } from "@/data/areas"
+import { homesIn } from "@/data/societies"
 import { ARRIVAL, INSPECTION_FEE, SERVICES } from "@/data/catalog"
 import { pageMeta } from "@/lib/seo"
 import { getCity, SITE } from "@/lib/site"
 import { Brands, WhoToCall } from "../../../_components/Answers"
 import { Reviews } from "../../../_components/Reviews"
 import { AreaLinks } from "../../../_components/AreaLinks"
+import { Homes } from "../../../_components/Homes"
 import { LocationHero } from "../../../_components/LocationHero"
 import { CtaBand, HowItWorks, Problems, Promise as OurPromise, RateTable } from "../../../_components/Sections"
 import { ServiceCard } from "../../../_components/ServiceCard"
@@ -20,13 +22,19 @@ export const generateStaticParams = () => AREAS.map((a) => ({ city: a.city, area
 
 const list = (names: string[]) => new Intl.ListFormat("en-GB").format(names)
 
+/** Google shows about 60 characters. These two already rank with the old title, so they keep it. */
+const titleFor = (a: Area, city: string) =>
+  ["gachibowli", "manikonda"].includes(a.slug)
+    ? `Gas Repair in ${a.name} | Gas Stove and Hob Service`
+    : [`Gas Stove Repair in ${a.name}, ${city} | ₹${INSPECTION_FEE} Visit`, `Gas Stove Repair in ${a.name} | ₹${INSPECTION_FEE} Visit`].find((t) => t.length <= 60) ?? `Gas Stove Repair in ${a.name}`
+
 const find = (city: string, slug: string) => AREAS.find((a) => a.city === city && a.slug === slug)
 
 export async function generateMetadata({ params }: Props) {
   const p = await params
   const a = find(p.city, p.area)
   const c = getCity(p.city)
-  return a && c ? pageMeta(`Gas Repair in ${a.name} | Gas Stove ${a.name.length > 20 ? "" : "and Hob "}Service`, `Gas repair and gas stove service in ${a.name}${a.name.includes(c.name) ? "" : `, ${c.name}`}, near ${a.landmarks[0]}. ₹${INSPECTION_FEE} visit, adjusted in the bill. Call ${c.phone}.`, `/locations/${a.city}/${a.slug}`) : {}
+  return a && c ? pageMeta(titleFor(a, c.name), `Gas stove repair in ${a.name}${a.name.includes(c.name) ? "" : `, ${c.name}`}, near ${a.landmarks[0]}. Hob and pipe too. ₹${INSPECTION_FEE} visit, adjusted in the bill. Call ${c.phone}.`, `/locations/${a.city}/${a.slug}`) : {}
 }
 
 export default async function AreaPage({ params }: Props) {
@@ -37,6 +45,7 @@ export default async function AreaPage({ params }: Props) {
   const nearby = a.nearby.flatMap((slug) => find(a.city, slug) ?? [])
   const popular = SERVICES.filter((s) => s.popular)
   const path = `/locations/${a.city}/${a.slug}`
+  const homes = homesIn(a)
 
   return (
     <>
@@ -67,6 +76,7 @@ export default async function AreaPage({ params }: Props) {
         </div>
       </div></section>
 
+      <Homes area={a} homes={homes} />
       <HowItWorks />
       <OurPromise />
       <Reviews city={c.slug} area={a.slug} />
@@ -76,6 +86,7 @@ export default async function AreaPage({ params }: Props) {
         { q: `How soon can a technician reach ${a.name}?`, a: `Usually ${ARRIVAL} of confirming your booking. Traffic and the time of day can change this, and we will tell you on the call.` },
         { q: `How much is a gas stove check-up in ${a.name}?`, a: `₹${INSPECTION_FEE}, adjusted in your bill when you repair. Prices are the same in all areas of ${c.name}.` },
         { q: `Which parts of ${a.name} do you cover?`, a: `All of PIN code ${a.pincode}, including ${list(a.landmarks)}.` },
+        ...(homes.length > 3 ? [{ q: `Do you come to apartments and gated communities in ${a.name}?`, a: `Yes, including ${list(homes.slice(0, 5).map((h) => h.name))}. Please tell the security gate about the visit and send us your tower and flat number.` }] : []),
         { q: `I have piped gas in ${a.name}. Can you repair my stove?`, a: `Yes. We work on the stove, hob and pipe after the meter. The meter and supply line belong to ${c.png.name}, emergency number ${c.png.emergency}.` },
         { q: `Do you also cover areas around ${a.name}?`, a: `Yes, including ${list(nearby.slice(0, 4).map((n) => n.name))}.` },
         { q: "What should I do if I smell gas right now?", a: `Close the cylinder or main valve, open the windows, do not touch switches, step outside and call ${c.phone}. You can also call the LPG helpline 1906.` },
